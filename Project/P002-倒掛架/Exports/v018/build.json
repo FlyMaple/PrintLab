@@ -1,0 +1,54 @@
+{
+  "engine": "build123d",
+  "revision": "v018",
+  "built_at": "2026-11-27T02:41:55.240705+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    138.0,
+    260.0,
+    106.0
+  ],
+  "plate_D_final": {
+    "file": "Print/v018/plate_D_final_t3b.3mf",
+    "size_mm": [
+      138.0,
+      88.0,
+      11.0
+    ],
+    "z_min_mm": 0.0,
+    "est_slicer_g": 26.5,
+    "orientation": "正面朝下貼 PEI 紋理熱床，8mm 燕尾插頭朝上，0 支撐"
+  },
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "part_d_watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "plate_d_z_zero": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v018/model.py": "7947370e5ea07db54f9e19e11303469949a15ec37b8c30ebb6a60e1e5204aaca",
+    "Design/v018/params.json": "0f793c75892c55375200928390ebae8c2b8819b454f50de92a8926e8f8a18350"
+  },
+  "artifacts": {
+    "Exports/v018/model.3mf": "80a42337060fd265583beaf216f0e5f2e5ece330dd70e33e9fbcd0a5214e1f8c",
+    "Exports/v018/model.glb": "bdeda1bfb026a1dfd2a1f28e0fbd70c24260dc0f8e6d2729723c98f8dd5df323",
+    "Exports/v018/model.step": "dbf890f9ac6f6d3bb20ddb5cb084a82658f04c648173fdfcf39e0de2060bfe10",
+    "Exports/v018/model.stl": "355788781ac31afd5b5ee249c20fe6ffb5110c9adc49b74991a3e08d429ab25e",
+    "Preview/v018/D_final_preview.png": "7e725c572b328ef197fda9f07217242ca1ea8a36a7932b33a77a79639d3bc1d8",
+    "Preview/v018/cover.png": "7e725c572b328ef197fda9f07217242ca1ea8a36a7932b33a77a79639d3bc1d8",
+    "Print/v018/plate_D_final_t3b.3mf": "49d252127d52815f880cd9a18aeb74a39a0dc2f06a378c1c5018b7b355241c82"
+  }
+}

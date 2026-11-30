@@ -1,0 +1,15 @@
+{
+  "dimensions_mm": [
+    134.0,
+    260.0,
+    110.0
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "fits_a1_bed_diagonal_flat": true
+  }
+}

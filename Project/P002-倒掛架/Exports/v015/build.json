@@ -1,0 +1,72 @@
+{
+  "engine": "build123d",
+  "revision": "v015",
+  "built_at": "2026-11-27T00:56:33.219288+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    138.0,
+    260.0,
+    106.0
+  ],
+  "volume_mm3": 289208.988,
+  "part_estimates": {
+    "A_single": {
+      "volume_mm3": 116220.1,
+      "est_slicer_g_3walls_10gyroid": 83.6
+    },
+    "B_or_C": {
+      "volume_mm3": 9613.6,
+      "est_slicer_g_3walls_10gyroid": 6.9
+    },
+    "D": {
+      "volume_mm3": 37541.8,
+      "est_slicer_g_3walls_10gyroid": 27.0
+    }
+  },
+  "tissue_room_mm": {
+    "with_B_and_D_only": 211.0,
+    "with_B_C_and_D": 207.0
+  },
+  "parts": [
+    "part_A_left",
+    "part_A_right",
+    "part_B_rear_lock",
+    "part_C_front_stop",
+    "part_D_front_cover"
+  ],
+  "glb_preview_extras": [
+    "sim_tissue_pack (100W x 190L x 90H mm, translucent purple)"
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "fits_a1_bed_diagonal_flat": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v015/model.py": "ac11b674c75da20106671e2c54300858f5a26212ef2515b624de0757348bb7da",
+    "Design/v015/params.json": "b948801363b506e3dfba98f610be44e9219a4597e23599fe7404ca15b3aec2a0"
+  },
+  "artifacts": {
+    "Exports/v015/model.3mf": "b40089c8f1d58e152a3fdae133fafe07cbdc3cbc27f286ced7bbd7925473e6da",
+    "Exports/v015/model.glb": "3f7b4f1c74e70e74b60b1fa734122ef48cd8720096714839c4e3b93efce71dce",
+    "Exports/v015/model.step": "79676e6f9b9aab36f27b263420bca1653eabc8bb71e6f35229688cb2a86f7da0",
+    "Exports/v015/model.stl": "68647ec0f5e46478b9d4e2003557d65889560df9f7af8dfb49e668d6929bd0e2",
+    "Preview/v015/front.svg": "dd87eaab62588b72f769769bcbfffc7a5d51af60cd5b7c6e6db26a534d3e3865",
+    "Preview/v015/right.svg": "e3f466add540ad9817bb36a45809822838ccc2251721ef1903914de0cfd89e76",
+    "Preview/v015/top.svg": "d70e5e636a073651a82b39be7a49627de316e41a8e9edb9d1306d34b0215ee89"
+  }
+}

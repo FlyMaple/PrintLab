@@ -1,0 +1,37 @@
+{
+  "revision": "v014",
+  "printer": "Bambu Lab A1 (256x256x256mm)",
+  "plates": [
+    {
+      "file": "Print/v014/plate1_part_A_left.3mf",
+      "size_mm": [
+        245.5,
+        245.5,
+        40.0
+      ],
+      "z_min_mm": -0.0,
+      "fits_a1_256": true
+    },
+    {
+      "file": "Print/v014/plate2_part_A_right.3mf",
+      "size_mm": [
+        245.5,
+        245.5,
+        40.0
+      ],
+      "z_min_mm": -0.0,
+      "fits_a1_256": true
+    },
+    {
+      "file": "Print/v014/plate3_parts_B_C_D.3mf",
+      "size_mm": [
+        138.0,
+        178.0,
+        16.0
+      ],
+      "z_min_mm": -0.0,
+      "fits_a1_256": true
+    }
+  ],
+  "all_parts_flat": "Print/v014/all_parts_flat.3mf"
+}

@@ -1,0 +1,45 @@
+{
+  "engine": "build123d",
+  "revision": "v017",
+  "built_at": "2026-11-27T02:22:55.382342+00:00",
+  "purpose": "2x2 interactive 3D showcase of 4 tech-style Part D front panel candidates (D1-D4)",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    306.0,
+    3.0,
+    208.0
+  ],
+  "volume_mm3": 143290.124,
+  "candidates": [
+    "D1 (Top-Left): Cyber / Mecha chamfered frame + angled vents + pill bar",
+    "D2 (Top-Right): Minimalist Braun/TE asymmetric horizontal louver grille",
+    "D3 (Bottom-Left): Diagonal gradient hexagonal tech matrix",
+    "D4 (Bottom-Right): Tactical spec lines + crosshairs + barcode + SKYE // 02"
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v017/model.py": "c75274680146d60b0bbe681c7249c826323edf36501ef9d130cc477f49f5e39b"
+  },
+  "artifacts": {
+    "Exports/v017/model.3mf": "6ac942a708bbefbc5da15f5c27d703046feb61270737ff7f9c9899689c381ff0",
+    "Exports/v017/model.glb": "c8e006db98c3900c25dcdae591f712c82dc68d09406b260245e7b6ef06d4e88d",
+    "Exports/v017/model.stl": "ce2a40c8204f8714a2f1258b56c0e5df5fc92b63d42931eb6fe9c636aaeea528"
+  }
+}

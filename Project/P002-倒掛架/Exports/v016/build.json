@@ -1,0 +1,101 @@
+{
+  "engine": "build123d",
+  "revision": "v016",
+  "built_at": "2026-11-27T02:11:11.873620+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    138.0,
+    260.0,
+    106.0
+  ],
+  "volume_mm3": 287846.648,
+  "wiki_dovetail_calibration": {
+    "flank_angle_deg": 58.67,
+    "part_B_smooth_cf035": {
+      "depth_x": 5.4,
+      "neck_z": 8.43,
+      "head_z": 15.0
+    },
+    "part_CD_snug_cf025": {
+      "depth_x": 5.5,
+      "neck_z": 8.66,
+      "head_z": 15.36
+    }
+  },
+  "plates": {
+    "plate3_B_C_D": {
+      "file": "Print/v016/plate3_B_C_D.3mf",
+      "size_mm": [
+        138.0,
+        182.0,
+        11.0
+      ],
+      "z_min_mm": -0.0,
+      "fits_a1_256": true,
+      "layout_logic": "D 正面朝下貼 PEI 紋理板（8mm 燕尾插頭朝上零支撐）；B 與 C 寬面平躺貼床（4mm 厚朝上，XY 燕尾精度最高、零支撐）"
+    },
+    "plate2_A2_with_B_C": {
+      "file": "Print/v016/plate2_A2_with_B_C.3mf",
+      "size_mm": [
+        245.5,
+        245.5,
+        40.0
+      ],
+      "bounds_xy_mm": [
+        [
+          5.2,
+          250.8
+        ],
+        [
+          5.2,
+          250.8
+        ]
+      ],
+      "z_min_mm": -0.0,
+      "min_clearances_mm": {
+        "B_to_A2": 63.21,
+        "C_to_A2": 41.4,
+        "B_to_C": 17.64
+      },
+      "fits_a1_256": true
+    }
+  },
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "fits_a1_bed_diagonal_flat": true,
+    "plate3_fits_a1": true,
+    "plate2_combo_fits_a1": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v016/model.py": "eb440fb9bf7b9fffc2c00b655eea2d70d8a09cba7e30e12c5ca256d7bb31ae3e",
+    "Design/v016/params.json": "7cc82a0d72f6b29909dea93ac1004c34b3235b99df08f60e4b0eda6cbf1bc5eb"
+  },
+  "artifacts": {
+    "Exports/v016/build.json": "1ee103ea767cc04f9eae54a4380067b5b7a6edebc938923ac0a199fb9ac6c7e1",
+    "Exports/v016/model.3mf": "450d0ca153feece405c3a0e7628c9c94e2b472cce7739038555b48fc9703d559",
+    "Exports/v016/model.glb": "f727cbe6ea42e53aca997e50caa17629d1459207e2927aac347dca51af6153a2",
+    "Exports/v016/model.step": "9fb181659a49574cf9f7b7fff062b8fb5dfb28e4740d9dfa40ec9688a15efd58",
+    "Exports/v016/model.stl": "2f0d28f1537039b3addbe0c0a45564ff7e8085f2c1505dacc176f1ecf472cebd",
+    "Preview/v016/dimensions.json": "0a52e8eaa73268440796316a007c814cd13968a720408632b1b82c9d0e2c5d0a",
+    "Preview/v016/front.svg": "6289c5a97904b7acb475f85e3c2df1946883824f6ffc10b35186a907279bc36c",
+    "Preview/v016/right.svg": "c0c17ed16e255882dd58e9e81e2f4c2c4ef90ae2eebc596a26998faf27ed9a00",
+    "Preview/v016/top.svg": "4b56d45c8bbb628aabef92fed7296afec422b250fda93be32a4770457f78aa17",
+    "Print/v016/plate2_A2_with_B_C.3mf": "37e85fb933c04e866f6d335ae2345b4e27c3f5e8debdea7ecad73b17658f6418",
+    "Print/v016/plate3_B_C_D.3mf": "fadb00f7f706e247c7a441ebf8c8b18c2f95c3960b0499a0f01b7ce3250852fd"
+  }
+}

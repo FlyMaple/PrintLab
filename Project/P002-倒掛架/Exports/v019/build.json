@@ -1,0 +1,141 @@
+{
+  "engine": "build123d",
+  "revision": "v019",
+  "built_at": "2026-11-27T07:58:52.592345+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    138.0,
+    260.0,
+    106.0
+  ],
+  "plate_BCD_ams_3color": {
+    "file": "Print/v019/plate_BCD_ams_3color.3mf",
+    "gap_D_to_B_mm": 22.0,
+    "gap_B_to_C_mm": 18.0,
+    "total_est_pla_g": 42.7,
+    "bambu_studio_tip": "開啟 3MF 選『是』載入為多零件單一物件：黑=D本體/B/C、白=D線條、科技藍=D點綴，僅前3層換色、0支撐一盤印完！"
+  },
+  "plate_BC_longshoe": {
+    "file": "Print/v019/plate_BC_longshoe.3mf",
+    "gap_y_mm": 32.0,
+    "total_est_pla_g": 14.8,
+    "parts": [
+      {
+        "name": "part_B_flush_cf015_4mm",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          123.2,
+          32.0,
+          4.0
+        ],
+        "z_min_mm": -0.0,
+        "z_max_mm": 4.0,
+        "volume_mm3": 9904.1,
+        "est_pla_g": 7.4
+      },
+      {
+        "name": "part_C_flush_cf010_4mm",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          123.3,
+          32.0,
+          4.0
+        ],
+        "z_min_mm": -0.0,
+        "z_max_mm": 4.0,
+        "volume_mm3": 9917.1,
+        "est_pla_g": 7.4
+      }
+    ]
+  },
+  "plate_D_ams_flush_3color": {
+    "file": "Print/v019/plate_D_ams_flush_3color.3mf",
+    "c_f_mm": 0.07,
+    "plug_length_mm": 8.0,
+    "total_est_pla_g": 27.9,
+    "parts": [
+      {
+        "name": "part_D_1_body_black",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          138.0,
+          88.0,
+          11.0
+        ],
+        "z_min_mm": 0.0,
+        "z_max_mm": 11.0,
+        "volume_mm3": 36972.5,
+        "est_pla_g": 27.5
+      },
+      {
+        "name": "part_D_2_lines_white",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          122.8,
+          72.8,
+          0.6
+        ],
+        "z_min_mm": 0.0,
+        "z_max_mm": 0.6,
+        "volume_mm3": 431.5,
+        "est_pla_g": 0.3
+      },
+      {
+        "name": "part_D_3_accent_blue",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          104.23,
+          26.02,
+          0.6
+        ],
+        "z_min_mm": 0.0,
+        "z_max_mm": 0.6,
+        "volume_mm3": 179.9,
+        "est_pla_g": 0.1
+      }
+    ]
+  },
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "part_b_valid_watertight_z0": true,
+    "part_c_valid_watertight_z0": true,
+    "plate_bc_gap_ok": true,
+    "part_d_ams_all_valid_watertight_z0": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v019/model.py": "2c7bd7ed35ff4e0076eb63b7c8e757c9aa3c718a26122f003a97cdf5b9926997",
+    "Design/v019/params.json": "8dc4ab66f69c87bf4ff493b3c7fc48f480ab93595cf43948471b51d7c5e3b141"
+  },
+  "artifacts": {
+    "Exports/v019/build.json": "3e44b697cd7e661d40a86bf3db15ef9aa134d396c495a688120cf3cceabde335",
+    "Exports/v019/model.3mf": "cc97ac8d195eaa1c6c7516b2a19da1d7d5f53aef9bbc1ba9f39b68ecb4eac39d",
+    "Exports/v019/model.glb": "4a28b1d982ef7ec5f99cfb01e1005e1ac4e796c5d4c0b376cd9aa6c12925e167",
+    "Exports/v019/model.step": "b932bdb62b39681712c1908b9841f805339daa55bafd7ded4a0555f6c83da1e3",
+    "Exports/v019/model.stl": "377b708efe3c32222a14ee7a5472c2c85b6871a0872fa8a02e53455b2e7b7f9d",
+    "Preview/v019/D_final_preview.png": "7e725c572b328ef197fda9f07217242ca1ea8a36a7932b33a77a79639d3bc1d8",
+    "Preview/v019/cover.png": "7e725c572b328ef197fda9f07217242ca1ea8a36a7932b33a77a79639d3bc1d8",
+    "Preview/v019/dimensions.json": "bf361c7b60757c1c68b1c1acc1d17b05b2843859e0e0319215e00c1533601201",
+    "Print/v019/plate_BCD_ams_3color.3mf": "ec339fc6c129e6b2968c5f5f720e847ec7bc5d1cf77ac85877aaa34931fb2820",
+    "Print/v019/plate_BC_longshoe.3mf": "00b58c5b7ec5e9a2c813a473ffa5b527585cf06490489fb51281811593952117",
+    "Print/v019/plate_D_ams_flush_3color.3mf": "0e4b1ef9e7236462c185053a12f84c6bcc3d2abc8b36bd39922fc246c7c84383"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "engine": "build123d",
+  "revision": "v002",
+  "built_at": "2026-11-26T14:58:04.465998+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    134.0,
+    260.0,
+    110.0
+  ],
+  "volume_mm3": 154625.666,
+  "estimated_pla_grams": 67.1,
+  "parts": [
+    "part_A_left",
+    "part_A_right",
+    "part_B_rear_lock",
+    "part_C_front_stop"
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "fits_a1_bed_diagonal_flat": true
+  },
+  "verified": true,
+  "verification_limits": [
+    "Front/rear hook drops & gaps use placeholder dimensions; verify shelf fit with test print before final print"
+  ],
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v002/model.py": "bd0ca0d39e088df305276621c0eca68aed42af58e97e1fc03b2e1b0c786eb9cd",
+    "Design/v002/params.json": "15f19295660578a57b1ca110267c95b126613e9a5ceac208e62e4e90b2624187"
+  },
+  "artifacts": {
+    "Exports/v002/model.3mf": "79bd45a2e85f3912414e92afa06b7430d4f2387e2b06e11157c0435f1daead0f",
+    "Exports/v002/model.glb": "1276899e09e180389426e70045edd1028769fbc19edd5416169754ffe35dd15c",
+    "Exports/v002/model.step": "f640c0aaf7704037ab15f0d3c3df803d1c6188a5adba704e9c5f809d93a6894b",
+    "Exports/v002/model.stl": "453cf92d29896215bcd0c33b7c2c6040462d8b0453f81aa51665ecdc502ba154",
+    "Preview/v002/front.svg": "f217c24cb870c1bcdd9bedc145860ff51341562ee5bb5cc98d8a7ba3804b7d47",
+    "Preview/v002/right.svg": "74407f00dd8532765e66ccf2376cb694d389c4e0cf53e425eed5bd0d169804cf",
+    "Preview/v002/top.svg": "437871d86d887d59d9c1e70370286211a7053a5e47b54fa3cf0cdcc29eab743d"
+  }
+}

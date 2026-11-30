@@ -1,0 +1,14 @@
+{
+  "dimensions_mm": [
+    306.0,
+    3.0,
+    208.0
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true
+  }
+}

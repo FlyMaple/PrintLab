@@ -1,0 +1,19 @@
+{
+  "revision": "v001",
+  "purpose": "多公差獨立掛勾試模組（測試辦公室金屬層架 3-4mm 溝槽緊配與燕尾快拆接口）",
+  "units": "mm",
+  "tab_thicknesses_mm": [2.6, 2.9, 3.2, 3.5, 3.8],
+  "tab_depth_mm": 12.0,
+  "tab_tip_chamfer_mm": 0.8,
+  "detent_height_mm": 0.45,
+  "hook_width_mm": 18.0,
+  "neck_height_mm": 14.0,
+  "neck_thickness_mm": 5.0,
+  "arm_reach_mm": 16.0,
+  "dovetail_top_width_mm": 16.0,
+  "dovetail_bottom_width_mm": 22.0,
+  "dovetail_height_mm": 6.0,
+  "base_length_mm": 24.0,
+  "spacing_x_mm": 28.0,
+  "printer_volume_mm": [256.0, 256.0, 256.0]
+}

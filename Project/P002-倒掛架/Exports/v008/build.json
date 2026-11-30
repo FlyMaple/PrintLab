@@ -1,0 +1,61 @@
+{
+  "engine": "build123d",
+  "revision": "v008",
+  "built_at": "2026-11-26T15:21:28.469291+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    136.0,
+    260.0,
+    114.0
+  ],
+  "volume_mm3": 337505.418,
+  "estimated_pla_grams": 146.5,
+  "matched_front_corner_radius_mm": 4.5,
+  "parts": [
+    "part_A_left",
+    "part_A_right",
+    "part_B_rear_lock",
+    "part_C_front_stop",
+    "part_D_front_cover"
+  ],
+  "glb_preview_extras": [
+    "sim_tissue_pack (90W x 190L x 100H mm, translucent purple)"
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "fits_a1_bed_diagonal_flat": true
+  },
+  "verified": true,
+  "verification_limits": [
+    "Front/rear hook drops & gaps use placeholder dimensions; verify shelf fit before final print"
+  ],
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v008/model.py": "2918f701dd6daefd5f4f7f174990dd1a1e3d5aaca566d42a17e90dd8c24ffde5",
+    "Design/v008/params.json": "36457d395305d1119a9e18f16dfca725dfced8fb58eb97d9a5e91cf35bb891ac"
+  },
+  "artifacts": {
+    "Exports/v008/build.json": "131ad28e3ae8e6c13d2033b8e885252707785c05bdaaaee3342ea9a0830b4e24",
+    "Exports/v008/model.3mf": "0a70186e2d52f1f199d301a61cf5c516a02b93e577debd4a73c5ed49174fcbb9",
+    "Exports/v008/model.glb": "a24c5ebf9a58e6557bf1a757913671800ca0999b58b707dcacd9835bd38f03b1",
+    "Exports/v008/model.step": "b2ed57d427385c51529d0a6c5780cb28ad52db4d49f9831e0699035dc5f1715d",
+    "Exports/v008/model.stl": "5713872cbc9a7f0a9922f0ec409618bec67afbfc7f0b4c5b8220661acbe530ce",
+    "Preview/v008/dimensions.json": "5fc025ad4325a1c094878e701bfc70a5ef950da0dee18e21a3c86af24e46a2eb",
+    "Preview/v008/front.svg": "e0b3a2a708656e11b10bc6527ed1a5b2bbe7368387629d3f01fb9064b950a85a",
+    "Preview/v008/right.svg": "988342063aeb724173aa389b6db3d9c23bb0d69b9dec1eb43e2decef81e09b77",
+    "Preview/v008/top.svg": "43d54fd9b1f05fec6a2a28f0a20febb505ccdf16d98d27bb5145509bace752da"
+  }
+}

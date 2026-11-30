@@ -1,0 +1,58 @@
+{
+  "engine": "build123d",
+  "revision": "v013",
+  "built_at": "2026-11-26T15:42:08.133969+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    138.0,
+    260.0,
+    106.0
+  ],
+  "volume_mm3": 340348.342,
+  "estimated_pla_grams": 147.7,
+  "parts": [
+    "part_A_left",
+    "part_A_right",
+    "part_B_rear_lock",
+    "part_C_front_stop",
+    "part_D_front_cover"
+  ],
+  "glb_preview_extras": [
+    "sim_tissue_pack (100W x 190L x 90H mm, translucent purple)"
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "fits_a1_bed_diagonal_flat": true
+  },
+  "verified": true,
+  "verification_limits": [
+    "Physical shelf hook fit and dovetail slide feel should be verified with a quick test print on Bambu Lab A1"
+  ],
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v013/model.py": "406ee4c1bb3b43bd38b0cd874ec005ae947b4c5984500846f2db549b3304b816",
+    "Design/v013/params.json": "181389206e4109ceb5636537322c5c990d88a243738fc960ddeaac3a5e640569"
+  },
+  "artifacts": {
+    "Exports/v013/model.3mf": "d7071a4d69896d096b87c0dde4acab09602e9f274efaf8aff2c2cf06a4b83068",
+    "Exports/v013/model.glb": "a2cb51eb30a12a2ff196eb654aff41581e33a8467ce7c3a8166b3ae34eb6ffb2",
+    "Exports/v013/model.step": "f7ef4ab681a9c8c07d0b9db6bc424ee1cdf737b806ea16e281bd25c89e4abe4c",
+    "Exports/v013/model.stl": "a38acb77580ba483293db603ee1825c93b2f71cff6023da8b2166e67a5115b43",
+    "Preview/v013/front.svg": "e013f2183dd9f19d18b1d3f3cd4181eb8bba3f2aae262def6ad0bbce7bd68d95",
+    "Preview/v013/right.svg": "ed776cc850313f9f84158d857b123bc2677ba542be84fd8dd41221882caee9f1",
+    "Preview/v013/top.svg": "f8bf7f50187af61eeb1ef0491c70e9050db1158c8d70a68ea759e1632eec983a"
+  }
+}

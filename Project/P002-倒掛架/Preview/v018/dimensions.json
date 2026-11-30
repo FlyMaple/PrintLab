@@ -1,0 +1,15 @@
+{
+  "dimensions_mm": [
+    138.0,
+    260.0,
+    106.0
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "part_d_watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "plate_d_z_zero": true
+  }
+}

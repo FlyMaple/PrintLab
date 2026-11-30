@@ -1,0 +1,48 @@
+{
+  "engine": "build123d",
+  "revision": "v001",
+  "built_at": "2026-11-26T09:21:21.673393+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    136.0,
+    32.0,
+    18.0
+  ],
+  "volume_mm3": 23121.631,
+  "estimated_pla_grams": 12.9,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "within_a1_volume": true
+  },
+  "verified": true,
+  "verification_limits": [
+    "Tolerance gauge only; physical groove fit requires test print on Bambu Lab A1"
+  ],
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  },
+  "source_sha256": {
+    "Design/v001/model.py": "480816a74a8031c9cb814c2bbe481c1379402a43e3fe3c7eaa42495d78770e46",
+    "Design/v001/params.json": "9d226db984bb8e05f2667d00eeb49a500ba60639558cb5962bab69460f0201a5"
+  },
+  "artifacts": {
+    "Exports/v001/model.3mf": "70c7e412c5096ac9c817d6644fbc924811e00eea838cb67fcac9a30dee566e4e",
+    "Exports/v001/model.glb": "87539b66a9662b9f10e9cc405274f6c2554f489b38c15f47f66cfdb5d55106df",
+    "Exports/v001/model.step": "7866085981b549a8cef0c58c7ee4e47cdf73fe6a09be3dfe60caae6d29e89762",
+    "Exports/v001/model.stl": "26140a4dd05c282908ed94662225a395a3acd7508c449ae4de7149cd31e04e76",
+    "Preview/v001/front.svg": "0220c50183930d8a657a85d146f893f45d4492ede8ed08afe62857db9045ff05",
+    "Preview/v001/right.svg": "c07b51525ec159e90ca71ab710e261a03699f7b8cfc41b6ecdbd550ab6652f04",
+    "Preview/v001/top.svg": "a6ca0ce5c93e06639b9d95834c357d2c11f58f155c9617c5a74c431b91f9c3a1"
+  }
+}
