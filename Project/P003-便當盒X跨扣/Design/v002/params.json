@@ -1,0 +1,19 @@
+{
+  "revision": "v002",
+  "purpose": "P003 便當盒 X 跨扣 v002：收斂底部外翻撥耳至極簡 1.5mm（不卡便當袋）＋ 全身所有尖角與側緣全面導圓角防刮手",
+  "units": "mm",
+  "lunchbox_od_mm": 142.0,
+  "lunchbox_height_mm": 72.0,
+  "radial_clearance_mm": 0.6,
+  "vertical_clearance_mm": 0.4,
+  "arm_width_mm": 16.0,
+  "arm_thickness_mm": 3.4,
+  "hub_thickness_mm": 5.2,
+  "hub_length_mm": 32.0,
+  "interlock_clearance_mm": 0.2,
+  "hook_inward_mm": 5.0,
+  "hook_tip_thickness_mm": 3.4,
+  "thumb_flare_out_mm": 1.5,
+  "edge_fillet_mm": 1.2,
+  "printer_volume_mm": [256.0, 256.0, 256.0]
+}

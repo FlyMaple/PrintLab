@@ -1,0 +1,29 @@
+{
+  "engine": "trimesh+manifold3d",
+  "revision": "v002",
+  "built_at": "2026-12-01T16:38:10.861287+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    10.348
+  ],
+  "bumper_volume_mm3": 6473.4,
+  "est_pla_g": 5.6,
+  "comfort_bevels_mm": {
+    "outer_finger_edge_45deg": 0.75,
+    "inner_phone_glass_edge_45deg": 0.55,
+    "verified_measured_outer_bevel_mm": 0.758
+  },
+  "checks": {
+    "watertight": true,
+    "center_100pct_open": true,
+    "outer_comfort_bevel_verified": true
+  },
+  "verified": true
+}

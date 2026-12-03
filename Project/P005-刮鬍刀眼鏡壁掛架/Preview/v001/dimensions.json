@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    156.0,
+    56.0,
+    51.96
+  ],
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "zero_support_wall_down": true
+  }
+}

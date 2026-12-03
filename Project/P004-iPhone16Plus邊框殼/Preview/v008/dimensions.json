@@ -1,0 +1,16 @@
+{
+  "dimensions_mm": [
+    82.82,
+    165.68,
+    13.5
+  ],
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "total_thickness_13p5mm": true,
+    "rear_rim_zero_steep_overhang": true,
+    "camera_plateau_zero_interference": true,
+    "pla_snap_fit_verified": true,
+    "camera_cutout_outer_flared_round_in": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "engine": "build123d",
+  "revision": "v002",
+  "built_at": "2026-11-30T14:01:06.580742+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    118.507,
+    118.507,
+    81.0
+  ],
+  "plate_X_clamp_2pcs": {
+    "file": "Print/v002/plate_X_clamp_2pcs.3mf",
+    "gap_y_mm": 27.0,
+    "total_est_pla_g": 28.0,
+    "parts": [
+      {
+        "name": "part_A_upper_arch",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          153.0,
+          81.0,
+          16.0
+        ],
+        "z_min_mm": -0.0,
+        "z_max_mm": 16.0,
+        "volume_mm3": 17347.2,
+        "est_pla_g": 14.0
+      },
+      {
+        "name": "part_B_lower_arch",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          153.0,
+          81.0,
+          16.0
+        ],
+        "z_min_mm": -0.0,
+        "z_max_mm": 16.0,
+        "volume_mm3": 17347.2,
+        "est_pla_g": 14.0
+      }
+    ]
+  },
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "symmetric_x_cross": true,
+    "part_a_valid_watertight_z0": true,
+    "part_b_valid_watertight_z0": true,
+    "plate_bounds_ok": true,
+    "plate_gap_ok": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  }
+}

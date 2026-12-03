@@ -1,0 +1,11 @@
+{
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    10.348
+  ],
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true
+  }
+}

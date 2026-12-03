@@ -1,0 +1,22 @@
+{
+  "revision": "v003",
+  "purpose": "P003 便當盒 X 跨扣 v003：套用實測尺寸（上蓋外緣 Ø148.5mm、盒身 Ø143.3mm、總高 76.2mm、外緣到底部 70.0mm），調整腿厚 2.8mm 彈性佳不斷裂、底勾吃進盒底 4.2mm、全圓角防刮手",
+  "units": "mm",
+  "lunchbox_lid_od_mm": 148.5,
+  "lunchbox_body_od_mm": 143.3,
+  "lunchbox_height_mm": 76.2,
+  "lunchbox_rim_bottom_z_mm": 70.0,
+  "radial_clearance_mm": 0.65,
+  "vertical_clearance_mm": 0.3,
+  "arm_width_mm": 16.0,
+  "arm_thickness_mm": 2.8,
+  "top_bridge_thickness_mm": 3.4,
+  "hub_thickness_mm": 5.2,
+  "hub_length_mm": 32.0,
+  "interlock_clearance_mm": 0.2,
+  "hook_under_body_mm": 4.2,
+  "hook_tip_thickness_mm": 3.2,
+  "thumb_flare_out_mm": 1.5,
+  "edge_fillet_mm": 1.1,
+  "printer_volume_mm": [256.0, 256.0, 256.0]
+}

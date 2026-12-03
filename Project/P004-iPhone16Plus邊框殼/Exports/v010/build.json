@@ -1,0 +1,49 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v010",
+  "built_at": "2026-12-03T03:34:20.655707+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    82.82,
+    165.68,
+    13.5
+  ],
+  "thickness_budget_mm": {
+    "total_case_thickness": 13.5,
+    "front_glass_protrusion": 2.3,
+    "iphone_16_plus_body": 7.8,
+    "rear_frame_protrusion": 3.4
+  },
+  "camera_control_thumb_scoop_mm": {
+    "shifted_toward_power_mm": 2.0,
+    "measured_center_y": -28.87,
+    "inner_bore_length": 25.0,
+    "outer_flared_mouth_length": 27.1,
+    "rear_scoop_flush_width_at_z_minus_5p5": 23.43,
+    "rear_scoop_bottom_rim_retained": 0.8,
+    "inner_front_bridge_beam_z": 2.8
+  },
+  "preloaded_bambu_settings": {
+    "enable_support": 0,
+    "bridge_flow": 0.85,
+    "bridge_speed": 30,
+    "thick_bridges": 0,
+    "wall_loops": 4
+  },
+  "est_pla_g": 12.1,
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "total_thickness_13p5mm": true,
+    "rear_rim_zero_steep_overhang": true,
+    "camera_plateau_zero_interference": true,
+    "camera_cutout_shifted_plus_2mm": true,
+    "camera_rear_thumb_scoop_flush_aligned": true
+  },
+  "verified": true
+}

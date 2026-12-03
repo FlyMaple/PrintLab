@@ -1,0 +1,16 @@
+{
+  "dimensions_mm": [
+    124.18,
+    124.18,
+    81.0
+  ],
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "symmetric_x_cross": true,
+    "part_a_valid_watertight_z0": true,
+    "part_b_valid_watertight_z0": true,
+    "plate_bounds_ok": true,
+    "plate_gap_ok": true
+  }
+}

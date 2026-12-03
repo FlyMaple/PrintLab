@@ -1,0 +1,14 @@
+{
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    13.5
+  ],
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "total_thickness_13p5mm": true,
+    "camera_cutout_inner_25mm": true,
+    "camera_cutout_outer_flared_round_in": true
+  }
+}

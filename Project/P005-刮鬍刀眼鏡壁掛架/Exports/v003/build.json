@@ -1,0 +1,31 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v003",
+  "built_at": "2026-12-02T08:50:54.410245+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    160.0,
+    56.09,
+    52.27
+  ],
+  "est_pla_g": 51.2,
+  "designer_upgrades": {
+    "drainage_louvers": "9 sculpted slots (40/34 x 4.2 mm) with R1.2mm funnel-rounded top mouths",
+    "support_ribs": "2 concave-arch ribs with R1.0mm rounded spines",
+    "backplate_wings": "R6.0mm sculpted curved transitions",
+    "forward_slope_deg": 2.5,
+    "width_mm": 160.0
+  },
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "width_exact_160mm": true,
+    "zero_support_wall_down": true
+  },
+  "verified": true
+}

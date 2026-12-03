@@ -1,0 +1,37 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v001",
+  "built_at": "2026-12-02T08:40:25.430101+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    156.0,
+    56.0,
+    51.96
+  ],
+  "print_bed_size_mm": [
+    156.0,
+    51.96,
+    56.0
+  ],
+  "est_pla_g": 53.1,
+  "shelf_specs_mm": {
+    "width": 156.0,
+    "depth": 56.0,
+    "clearance_above_razor_hooks": 32.0,
+    "raised_anti_slip_lip_height": 4.5,
+    "front_corner_radius": 12.0,
+    "edge_fillet": 1.4,
+    "drainage_slots": "2 x (36 x 3.2 mm)"
+  },
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "zero_support_wall_down": true
+  },
+  "verified": true
+}

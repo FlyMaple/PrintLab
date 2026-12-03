@@ -1,0 +1,42 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v004",
+  "built_at": "2026-12-02T10:19:12.700196+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    13.5
+  ],
+  "thickness_budget_mm": {
+    "total_case_thickness": 13.5,
+    "front_glass_protrusion": 1.5,
+    "iphone_16_plus_body": 7.8,
+    "rear_frame_protrusion": 4.2
+  },
+  "camera_control_cutout_mm": {
+    "measured_opening_length": 25.0,
+    "measured_front_bridge_beam_z": 2.0,
+    "measured_rear_wall_z": 4.2
+  },
+  "preloaded_bambu_settings": {
+    "enable_support": 0,
+    "bridge_flow": 0.85,
+    "bridge_speed": 30,
+    "thick_bridges": 0,
+    "wall_loops": 6
+  },
+  "est_pla_g": 13.6,
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "total_thickness_13p5mm": true,
+    "camera_cutout_25mm": true
+  },
+  "verified": true
+}

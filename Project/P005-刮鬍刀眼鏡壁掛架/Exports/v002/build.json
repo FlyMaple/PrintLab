@@ -1,0 +1,37 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v002",
+  "built_at": "2026-12-02T08:47:50.839504+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    160.0,
+    56.09,
+    52.27
+  ],
+  "print_bed_size_mm": [
+    160.0,
+    52.27,
+    56.09
+  ],
+  "est_pla_g": 52.5,
+  "shelf_specs": {
+    "width_mm": 160.0,
+    "depth_mm": 56.0,
+    "forward_slope_deg": 2.5,
+    "forward_grade_pct": 4.4,
+    "front_drop_mm": 2.44,
+    "drainage_slots": "7 x (38 x 5.0 mm) longitudinal slots (5mm zero-sag print width!)"
+  },
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "width_exact_160mm": true,
+    "zero_support_wall_down": true
+  },
+  "verified": true
+}

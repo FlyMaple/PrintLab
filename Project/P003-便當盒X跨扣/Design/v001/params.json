@@ -1,0 +1,20 @@
+{
+  "revision": "v001",
+  "purpose": "P003 便當盒 X 跨扣 v001：14cm 圓形不鏽鋼便當盒雙片側躺互鎖 45° X 交叉四扣（預設外徑 142mm、總高 72mm，待實測微調）",
+  "units": "mm",
+  "lunchbox_od_mm": 142.0,
+  "lunchbox_height_mm": 72.0,
+  "radial_clearance_mm": 0.6,
+  "vertical_clearance_mm": 0.4,
+  "arm_width_mm": 16.0,
+  "arm_thickness_mm": 3.4,
+  "hub_thickness_mm": 5.2,
+  "hub_length_mm": 32.0,
+  "interlock_clearance_mm": 0.2,
+  "hook_inward_mm": 5.5,
+  "hook_tip_thickness_mm": 3.4,
+  "thumb_flare_out_mm": 5.5,
+  "corner_radius_mm": 8.0,
+  "edge_fillet_mm": 1.0,
+  "printer_volume_mm": [256.0, 256.0, 256.0]
+}

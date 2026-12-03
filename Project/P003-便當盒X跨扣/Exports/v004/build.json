@@ -1,0 +1,84 @@
+{
+  "engine": "build123d",
+  "revision": "v004",
+  "built_at": "2026-12-01T01:10:40.913953+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    122.408,
+    122.408,
+    85.4
+  ],
+  "test_slice_3mm": {
+    "file": "Print/v004/test_slice_3mm.3mf",
+    "stats": {
+      "name": "test_slice_3mm",
+      "valid": true,
+      "watertight": true,
+      "size_mm": [
+        158.4,
+        85.4,
+        3.0
+      ],
+      "z_min_mm": 0.0,
+      "z_max_mm": 3.0,
+      "volume_mm3": 3272.7,
+      "est_pla_g": 2.6
+    }
+  },
+  "plate_X_clamp_2pcs": {
+    "file": "Print/v004/plate_X_clamp_2pcs.3mf",
+    "gap_y_mm": 26.6,
+    "total_est_pla_g": 26.4,
+    "parts": [
+      {
+        "name": "part_A_upper_arch",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          158.4,
+          85.4,
+          16.0
+        ],
+        "z_min_mm": -0.0,
+        "z_max_mm": 16.0,
+        "volume_mm3": 16436.7,
+        "est_pla_g": 13.2
+      },
+      {
+        "name": "part_B_lower_arch",
+        "valid": true,
+        "watertight": true,
+        "size_mm": [
+          158.4,
+          85.4,
+          16.0
+        ],
+        "z_min_mm": -0.0,
+        "z_max_mm": 16.0,
+        "volume_mm3": 16436.7,
+        "est_pla_g": 13.2
+      }
+    ]
+  },
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "symmetric_x_cross": true,
+    "part_a_valid_watertight_z0": true,
+    "part_b_valid_watertight_z0": true,
+    "test_slice_valid_watertight_z0": true,
+    "plate_bounds_ok": true,
+    "plate_gap_ok": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2"
+  }
+}

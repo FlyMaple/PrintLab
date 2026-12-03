@@ -1,0 +1,36 @@
+{
+  "engine": "trimesh+manifold3d",
+  "revision": "v001",
+  "built_at": "2026-12-01T16:33:15.042134+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    10.348
+  ],
+  "original_volume_mm3": 22563.5,
+  "bumper_volume_mm3": 6655.4,
+  "removed_backplate_mm3": 15908.1,
+  "est_pla_g": 5.8,
+  "cutout_mm": {
+    "width": 74.2,
+    "height": 157.0,
+    "corner_radius": 11.0,
+    "rear_retaining_lip_mm": 1.85
+  },
+  "outputs": {
+    "print_3mf": "Print/v001/16plus_zigzag_bumper_only.3mf",
+    "windows_downloads": "/mnt/c/Users/Skye/Downloads/16plus_zigzag_bumper_only.3mf"
+  },
+  "checks": {
+    "watertight": true,
+    "center_100pct_open": true,
+    "positive_volume": true
+  },
+  "verified": true
+}

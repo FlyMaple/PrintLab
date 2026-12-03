@@ -1,0 +1,60 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v008",
+  "built_at": "2026-12-03T03:12:02.178228+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    82.82,
+    165.68,
+    13.5
+  ],
+  "thickness_budget_mm": {
+    "total_case_thickness": 13.5,
+    "front_glass_protrusion": 2.3,
+    "iphone_16_plus_body": 7.8,
+    "rear_frame_protrusion": 3.4
+  },
+  "pla_snap_fit_mm": {
+    "xy_clearance_scale": 1.00385,
+    "measured_inner_cavity_w": 78.18,
+    "measured_front_opening_w": 77.0,
+    "measured_front_opening_h": 160.1,
+    "snap_undercut_per_side_vs_iphone": 0.4,
+    "front_inner_leadin_chamfer_45deg": 0.7
+  },
+  "rear_compound_edge_mm": {
+    "bottom_chamfer_45deg": 0.7,
+    "tangent_arc_radius": 2.2,
+    "overhang_gt_50deg_area_mm2": 0.0
+  },
+  "camera_control_cutout_mm": {
+    "inner_bore_length": 25.0,
+    "outer_flared_mouth_length": 27.1,
+    "outer_to_inner_fillet_radius": 1.05,
+    "inner_front_bridge_beam_z": 2.8,
+    "inner_rear_wall_z": 3.4
+  },
+  "preloaded_bambu_settings": {
+    "enable_support": 0,
+    "bridge_flow": 0.85,
+    "bridge_speed": 30,
+    "thick_bridges": 0,
+    "wall_loops": 4
+  },
+  "est_pla_g": 12.1,
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "total_thickness_13p5mm": true,
+    "rear_rim_zero_steep_overhang": true,
+    "camera_plateau_zero_interference": true,
+    "pla_snap_fit_verified": true,
+    "camera_cutout_outer_flared_round_in": true
+  },
+  "verified": true
+}

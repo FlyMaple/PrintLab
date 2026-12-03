@@ -1,0 +1,41 @@
+{
+  "engine": "trimesh+manifold3d",
+  "revision": "v003",
+  "built_at": "2026-12-01T23:16:14.718848+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    10.348
+  ],
+  "bumper_volume_mm3": 7314.9,
+  "est_pla_g": 6.3,
+  "reinforcement_mm": {
+    "rear_lip_width": 2.8,
+    "corner_gusset_radius": 18.0,
+    "outer_bevel_45deg": 0.65,
+    "inner_bevel_45deg": 0.5
+  },
+  "bridge_audit": [
+    {
+      "side": "left",
+      "span_mm": 131.37,
+      "z_mm": 0.95,
+      "center_xy": [
+        -7.4,
+        10.9
+      ],
+      "risk": "high (>22mm)"
+    }
+  ],
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true
+  },
+  "verified": true
+}

@@ -1,0 +1,30 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v004",
+  "built_at": "2026-12-02T09:01:59.835842+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "3mf": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    160.0,
+    56.1,
+    52.27
+  ],
+  "est_pla_g": 54.6,
+  "overhang_audit_gt_52deg": {
+    "razor_hook_zone_Z_le_20mm_area_mm2": 261.8,
+    "slot_micro_arches_4p2mm_area_mm2": 105.5,
+    "front_lip_zone_Z_gt_45mm_area_mm2": 0.0
+  },
+  "support_strategy": "tree(auto) build-plate-only -> ONLY supports hidden undersides of original 3 razor hooks (Z=15..18mm); entire new glasses shelf is 45-deg self-supporting!",
+  "checks": {
+    "watertight": true,
+    "single_connected_body": true,
+    "width_exact_160mm": true,
+    "shelf_overhang_audited": true
+  },
+  "verified": true
+}

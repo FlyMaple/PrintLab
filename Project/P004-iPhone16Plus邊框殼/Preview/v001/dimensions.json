@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    82.502,
+    165.044,
+    10.348
+  ],
+  "checks": {
+    "watertight": true,
+    "center_100pct_open": true,
+    "positive_volume": true
+  }
+}
