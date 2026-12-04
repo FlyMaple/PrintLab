@@ -4,6 +4,8 @@
 
 PrintLab 工作台可在未连接设备时启动。接入 Bambuddy 后提供状态、材料与打印历史。本版本的切片检查与发送适配来自 X2D 项目，其他拓竹机型需要先验证对应配置与接口。
 
+> **Bambu Lab A1 規範（Follow `3d-hub`）**：涉及全尺寸 Bambu Lab A1（搭配 AMS Lite）的自訂 G-code、清板推件、擦噴嘴安全邊界與 PLA 切片基準，一律遵循 `3d-hub` 的常青文件（`../3d-hub/knowledge/slicing/bambu-a1-custom-gcode-bed-clear-wipe.md` 與 `bambu-a1-pla-bridging.md`）；後續任何實測更新須同步回寫 `3d-hub`。
+
 | 路线 | 当前范围 |
 | --- | --- |
 | 官方 Studio，由 Codex 操作界面 | Agent 打开具体切片包，核对机型、板型、材料与发送选项，使用 PrintLab 的批准与单次预约记录，点击一次发送后读回设备。需要当前 Codex 具备桌面控制能力。 |

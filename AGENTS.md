@@ -37,6 +37,13 @@ Sara 负责设备、材料、故障和配件。Mike 负责工作台、工具和�
 
 打印授权绑定具体模型版本、切片文件、设备、材料与当次清板事实。使用 `printlab approve / submit / reconcile` 的同一任务记录。首次设置、建模、切片、测试均保持无设备动作。准备发送时先核对已有任务，结果不明先对账，避免重复发送。官方 Studio 路线见 `Context/official-studio-dispatch.md`。
 
+### 3d-hub 知識庫遵循規範（Follow SSOT）
+
+所有 Bambu Lab A1 切片基準、自訂 G-code、清板與擦嘴安全邊界，**一律 follow `3d-hub`（`/home/nebula/side_project/3d-hub/knowledge/slicing/`）**：
+- **自訂 G-code 清板與擦嘴安全規格**：[`bambu-a1-custom-gcode-bed-clear-wipe.md`](../3d-hub/knowledge/slicing/bambu-a1-custom-gcode-bed-clear-wipe.md)（嚴守危險邊界、XY `10..246 mm` 護欄、禁止帶件盲歸零與負 Z、清板與擦嘴獨立驗證）。
+- **PLA 橋接最佳參數基準**：[`bambu-a1-pla-bridging.md`](../3d-hub/knowledge/slicing/bambu-a1-pla-bridging.md)（`T2`：`bridge_flow=0.85`、`bridge_speed=30`、`thick_bridges=0`）。
+- **雙向同步原則**：在 PrintLab 專案中取得任何新的實機驗證數據、參數調校或 G-code 規格更新時，**必須隨時回寫更新至 `3d-hub`**，確保 `3d-hub` 維持單一真相來源（SSOT）。
+
 设备完成后进入实物检查。使用者确认配合、外观、强度或使用体验后，再登记验收结果。
 
 ## 第三方来源与发布
