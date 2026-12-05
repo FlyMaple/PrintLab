@@ -1,0 +1,47 @@
+{
+  "engine": "build123d",
+  "revision": "v003",
+  "built_at": "2026-12-05T15:29:19.882561+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "anti_fatigue_engineering": {
+    "static_creep_when_latched": "zero (inner cavity +0.6/+0.3 mm relaxed fit)",
+    "tapered_arm_mm": {
+      "spine": 3.8,
+      "root": 3.4,
+      "tip": 2.2
+    },
+    "deflection_per_side_mm": 2.0,
+    "estimated_peak_bending_strain_pct": 0.29,
+    "pla_yield_strain_limit_pct": 1.8,
+    "safety_factor_vs_pla_yield": 6.2
+  },
+  "calibrated_case_waist_mm": {
+    "measured_width": 67.8,
+    "measured_thickness": 29.5,
+    "inner_cavity_w": 68.39999999999999,
+    "inner_cavity_h": 29.8,
+    "left_entry_mouth_gap": 25.5
+  },
+  "recommended_slicing": {
+    "layer_height_mm": 0.2,
+    "wall_loops": 5,
+    "enable_support": 0,
+    "material_preference": "PETG (best) or PLA (safe at 0.29% strain)",
+    "est_pla_g": 8.9
+  },
+  "dimensions_mm": [
+    69.12,
+    35.6,
+    18.0
+  ],
+  "checks": {
+    "watertight": true,
+    "zero_support_flat_print": true,
+    "peak_strain_under_0p5_pct": true
+  },
+  "verified": true
+}

@@ -1,0 +1,13 @@
+{
+  "dimensions_mm": [
+    73.2,
+    35.0,
+    18.0
+  ],
+  "checks": {
+    "watertight": true,
+    "full_wrap_length_ok": true,
+    "zero_support_flat_print": true,
+    "peak_strain_under_0p5_pct": false
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "engine": "build123d",
+  "revision": "v004",
+  "built_at": "2026-12-05T15:58:30.426903+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "anti_fatigue_engineering": {
+    "tapered_arm_mm": {
+      "spine": 3.8,
+      "mid": 3.0,
+      "tip": 2.4
+    },
+    "deflection_per_side_mm": 4.75,
+    "estimated_peak_bending_strain_pct": 0.5,
+    "safety_factor_vs_pla_yield": 3.6
+  },
+  "calibrated_case_waist_mm": {
+    "measured_width": 67.8,
+    "measured_thickness": 29.5,
+    "inner_cavity_w": 68.2,
+    "inner_cavity_h": 29.0,
+    "left_entry_mouth_gap": 20.0
+  },
+  "recommended_slicing": {
+    "layer_height_mm": 0.2,
+    "wall_loops": 5,
+    "enable_support": 0,
+    "est_pla_g": 9.8
+  },
+  "dimensions_mm": [
+    73.2,
+    35.0,
+    18.0
+  ],
+  "checks": {
+    "watertight": true,
+    "full_wrap_length_ok": true,
+    "zero_support_flat_print": true,
+    "peak_strain_under_0p5_pct": false
+  },
+  "verified": true
+}

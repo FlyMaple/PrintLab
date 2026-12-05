@@ -1,0 +1,40 @@
+{
+  "engine": "build123d",
+  "revision": "v002",
+  "built_at": "2026-12-05T15:26:24.576443+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "calibrated_case_waist_mm": {
+    "measured_width": 67.8,
+    "measured_thickness": 29.5,
+    "inner_cavity_w": 68.39999999999999,
+    "inner_cavity_h": 29.8,
+    "inner_corner_r": 12.0
+  },
+  "clip_dimensions_mm": {
+    "band_width": 18.0,
+    "arm_wall_thickness": 3.0,
+    "right_spine_thickness": 3.6,
+    "left_entry_mouth_gap": 24.5,
+    "minimalist_no_tab": true
+  },
+  "recommended_slicing": {
+    "layer_height_mm": 0.2,
+    "wall_loops": 5,
+    "enable_support": 0,
+    "est_pla_g": 9.2
+  },
+  "dimensions_mm": [
+    70.1,
+    35.8,
+    18.0
+  ],
+  "checks": {
+    "watertight": true,
+    "zero_support_flat_print": true
+  },
+  "verified": true
+}
