@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    33.0,
+    13.0,
+    14.0
+  ],
+  "checks": {
+    "watertight": true,
+    "outer_d_13mm": true,
+    "zero_support_needed": true
+  }
+}

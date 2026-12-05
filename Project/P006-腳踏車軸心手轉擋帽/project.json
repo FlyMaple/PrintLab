@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "name": "腳踏車軸心手轉擋帽",
+  "slug": "腳踏車軸心手轉擋帽",
+  "status": "completed",
+  "kind": "functional",
+  "created_at": "2026-12-05T13:02:00+00:00",
+  "updated_at": "2026-12-05T14:26:00+00:00",
+  "current_revision": "v003",
+  "bambuddy_project_id": null,
+  "summary": "腳踏車後輪軸心 3/8\"-26 TPI（Ø9.5mm / 牙距 0.977mm）非承重防刮手轉擋帽（v003 定案成對版：鎖定實測最順手 +0.35mm 徑向間隙、移除試印圓點、Ø13.0×14.0mm、24 槽淺直紋＋5.8mm 內六角孔）",
+  "latest_session": null
+}

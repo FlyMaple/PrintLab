@@ -1,0 +1,42 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v003",
+  "built_at": "2026-12-05T14:19:27.646875+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "thread_spec": {
+    "standard": "3/8\"-26 TPI (Bicycle Rear Axle)",
+    "nominal_major_d_mm": 9.525,
+    "pitch_mm": 0.9769,
+    "usable_depth_mm": 8.5,
+    "verified_radial_clearance_mm": 0.35
+  },
+  "cap_dimensions_mm": {
+    "outer_d": 13.0,
+    "total_h": 14.0,
+    "flutes": 24,
+    "top_hex_socket_af": 5.8,
+    "top_hex_socket_depth": 2.6,
+    "clean_top_no_dimples": true
+  },
+  "recommended_slicing": {
+    "layer_height_mm": 0.12,
+    "wall_loops": 4,
+    "enable_support": 0,
+    "est_pla_g_pair": 2.2
+  },
+  "dimensions_mm": [
+    33.0,
+    13.0,
+    14.0
+  ],
+  "checks": {
+    "watertight": true,
+    "outer_d_13mm": true,
+    "zero_support_needed": true
+  },
+  "verified": true
+}

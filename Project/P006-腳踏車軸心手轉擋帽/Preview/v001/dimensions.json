@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    52.0,
+    22.0,
+    14.0
+  ],
+  "checks": {
+    "cap_a_watertight": true,
+    "cap_b_watertight": true,
+    "zero_support_needed": true
+  }
+}
