@@ -12,6 +12,12 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+from forma_check import forma_version, resolve_forma_bin, run_forma_check
+
+
+def _resolve_forma(root: Path, config: dict) -> Path | None:
+    return resolve_forma_bin(root, config=config)
+
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -115,8 +121,12 @@ def main():
     preview.mkdir(parents=True, exist_ok=True)
     config = json.loads((root / 'Runtime/config.json').read_text(encoding="utf-8"))
     blender = config.get('blender_path')
-    if not blender or not Path(blender).is_file():
+    has_blender = bool(blender and Path(blender).is_file())
+    forma = _resolve_forma(root, config) if args.engine == 'cadquery' else None
+    if args.engine == 'blender' and not has_blender:
         raise ValueError('Blender is required for verified model previews')
+    if args.engine == 'cadquery' and not has_blender and not forma:
+        raise ValueError('Blender or native Forma is required for verified model previews')
     params = json.loads((src / 'params.json').read_text(encoding="utf-8"))
     inputs = {str(f.relative_to(src)): digest(f) for f in sorted(src.rglob('*'))
               if f.is_file() and f.suffix != '.blend' and '__pycache__' not in f.parts}
@@ -145,14 +155,30 @@ def main():
         worker = 'render'
     else:
         worker = 'build'
-    cmd = [blender, '--background', '--factory-startup', '--python-exit-code', '1',
-           '--python', str(Path(__file__).resolve()), '--', '--worker', worker,
-           '--source', str(src/'model.py'), '--params', str(src/'params.json'),
-           '--output', str(out), '--preview', str(preview)]
-    run = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-    (preview / 'render.log').write_text(run.stdout + run.stderr, encoding="utf-8")
-    if run.returncode:
-        raise RuntimeError('Blender failed; see ' + str(preview / 'render.log'))
+    forma_summary = None
+    if has_blender:
+        cmd = [blender, '--background', '--factory-startup', '--python-exit-code', '1',
+               '--python', str(Path(__file__).resolve()), '--', '--worker', worker,
+               '--source', str(src/'model.py'), '--params', str(src/'params.json'),
+               '--output', str(out), '--preview', str(preview)]
+        run = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+        (preview / 'render.log').write_text(run.stdout + run.stderr, encoding="utf-8")
+        if run.returncode:
+            raise RuntimeError('Blender failed; see ' + str(preview / 'render.log'))
+    else:
+        assert forma is not None
+        forma_summary, forma_log = run_forma_check(
+            out / 'model.stl',
+            preview,
+            forma,
+            size=1024,
+            views='all',
+            unit='mm',
+            strict=True,
+            quad_name='quad.png',
+            report_name='forma_check.json',
+        )
+        (preview / 'render.log').write_text(forma_log, encoding="utf-8")
     after_inputs = {str(f.relative_to(src)): digest(f) for f in sorted(src.rglob('*'))
                     if f.is_file() and f.suffix != '.blend' and '__pycache__' not in f.parts}
     if after_inputs != inputs:
@@ -164,10 +190,16 @@ def main():
               'consistent_winding': bool(mesh.is_winding_consistent), 'positive_volume': bool(mesh.volume > 0),
               'nonzero_dimensions': bool((mesh.extents > 0).all()),
               'within_conservative_x2d_volume': bool((mesh.extents <= [235.5,256,256]).all())}
+    if forma_summary is not None:
+        checks['forma_watertight'] = bool(forma_summary['watertight'])
+        checks['forma_manifold'] = bool(forma_summary['non_manifold_edges'] == 0)
     expected = params.get('expected_dimensions_mm')
     if expected:
         checks['expected_dimensions'] = bool(np.allclose(mesh.extents, expected, atol=0.15))
-    version['blender'] = subprocess.check_output([blender,'--version'],text=True).splitlines()[0]
+    if has_blender:
+        version['blender'] = subprocess.check_output([blender,'--version'],text=True).splitlines()[0]
+    elif forma is not None:
+        version['forma'] = forma_version(forma)
     data = {'engine':args.engine,'revision':args.revision,'built_at':datetime.now(timezone.utc).isoformat(),
             'units':{'parameters':'mm','geometry_engine':'mm' if args.engine == 'cadquery' else 'm','stl':'mm','glb':'m'},'dimensions_mm':[round(float(x),3) for x in mesh.extents],
             'volume_mm3':round(float(mesh.volume),3),'checks':checks,'verified':all(checks.values()),

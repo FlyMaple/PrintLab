@@ -11,11 +11,12 @@ PrintLab 发布包保留原创工作台、流程、适配接口与项目模板�
 | [CadQuery](https://github.com/CadQuery/cadquery) | 参数化结构和 STEP 桥接 | 在使用者虚拟环境中从 PyPI 安装。 |
 | [build123d](https://github.com/gumyr/build123d) | Text-to-CAD 的参数化几何能力 | 按 Text-to-CAD 原项目环境要求独立取得。 |
 | [bambu-printer-mcp](https://github.com/DMontgomery40/bambu-printer-mcp) | 独立离线切片检查；历史原生发送研究来源 | 安装脚本从 npm 独立下载固定 1.1.33，通过公开 MCP inspect_print_file 调用，不提供打印机凭据，不导入上游内部模块。历史原生发送仍不可用。 |
+| [Forma](https://github.com/wrong-nebula/forma) | 无头 STL 水密/非流形检查与四视角 PNG 预览 | 通过 `scripts/install_forma.py` 从 GitHub Releases 独立下载固定 `v0.4.5` 原生静态二进制至 `Runtime/third-party/forma/forma`（不内嵌源码），由 `Harness/bin/forma-check` 與 `build_model.py` fallback 调用。 |
 | [Hunyuan3D-Swift](https://github.com/ZimengXiong/Hunyuan3D-Swift) / [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | 可选图生外形候选 | 代码和模型权重分别从原作者取得并检查许可。`image3d` 保留本地适配源码，需要自行准备对应隔离环境和来源清单。 |
 
 ## 许可归属
 
-核对过的上游许可包括 Text-to-CAD 的 MIT、Bambuddy 的 AGPL-3.0 和 bambu-printer-mcp 的 GPL-2.0。使用者应以自己下载版本的 LICENSE 为准。上游的许可与署名继续适用，PrintLab 的非商用许可只覆盖 PrintLab 原创部分。
+核对过的上游许可包括 Text-to-CAD 的 MIT、Bambuddy 的 AGPL-3.0、bambu-printer-mcp 的 GPL-2.0 与 Forma 的 GPL-3.0。使用者应以自己下载版本的 LICENSE 为准。上游的许可与署名继续适用，PrintLab 的非商用许可只覆盖 PrintLab 原创部分。
 
 旧原生客户端通过进程内载入 `bambu-printer-mcp` 内部模块工作。首版发布包移除了该客户端、上游补丁和相关运行环境，保留本项目的历史任务读回与独立检查逻辑。首版 `bambu_native` 发送返回明确的不可用原因，官方 Studio 工作流在 `PRINTING.md` 中说明。
 

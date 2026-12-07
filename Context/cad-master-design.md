@@ -8,5 +8,6 @@
 - build123d 候选可经 STEP 交给现有 CadQuery 导出链。冻结 STEP 与输入参数，并核对转换前后尺寸和体积。
 - 检查最小壁厚、封闭性、连通体、重叠、装入/拆出路径及所需间隙。接触距离为零时继续检查穿透体积。
 - 当前脚本支持 cadquery/blender build。Text-to-CAD 的原生查看与导出由独立插件提供。
+- Linux 无头环境无 Blender 时，可通过 `./Harness/bin/forma-check <stl> --out-dir <Preview/vNNN>`（或 `Harness/build_model.py` 的 Forma 自动 fallback）执行水密/非流形检查并产出四视角 PNG 预览图，供 Agent 视觉自检（僅作辅助验证，不取代 CadQuery/build123d 参数化 B-Rep 主建模）。
 
 正式版本由当前项目负责人合入。候选使用独立路径，保留上一版和用户选择，版本变化使旧检查结果过期。

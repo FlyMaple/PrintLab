@@ -12,7 +12,8 @@ license: PolyForm Noncommercial 1.0.0; see the PrintLab repository LICENSE.md an
 
 - 首次安装：读取 README.md、AGENTS.md、docs/AGENT_START.md、docs/FIRST_RUN.md。先识别系统和缺少的前提，运行对应 setup/start 脚本；外部工具从原作者独立安装。不要假定 ChatGPT 有本机执行或聊天管理能力。
 - 开始设计或接续：读取 Context/profile.md、Context/workflow.md、设备档案；运行当前 CLI 的 --help 和 context，按 project.json 的 latest_session 继续原项目。新作品先了解用途、尺寸、设备、材料和验收标准。
-- 外形、CAD、切片：按 Context/image-to-print.md 和 Context/cad-master-design.md 继承已选方案；真实源模型导出预览，关键接口与实测独立核对。依据当前机器比较打印方向、材料、支撑、分盘及完整工时。
+- 外形、CAD、切片：按 Context/image-to-print.md 和 Context/cad-master-design.md 继承已选方案；真实源模型导出预览，关键接口与实测独立核对（Linux 无头环境可用 `./Harness/bin/forma-check <stl> --out-dir <dir>` 产出四视角 PNG 与水密检查）。依据当前机器比较打印方向、材料、支撑、分盘及完整工时。
+- 远端存取与双路径汇报：每次都须确保 PrintLab Studio（`8018`）与 Cloudflare Tunnel 可用；所有列出的档案位置一律同时提供「本機絕對路徑」＋「Cloudflare 遠端 URL（`/api/files/<PID>/...` 或 `/api/documents/...`）」。
 - 打印：先读 docs/PRINTING.md。只通过工作台/CLI 的统一批准和发送入口，绑定具体模型版本、切片文件、设备、材料与有效清板确认。安装或设计不授权打印。结果未知先对账，不自动重发；不借第三方插件绕过 PrintLab 检查。
 - 交接：用 CLI handoff 保存完成项、当前版本、证据、未知项与下一步，再通过 context 读回。设备已结束不等于实物合格。
 

@@ -33,6 +33,15 @@ Sara 负责设备、材料、故障和配件。Mike 负责工作台、工具和�
 
 遵循 `Context/image-to-print.md`，新外形两次选图后进入正式模型。真实模型按选定外形比较，接口、公差、装入路径、壁厚和承力分别检查。保留可编辑源，试模与成品共用接口参数，详见 `Context/cad-master-design.md`。
 
+### Forma 無頭幾何驗證與四視角預覽（Linux 輔助工具）
+
+- **定位**：作為 CadQuery / build123d 建模後的快速「水密／非流形健檢＋免 GPU 四視角預覽圖」輔助工具，**不取代**參數化 B-Rep 主建模。
+- **安裝方式**（獨立隔離於 `Runtime/third-party/forma/`，避免 GPL-3.0 耦合）：
+  `Runtime/venv/bin/python scripts/install_forma.py`
+- **執行指令**：
+  `./Harness/bin/forma-check <mesh.stl> --out-dir <dir>`（可加 `--views all` 產出 `quad` + `cover/front/right/top`，或 `--draw` 產出外廓尺寸 SVG；`Harness/build_model.py` 在無 Blender 的 CadQuery 流程也會自動 fallback 至 `forma`）。
+- **版本限制（v0.4.5）**：必須使用上述原生 Linux 靜態執行檔；npm WASM 版（`forma-3d`）因沙盒限制無法 `load()` 本機 STL，且 `v0.4.5` 尚未實作 `forma inspect`／`features()` 子指令。
+
 每次最终制作检查质量、可靠性、打印总时间、支撑、材料切换和后处理。记录实际切片比较，模板见 `Templates/Project/Review/x2d-final-review.md`。
 
 打印授权绑定具体模型版本、切片文件、设备、材料与当次清板事实。使用 `printlab approve / submit / reconcile` 的同一任务记录。首次设置、建模、切片、测试均保持无设备动作。准备发送时先核对已有任务，结果不明先对账，避免重复发送。官方 Studio 路线见 `Context/official-studio-dispatch.md`。
@@ -45,6 +54,16 @@ Sara 负责设备、材料、故障和配件。Mike 负责工作台、工具和�
 - **雙向同步原則**：在 PrintLab 專案中取得任何新的實機驗證數據、參數調校或 G-code 規格更新時，**必須隨時回寫更新至 `3d-hub`**，確保 `3d-hub` 維持單一真相來源（SSOT）。
 
 设备完成后进入实物检查。使用者确认配合、外观、强度或使用体验后，再登记验收结果。
+
+### 遠端存取與 Cloudflare 規範（必須遵守）
+
+使用者多數時間在遠端環境操作，因此所有對話與專案作業皆須遵守以下規範：
+
+- **每次必啟 Cloudflare Tunnel**：產出模型、預覽圖、切片或列出專案檔案前，必須先確認 PrintLab Studio（`127.0.0.1:8018`，`bash scripts/start.sh`）與 Cloudflare Tunnel（`cloudflared tunnel --url http://127.0.0.1:8018` 或已設定的固定網域）正在運行；若尚未啟動，必須主動於背景啟動並取得當次有效 Cloudflare URL（驗證 `/api/health` 回傳 200）。
+- **列出檔案位置強制雙路徑格式**：回覆中所有列出的檔案位置，一律同時附上 **本機絕對路徑** 與 **Cloudflare 遠端 URL**：
+  - 專案檔案：`https://<cf-host>/api/files/<PID>/<相對路徑>`（`<PID>` 如 `P008`，適用 `Sources` / `Design` / `Exports` / `Preview` / `Print` / `Review` / `Sessions` 與 `brief.md` / `decisions.md` / `project.json`）
+  - 工作區公開文件：`https://<cf-host>/api/documents/<相對路徑>`（適用 `Context/...`、`Library/...`、`AGENTS.md`、`README.md`）
+  - 未經 Studio API 公開的目錄（例如 `Runtime/` 或純系統腳本）須標明僅限本機路徑；需要遠端檢視的產出物應存放在專案公開目錄（如 `Preview/` 或 `Exports/`）。
 
 ## 第三方来源与发布
 
