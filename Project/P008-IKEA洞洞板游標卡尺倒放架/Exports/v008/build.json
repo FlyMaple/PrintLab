@@ -1,0 +1,35 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v008",
+  "built_at": "2026-12-06T11:46:27.774292+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "tight_skadis_hook_mm": {
+    "hook_width": 4.8,
+    "tapered_entry_gap": 5.2,
+    "tapered_seated_wedge_gap": 4.85,
+    "tongue_drop": 6.5,
+    "front_side_overhang_area_mm2": 0.0
+  },
+  "recommended_slicing": {
+    "orientation": "Upright on unified bottom platform (Z=0)",
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "support": "tree(auto), on build plate only",
+    "est_pla_g": 12.2
+  },
+  "dimensions_mm": [
+    54.0,
+    34.56,
+    39.0
+  ],
+  "checks": {
+    "watertight": true,
+    "single_body_zero_assembly": true,
+    "front_zero_overhang": true
+  },
+  "verified": true
+}

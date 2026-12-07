@@ -1,0 +1,13 @@
+{
+  "dimensions_mm": [
+    73.6,
+    117.0,
+    28.8
+  ],
+  "checks": {
+    "body_watertight": true,
+    "hook_watertight": true,
+    "hook_zero_overhang": true,
+    "zero_support_plate": true
+  }
+}

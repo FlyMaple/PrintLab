@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    54.0,
+    34.56,
+    39.0
+  ],
+  "checks": {
+    "watertight": true,
+    "single_body_zero_assembly": true,
+    "front_zero_overhang": true
+  }
+}

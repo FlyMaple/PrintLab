@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    54.0,
+    36.4,
+    119.0
+  ],
+  "checks": {
+    "watertight": true,
+    "single_body_zero_assembly": true,
+    "z_min_flush_on_bed": true
+  }
+}

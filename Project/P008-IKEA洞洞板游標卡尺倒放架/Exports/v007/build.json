@@ -1,0 +1,35 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v007",
+  "built_at": "2026-12-06T09:32:56.360204+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "unified_base_mm": {
+    "footprint_w": 54.0,
+    "footprint_d": 26.2,
+    "all_4_bottom_corners_r": 5.0,
+    "bottom_edge_chamfer_45deg": 0.6,
+    "front_side_overhang_area_mm2": 0.0
+  },
+  "recommended_slicing": {
+    "orientation": "Upright on unified bottom platform (Z=0)",
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "support": "tree(auto), on build plate only (only touches 3 hidden rear hooks!)",
+    "est_pla_g": 12.2
+  },
+  "dimensions_mm": [
+    54.0,
+    34.8,
+    39.0
+  ],
+  "checks": {
+    "watertight": true,
+    "single_body_zero_assembly": true,
+    "front_zero_overhang": true
+  },
+  "verified": true
+}

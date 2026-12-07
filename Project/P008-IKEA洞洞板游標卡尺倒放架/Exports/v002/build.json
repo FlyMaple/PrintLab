@@ -1,0 +1,50 @@
+{
+  "engine": "build123d",
+  "revision": "v002",
+  "built_at": "2026-12-06T09:15:28.311862+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "skadis_staggered_3pt_mm": {
+    "bottom_left": [
+      -20.0,
+      0.0
+    ],
+    "bottom_right": [
+      20.0,
+      0.0
+    ],
+    "upper_center_row5": [
+      0.0,
+      100.0
+    ],
+    "hooks_included": "4 (3 needed + 1 spare, side-printed 0 overhang)"
+  },
+  "minimal_holder_mm": {
+    "bottom_crossbar_w": 54.0,
+    "spine_w": 14.0,
+    "foot_inner_depth": 19.0,
+    "upper_guide_y": 100.0,
+    "upper_guide_inner_w": 18.8
+  },
+  "recommended_slicing": {
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "enable_support": 0,
+    "est_pla_g": 15.3
+  },
+  "dimensions_mm": [
+    73.6,
+    117.0,
+    28.8
+  ],
+  "checks": {
+    "body_watertight": true,
+    "hook_watertight": true,
+    "hook_zero_overhang": true,
+    "zero_support_plate": true
+  },
+  "verified": true
+}

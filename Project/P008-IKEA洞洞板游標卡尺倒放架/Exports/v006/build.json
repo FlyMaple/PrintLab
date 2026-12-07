@@ -1,0 +1,36 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v006",
+  "built_at": "2026-12-06T09:30:56.872115+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "rounded_polish_mm": {
+    "pillar_top_stadium_r": 3.8,
+    "front_frame_edge_fillet_r": 1.2,
+    "inner_u_window_fillet_r": 2.5,
+    "bottom_shelf_corner_r": 3.5,
+    "backplate_front_edge_r": 1.2,
+    "front_side_overhang_area_mm2": 0.03
+  },
+  "recommended_slicing": {
+    "orientation": "Upright on bottom shelf (Z=0)",
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "support": "tree(auto), on build plate only (only touches 3 hidden rear hooks!)",
+    "est_pla_g": 12.5
+  },
+  "dimensions_mm": [
+    54.0,
+    34.8,
+    39.0
+  ],
+  "checks": {
+    "watertight": true,
+    "single_body_zero_assembly": true,
+    "front_zero_overhang": true
+  },
+  "verified": true
+}

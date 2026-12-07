@@ -1,0 +1,43 @@
+{
+  "engine": "build123d",
+  "revision": "v001",
+  "built_at": "2026-12-06T09:08:59.238111+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "skadis_spec_mm": {
+    "grid_pitch_x": 40.0,
+    "grid_pitch_y": 80.0,
+    "hook_width": 4.4,
+    "board_gap": 5.4,
+    "hooks_included": "5 (4 needed + 1 spare, side-printed for max strength)"
+  },
+  "caliper_holder_mm": {
+    "bottom_cradle_inner_w": 77.0,
+    "bottom_cradle_inner_d": 20.0,
+    "bottom_front_lip_h": 8.5,
+    "upper_beam_guide_inner_w": 19.0,
+    "upper_beam_guide_inner_d": 9.0,
+    "upper_front_open_gap": 12.0
+  },
+  "recommended_slicing": {
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "enable_support": 0,
+    "est_pla_g": 46.4
+  },
+  "dimensions_mm": [
+    109.6,
+    112.0,
+    30.0
+  ],
+  "checks": {
+    "body_watertight": true,
+    "hook_watertight": true,
+    "hook_zero_overhang": true,
+    "zero_support_plate": true
+  },
+  "verified": true
+}
