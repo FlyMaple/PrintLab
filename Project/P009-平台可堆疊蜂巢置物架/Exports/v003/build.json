@@ -1,0 +1,45 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v003",
+  "built_at": "2026-12-06T11:39:48.673137+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "anti_wobble_upgrades": {
+    "rear_corner_gussets_mm": "2 x 44.0x44.0x4.5 mm 45-deg rigid triangles",
+    "structural_press_fit_clearance_mm": 0.18,
+    "bridge_beams_mm": "2 x 120.0x5.8x7.0 mm across center seam"
+  },
+  "a1_print_plates_for_1_tier": {
+    "plate1_deck_left_and_2gussets_mm": [
+      224.0,
+      230.0,
+      10.0
+    ],
+    "plate2_deck_right_mm": [
+      158.0,
+      230.0,
+      10.0
+    ],
+    "plate3_sides_beams_keys_mm": [
+      247.0,
+      248.9,
+      7.0
+    ],
+    "zero_support_all_plates": true
+  },
+  "est_pla_g_per_tier": {
+    "plate1": 99.3,
+    "plate2": 83.9,
+    "plate3": 149.4,
+    "total_1_tier": 332.6
+  },
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_flush_124mm": true,
+    "all_plates_fit_a1_256mm": true
+  },
+  "verified": true
+}

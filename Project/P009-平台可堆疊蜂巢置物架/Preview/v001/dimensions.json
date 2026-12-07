@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    316.0,
+    230.0,
+    127.5
+  ],
+  "checks": {
+    "all_parts_watertight": true,
+    "fits_inside_320x235_platform": true,
+    "all_plates_fit_a1_256mm": true
+  }
+}

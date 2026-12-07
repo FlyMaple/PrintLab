@@ -1,0 +1,46 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v004",
+  "built_at": "2026-12-06T11:48:06.888784+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "upgrades": {
+    "rear_gussets_removed": true,
+    "full_unobstructed_interior": true,
+    "widened_side_tenons_mm": "3 x 34.0 mm per side (102 mm total clamped width!)",
+    "tight_press_fit_clearance_mm": 0.18
+  },
+  "a1_print_plates_for_1_tier": {
+    "plate1_deck_left_mm": [
+      167.0,
+      230.0,
+      10.0
+    ],
+    "plate2_deck_right_mm": [
+      158.0,
+      230.0,
+      10.0
+    ],
+    "plate3_sides_beams_keys_mm": [
+      247.0,
+      248.9,
+      7.0
+    ],
+    "zero_support_all_plates": true
+  },
+  "est_pla_g_per_tier": {
+    "plate1": 93.1,
+    "plate2": 85.0,
+    "plate3": 152.1,
+    "total_1_tier": 330.2
+  },
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_flush_124mm": true,
+    "all_plates_fit_a1_256mm": true
+  },
+  "verified": true
+}

@@ -1,0 +1,51 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v001",
+  "built_at": "2026-12-06T11:19:25.993827+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "assembled_dimensions_mm": [
+    316.0,
+    230.0,
+    127.5
+  ],
+  "clear_entry_height_mm": 114.0,
+  "modular_stacking": {
+    "pin_hole_d_mm": 3.4,
+    "stackable_future_tiers": true,
+    "bottom_flat_for_single_tier": true
+  },
+  "a1_print_plates": {
+    "plate1_deck_left_mm": [
+      167.0,
+      230.0,
+      10.0
+    ],
+    "plate2_deck_right_mm": [
+      158.0,
+      230.0,
+      10.0
+    ],
+    "plate3_side_panels_pair_mm": [
+      230.0,
+      252.0,
+      6.0
+    ],
+    "zero_support_all_plates": true
+  },
+  "est_pla_g": {
+    "plate1_deck_left": 106.6,
+    "plate2_deck_right": 99.7,
+    "plate3_side_panels_pair": 186.5,
+    "total": 392.8
+  },
+  "checks": {
+    "all_parts_watertight": true,
+    "fits_inside_320x235_platform": true,
+    "all_plates_fit_a1_256mm": true
+  },
+  "verified": true
+}

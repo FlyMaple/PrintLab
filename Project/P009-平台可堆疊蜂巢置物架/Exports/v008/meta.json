@@ -1,0 +1,69 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v008",
+  "built_at": "2026-12-06T16:00:49.800246+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m",
+    "3mf": "mm"
+  },
+  "assembled_1_tier_mm": [
+    316.0,
+    230.0,
+    126.0
+  ],
+  "clear_front_entry_height_mm": 110.0,
+  "v008_nutless_flush_highlights": {
+    "nuts_needed": 0,
+    "protrusions_inside_or_outside_mm": 0.0,
+    "bolts_per_tier": "11x Flush 5mm Hex-Socket M8x14mm bolts (+2 spare = 13 + 1 printed 5mm hex key)",
+    "main_parts_count": 6,
+    "stacking": "4 hidden Ø4mm dowel pins inside 6.5mm side wall thickness (zero internal tabs!)"
+  },
+  "a1_print_plates_mm": {
+    "plate1_deck_left_v008.stl": [
+      158.0,
+      230.0,
+      16.0
+    ],
+    "plate2_deck_right_v008.stl": [
+      158.0,
+      230.0,
+      16.0
+    ],
+    "plate3_side_panels_v008.stl": [
+      230.0,
+      251.0,
+      6.5
+    ],
+    "plate4_rear_rails_v008.stl": [
+      241.1,
+      241.1,
+      12.0
+    ],
+    "plate5_flush_bolts_key_pins_v008.stl": [
+      79.0,
+      66.0,
+      17.0
+    ]
+  },
+  "est_pla_g": {
+    "plate1_deck_left_v008.stl": 74.4,
+    "plate2_deck_right_v008.stl": 76.6,
+    "plate3_side_panels_v008.stl": 114.8,
+    "plate4_rear_rails_v008.stl": 84.2,
+    "plate5_flush_bolts_key_pins_v008.stl": 14.7
+  },
+  "total_1_tier_pla_g": 364.7,
+  "all_in_one_3mf_objects": 10,
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_matches_316x230x126": true,
+    "all_plates_fit_a1_256mm": true,
+    "zero_support_all_plates": true,
+    "max_assembled_collision_mm3": 0.0,
+    "horizontal_thread_vs_bolt_collision_mm3": 0.0
+  },
+  "verified": true
+}

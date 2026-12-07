@@ -1,0 +1,63 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v006",
+  "built_at": "2026-12-06T12:19:07.165786+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "assembled_1_tier_mm": [
+    316.0,
+    230.0,
+    126.0
+  ],
+  "clear_front_entry_height_mm": 112.0,
+  "v006_highlights": {
+    "aesthetic": "14 mm sleek slab top + 6.5 mm architectural 2-window side frames (zero honeycomb)",
+    "stability": "One-piece 311 mm Top (22 mm) + Bottom (11 mm) rear portal rails + tapered wedge-locks",
+    "filament_saving": "Hollowed architectural frames + 2.0 mm top skin + 2.8 mm box ribs"
+  },
+  "a1_print_plates_mm": {
+    "plate0_fit_test_v006.stl": [
+      118.0,
+      30.5,
+      14.0
+    ],
+    "plate1_deck_left_v006.stl": [
+      167.0,
+      230.0,
+      14.0
+    ],
+    "plate2_deck_right_v006.stl": [
+      158.0,
+      230.0,
+      14.0
+    ],
+    "plate3_side_panels_v006.stl": [
+      230.0,
+      248.0,
+      6.5
+    ],
+    "plate4_rear_rails_beams_keys_v006.stl": [
+      246.8,
+      246.8,
+      11.4
+    ]
+  },
+  "est_pla_g_15pct_gyroid": {
+    "plate0_fit_test_v006.stl": 13.5,
+    "plate1_deck_left_v006.stl": 95.7,
+    "plate2_deck_right_v006.stl": 85.9,
+    "plate3_side_panels_v006.stl": 107.9,
+    "plate4_rear_rails_beams_keys_v006.stl": 61.8
+  },
+  "total_1_tier_pla_g": 351.3,
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_matches_316x230x126": true,
+    "all_plates_fit_a1_256mm": true,
+    "zero_support_all_plates": true
+  },
+  "verified": true
+}

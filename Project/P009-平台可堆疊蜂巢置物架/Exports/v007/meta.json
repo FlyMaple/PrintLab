@@ -1,0 +1,67 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v007",
+  "built_at": "2026-12-06T15:19:55.972060+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m",
+    "3mf": "mm"
+  },
+  "assembled_1_tier_mm": [
+    316.0,
+    230.0,
+    126.0
+  ],
+  "clear_front_entry_height_mm": 110.0,
+  "printed_hardware_per_tier": {
+    "bolt": "3D-printed M8 x 18 mm coarse (P=2.0 mm, coin-slot) x 14 pcs (+2 spare in pack = 16)",
+    "nut": "3D-printed M8 hex nut (13 mm AF x 6 mm, +0.30 mm radial clearance) x 14 pcs (+2 spare = 16)",
+    "stacking_tier2_extra": "+4 printed M8 bolts & nuts to bolt Tier 2 directly onto Tier 1"
+  },
+  "a1_print_plates_mm": {
+    "plate1_deck_left_v007.stl": [
+      158.0,
+      230.0,
+      16.0
+    ],
+    "plate2_deck_right_v007.stl": [
+      158.0,
+      230.0,
+      16.0
+    ],
+    "plate3_side_panels_v007.stl": [
+      230.0,
+      251.0,
+      22.5
+    ],
+    "plate4_rear_rails_bridges_v007.stl": [
+      244.3,
+      244.3,
+      16.0
+    ],
+    "plate5_printed_m8_bolts_nuts_16sets_v007.stl": [
+      145.0,
+      67.0,
+      21.6
+    ]
+  },
+  "est_pla_g": {
+    "plate1_deck_left_v007.stl": 79.4,
+    "plate2_deck_right_v007.stl": 79.4,
+    "plate3_side_panels_v007.stl": 125.0,
+    "plate4_rear_rails_bridges_v007.stl": 69.8,
+    "plate5_printed_m8_bolts_nuts_16sets_v007.stl": 28.7
+  },
+  "total_1_tier_pla_g": 382.3,
+  "all_in_one_3mf_objects": 12,
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_matches_316x230x126": true,
+    "all_plates_fit_a1_256mm": true,
+    "zero_support_all_plates": true,
+    "max_assembled_collision_mm3": 0.0,
+    "bolt_vs_nut_thread_collision_mm3": 0.0
+  },
+  "verified": true
+}

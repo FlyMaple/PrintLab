@@ -1,0 +1,12 @@
+{
+  "dimensions_mm": [
+    316.0,
+    230.0,
+    248.0
+  ],
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_flush_124mm": true,
+    "all_plates_fit_a1_256mm": true
+  }
+}

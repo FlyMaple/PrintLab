@@ -1,0 +1,62 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v002",
+  "built_at": "2026-12-06T11:32:13.722750+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "single_tier_mm": [
+    316.0,
+    230.0,
+    124.0
+  ],
+  "two_tier_preview_mm": [
+    316.0,
+    230.0,
+    248.0
+  ],
+  "clear_entry_height_per_tier_mm": 114.0,
+  "color_legend_in_3d_preview": {
+    "tier1_deck_left": "天藍色 (Sky Blue)",
+    "tier1_deck_right": "湖水藍 (Cyan Blue)",
+    "tier1_sides": "深藍 (Royal/Deep Blue)",
+    "tier1_bridge_beams_120mm": "亮橘色 (Orange — 防下塌跨接樑)",
+    "stacking_keys_4pcs": "亮黃色 (Yellow — 層間扁卡榫片)",
+    "tier2_deck_left": "薄荷綠 (Mint Green)",
+    "tier2_deck_right": "淺翡翠綠 (Jade Green)",
+    "tier2_sides": "深森林綠 (Emerald/Forest Green)",
+    "tier2_bridge_beams_120mm": "桃紅色 (Rose Pink — 防下塌跨接樑)"
+  },
+  "a1_print_plates_for_1_tier": {
+    "plate1_deck_left_mm": [
+      167.0,
+      230.0,
+      10.0
+    ],
+    "plate2_deck_right_mm": [
+      158.0,
+      230.0,
+      10.0
+    ],
+    "plate3_sides_beams_keys_mm": [
+      247.0,
+      248.9,
+      7.0
+    ],
+    "zero_support_all_plates": true
+  },
+  "est_pla_g_per_tier": {
+    "plate1_deck_left": 91.2,
+    "plate2_deck_right": 83.0,
+    "plate3_sides_beams_keys": 150.3,
+    "total_1_tier": 324.5
+  },
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_flush_124mm": true,
+    "all_plates_fit_a1_256mm": true
+  },
+  "verified": true
+}

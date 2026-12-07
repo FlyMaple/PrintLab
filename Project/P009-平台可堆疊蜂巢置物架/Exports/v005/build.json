@@ -1,0 +1,53 @@
+{
+  "engine": "build123d+manifold3d",
+  "revision": "v005",
+  "built_at": "2026-12-06T11:53:28.731238+00:00",
+  "units": {
+    "parameters": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "v005_refinements": {
+    "top_deck_style": "2.2 mm ultra-thin solid top (zero small-item drop-through!)",
+    "outer_corners_r_mm": 4.0,
+    "wrist_comfort_edge_chamfer_mm": 0.7,
+    "tenon_beam_key_leadin_chamfer_mm": 0.6,
+    "fit_test_coupon_g": 11.0
+  },
+  "a1_print_plates_for_1_tier": {
+    "plate0_fit_test_mm": [
+      94.0,
+      32.0,
+      8.0
+    ],
+    "plate1_deck_left_mm": [
+      167.0,
+      230.0,
+      10.0
+    ],
+    "plate2_deck_right_mm": [
+      158.0,
+      230.0,
+      10.0
+    ],
+    "plate3_sides_beams_keys_mm": [
+      244.0,
+      248.9,
+      7.4
+    ],
+    "zero_support_all_plates": true
+  },
+  "est_pla_g_per_tier": {
+    "plate0_fit_test": 11.0,
+    "plate1": 88.2,
+    "plate2": 81.4,
+    "plate3": 144.5,
+    "total_1_tier": 314.1
+  },
+  "checks": {
+    "all_parts_watertight": true,
+    "single_tier_flush_124mm": true,
+    "all_plates_fit_a1_256mm": true
+  },
+  "verified": true
+}
