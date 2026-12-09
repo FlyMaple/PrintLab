@@ -64,6 +64,11 @@ Sara 负责设备、材料、故障和配件。Mike 负责工作台、工具和�
   - 專案檔案：`https://<cf-host>/api/files/<PID>/<相對路徑>`（`<PID>` 如 `P008`，適用 `Sources` / `Design` / `Exports` / `Preview` / `Print` / `Review` / `Sessions` 與 `brief.md` / `decisions.md` / `project.json`）
   - 工作區公開文件：`https://<cf-host>/api/documents/<相對路徑>`（適用 `Context/...`、`Library/...`、`AGENTS.md`、`README.md`）
   - 未經 Studio API 公開的目錄（例如 `Runtime/` 或純系統腳本）須標明僅限本機路徑；需要遠端檢視的產出物應存放在專案公開目錄（如 `Preview/` 或 `Exports/`）。
+- **PrintLab Studio 3D 預覽交付硬性閘門（嚴禁出現「模型预览待生成」）**：每次產出模型請使用者檢視或確認前，**必須**完成以下四項並通過驗證，否則禁止回覆請使用者確認：
+  1. 產出標準路徑 `Exports/<rev>/model.stl`、`Exports/<rev>/model.glb`（以 `trimesh` 執行 `apply_scale(0.001)` 與繞 X 軸 `-π/2` 轉為 Y-up 公尺單位）與 `Exports/<rev>/build.json`（`verified: true`）。
+  2. 產出 `Preview/<rev>/cover.png`（及四視角預覽圖）。
+  3. 更新專案 `project.json` 的 `"current_revision"` 為 `"<rev>"`（不可為 `null` 或停留在舊版）與對應 `"status"`（如 `"awaiting_review"`）。
+  4. 實際呼叫 `GET https://<cf-host>/api/projects/<PID>` 確認 `current_revision`、`cover_url`、`model_url`、`dimensions_mm` 皆非 `null`，且 `cover_url` 與 `model_url` 均回傳 HTTP `200`。
 
 ## 第三方来源与发布
 

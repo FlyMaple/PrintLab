@@ -7,6 +7,8 @@
 - STL、STEP、GLB 和 3MF 都关联本轮输入。CAD 使用毫米，GLB/Blender 的米制转换单独核对。
 - build123d 候选可经 STEP 交给现有 CadQuery 导出链。冻结 STEP 与输入参数，并核对转换前后尺寸和体积。
 - 检查最小壁厚、封闭性、连通体、重叠、装入/拆出路径及所需间隙。接触距离为零时继续检查穿透体积。
+- **曲面附著特徵與首層接觸檢核**：所有附著於曲面或薄壁上的底腳、凸耳、加強筋必須明確嵌入主壁 `≥ 0.8 mm`（或以同源輪廓 offset 生成），禁止僅作外切或端點碰觸，並以首層（`z = 0.2 mm`）截面與特寫確認無微縫或孤立邊。
+- **床動式印表機高寬比與 Y 軸抗甩倒檢核**：對 `Z > 100 mm` 的薄壁件，核對實際貼板前後跨距與高度比；若 `< 1:3`，交付切片建議時必須標明 Y 軸平行擺放方向、`Outer + Inner Brim` 與高層降速。
 - 当前脚本支持 cadquery/blender build。Text-to-CAD 的原生查看与导出由独立插件提供。
 - Linux 无头环境无 Blender 时，可通过 `./Harness/bin/forma-check <stl> --out-dir <Preview/vNNN>`（或 `Harness/build_model.py` 的 Forma 自动 fallback）执行水密/非流形检查并产出四视角 PNG 预览图，供 Agent 视觉自检（僅作辅助验证，不取代 CadQuery/build123d 参数化 B-Rep 主建模）。
 

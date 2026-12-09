@@ -12,7 +12,7 @@
 
 ## 实际建模
 
-Text-to-CAD/build123d 适合参数化结构与接口，现有 CadQuery 源继续使用，Blender 适合有机曲面。用实际实体导出三视图并对照目标；Linux 无头环境下在导出 STL 后优先以 `./Harness/bin/forma-check <stl> --out-dir <Preview/vNNN> --views all` 执行水密检查并产出四视角 PNG 预览图自检。未知尺寸注明假设，关键配合先核对。通过选择图只能确认目标外形。
+Text-to-CAD/build123d 适合参数化结构与接口，现有 CadQuery 源继续使用，Blender 适合有机曲面。用实际实体导出三视图并对照目标；Linux 无头环境下在导出 STL 后优先以 `./Harness/bin/forma-check <stl> --out-dir <Preview/vNNN> --views all` 执行水密检查并产出四视角 PNG 预览图自检。**交付使用者檢視前，務必同步產出 `Exports/<rev>/model.stl`、`Exports/<rev>/model.glb`、`Exports/<rev>/build.json` 與 `Preview/<rev>/cover.png`，更新 `project.json` 的 `current_revision` 為 `<rev>`，並呼叫 Studio `GET /api/projects/<PID>` 確認 `cover_url` 與 `model_url` 皆非 `null` 且可 HTTP `200` 存取，杜絕 Studio 顯示「模型预览待生成」。**未知尺寸注明假设，关键配合先核对。通过选择图只能确认目标外形。
 
 保留主脚本、参数、输入、来源、毫米单位和导出记录。试模与成品调用相同接口几何。变更共享参数后重建受影响文件。详见 `cad-master-design.md`。
 
