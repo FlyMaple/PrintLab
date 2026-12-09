@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Print/v002/petg_stringing_test_8min.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 19.688342000000002,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 1,
+  "verts": 1316,
+  "faces": 2632,
+  "volume": 9635.20881083507,
+  "surface_area": 6772.831323526115,
+  "size_mm": [
+    64.0,
+    18.0,
+    28.0
+  ],
+  "bbox_min": [
+    -32.0,
+    -9.0,
+    0.0
+  ],
+  "bbox_max": [
+    32.0,
+    9.0,
+    28.0
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/petg_stringing_test_8min_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/petg_stringing_test_8min_quad.png"
+    }
+  }
+}

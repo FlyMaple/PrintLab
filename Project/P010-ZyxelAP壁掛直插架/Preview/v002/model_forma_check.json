@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Exports/v002/model.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 129.557163,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 5,
+  "verts": 20568,
+  "faces": 41152,
+  "volume": 132665.6493197072,
+  "surface_area": 68634.04038596382,
+  "size_mm": [
+    150.0,
+    48.599998474121094,
+    115.0
+  ],
+  "bbox_min": [
+    -75.0,
+    -4.440892098500626e-16,
+    -2.0539125955565396e-15
+  ],
+  "bbox_max": [
+    75.0,
+    48.599998474121094,
+    115.0
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/model_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/model_quad.png",
+      "cover": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/cover.png",
+      "front": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/front.png",
+      "right": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/right.png",
+      "top": "/home/nebula/side_project/PrintLab/Project/P010-ZyxelAP壁掛直插架/Preview/v002/top.png"
+    }
+  }
+}

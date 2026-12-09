@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "name": "ZyxelAP壁掛直插架",
+  "slug": "ZyxelAP壁掛直插架",
+  "status": "awaiting_review",
+  "kind": "functional",
+  "created_at": "2026-12-07T13:36:35.151663+00:00",
+  "updated_at": "2026-12-07T13:45:00+00:00",
+  "current_revision": "v002",
+  "bambuddy_project_id": null,
+  "summary": "Zyxel AP (140x140x38mm) 3M 背貼牆面 U 型鏤空直插壁掛架（v002 全面圓潤倒圓版）",
+  "latest_session": "Sessions/handoff.md"
+}

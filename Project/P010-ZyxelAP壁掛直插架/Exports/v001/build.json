@@ -1,0 +1,40 @@
+{
+  "engine": "build123d",
+  "revision": "v001",
+  "built_at": "2026-12-07T13:39:05.322314+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    150.0,
+    48.6,
+    115.0
+  ],
+  "volume_mm3": 135192.797,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "within_conservative_x2d_volume": true,
+    "expected_dimensions": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0"
+  },
+  "source_sha256": {
+    "Design/v001/model.py": "2c3a858ac2cd346063971dd65d3d6294cabe190f9ad505b430e2ef1dfffb0aac",
+    "Design/v001/params.json": "c28c68e9d83d3bf38f8dbc564ed488ab2cca0e1aebc07e36f25a8c50b1cac04a"
+  },
+  "artifacts": {
+    "Exports/v001/model.glb": "837cbb4ae1491fad9f9019d508cf73167b3c439fbf570ace7aeea21aca6adb32",
+    "Exports/v001/model.step": "5c4f04a228852b6ef1e5b1ad33f898a3ed91c859d1532d00caf8ad85d4bd72c9",
+    "Exports/v001/model.stl": "ad91a2f44f160f0449ac8d7ad31b596efa33af772aef29607d3999f00bf76007",
+    "Print/v001/zyxel_ap_wall_mount_v001.stl": "ad91a2f44f160f0449ac8d7ad31b596efa33af772aef29607d3999f00bf76007"
+  }
+}
