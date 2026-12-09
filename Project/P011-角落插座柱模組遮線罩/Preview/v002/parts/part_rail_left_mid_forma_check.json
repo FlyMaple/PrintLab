@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Exports/v002/parts/part_rail_left_mid.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 0.346768,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 32,
+  "faces": 60,
+  "volume": 20192.68795116007,
+  "surface_area": 8847.157671203604,
+  "size_mm": [
+    10.25,
+    12.399993896484375,
+    192.0
+  ],
+  "bbox_min": [
+    -67.9000015258789,
+    -86.19999694824219,
+    152.0
+  ],
+  "bbox_max": [
+    -57.650001525878906,
+    -73.80000305175781,
+    344.0
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v002/parts/part_rail_left_mid_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v002/parts/part_rail_left_mid_quad.png"
+    }
+  }
+}

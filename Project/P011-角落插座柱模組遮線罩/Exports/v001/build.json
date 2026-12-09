@@ -1,0 +1,185 @@
+{
+  "engine": "build123d",
+  "revision": "v001",
+  "built_at": "2026-12-08T14:42:41.475356+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    226.6,
+    126.8,
+    630.0
+  ],
+  "volume_mm3": 584342.305,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0"
+  },
+  "parts": [
+    {
+      "name": "part_bottom",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        188.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        188.0
+      ],
+      "volume_cm3": 149.59
+    },
+    {
+      "name": "part_middle",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        188.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        188.0
+      ],
+      "volume_cm3": 142.42
+    },
+    {
+      "name": "part_top",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        180.0
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        180.0
+      ],
+      "volume_cm3": 176.02
+    },
+    {
+      "name": "part_rail_left",
+      "solids": 1,
+      "bbox_min": [
+        50.9,
+        -85.0,
+        34.0
+      ],
+      "bbox_max": [
+        65.3,
+        -71.0,
+        524.0
+      ],
+      "size_mm": [
+        14.4,
+        14.0,
+        490.0
+      ],
+      "volume_cm3": 58.3
+    },
+    {
+      "name": "part_rail_right",
+      "solids": 1,
+      "bbox_min": [
+        -65.3,
+        -85.0,
+        34.0
+      ],
+      "bbox_max": [
+        -50.9,
+        -71.0,
+        524.0
+      ],
+      "size_mm": [
+        14.4,
+        14.0,
+        490.0
+      ],
+      "volume_cm3": 58.3
+    },
+    {
+      "name": "P011_v001_assembled",
+      "solids": 5,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        540.1
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        540.1
+      ],
+      "volume_cm3": 584.63
+    },
+    {
+      "name": "P011_v001_exploded",
+      "solids": 5,
+      "bbox_min": [
+        -113.3,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        113.3,
+        -13.2,
+        630.0
+      ],
+      "size_mm": [
+        226.6,
+        126.8,
+        630.0
+      ],
+      "volume_cm3": 584.63
+    }
+  ],
+  "source_sha256": {
+    "Design/v001/model.py": "f91fefd6dd9f974adcd3e33f57f014dc9a283423a90eaf8771fd6dd8118b2314",
+    "Design/v001/params.json": "0241a3c7d23b530572875f5961efb35ef534492ca260b34a53d3cf0b80622afb"
+  },
+  "artifacts": {
+    "Exports/v001/P011_v001_assembled.stl": "fb8f75b9f458bcd9857ee48c5538e66064512f77d1f12c7d72ee1859f3be4ee1",
+    "Exports/v001/P011_v001_exploded.stl": "203f5879c7f62157f2e75c36ab1edd5dae2de409d071780b1b480e7fe377a0f7",
+    "Exports/v001/model.glb": "da52ab5d25429ab40de9aca704366c0a209498530fed5c6577a56f754e11f13c",
+    "Exports/v001/model.stl": "203f5879c7f62157f2e75c36ab1edd5dae2de409d071780b1b480e7fe377a0f7",
+    "Exports/v001/parts/part_bottom.stl": "5060b00eacbf170a9b6eeb384346191dd10a188a5741970cd6cdb1b7a4fc66a7",
+    "Exports/v001/parts/part_middle.stl": "f7bc1e15e6ff6449c1e18438e6b698880fb647ef6f5664c7dd1230913eab5b72",
+    "Exports/v001/parts/part_rail_left.stl": "425f27300b6ab71a1b30283ae079e0a8d623c750aded1dd7feca785ad56b250c",
+    "Exports/v001/parts/part_rail_right.stl": "1ed54bda1e86f1cd4e2848fafd3b7eea9e2d7b91ce9a93895c8dd76a50214833",
+    "Exports/v001/parts/part_top.stl": "a064339bd1cf8ac30c0b5f60359837b4e83277a2d9f28f06493ab5491f5d6f72"
+  }
+}

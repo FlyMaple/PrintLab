@@ -1,0 +1,346 @@
+{
+  "engine": "build123d",
+  "revision": "v002",
+  "built_at": "2026-12-08T16:20:28.483862+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    247.8,
+    156.5,
+    675.0
+  ],
+  "volume_mm3": 576941.638,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "all_parts_fit_a1_256mm": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0"
+  },
+  "parts": [
+    {
+      "name": "part_bottom",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        188.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        188.0
+      ],
+      "volume_cm3": 129.39,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_middle",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        188.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        188.0
+      ],
+      "volume_cm3": 135.07,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_top",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        177.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        177.0
+      ],
+      "volume_cm3": 127.48,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_top_cap",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -5.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        3.0
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        8.0
+      ],
+      "volume_cm3": 43.52,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_cable_blanking_cap",
+      "solids": 1,
+      "bbox_min": [
+        57.3,
+        -99.5,
+        0.2
+      ],
+      "bbox_max": [
+        72.0,
+        -59.5,
+        19.6
+      ],
+      "size_mm": [
+        14.7,
+        40.0,
+        19.4
+      ],
+      "volume_cm3": 3.36,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_cable_base",
+      "solids": 1,
+      "bbox_min": [
+        -46.0,
+        -79.0,
+        0.0
+      ],
+      "bbox_max": [
+        46.0,
+        -48.5,
+        140.0
+      ],
+      "size_mm": [
+        92.0,
+        30.5,
+        140.0
+      ],
+      "volume_cm3": 30.5,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_rail_left_lower",
+      "solids": 1,
+      "bbox_min": [
+        -67.9,
+        -86.2,
+        36.0
+      ],
+      "bbox_max": [
+        -57.65,
+        -73.8,
+        164.0
+      ],
+      "size_mm": [
+        10.25,
+        12.4,
+        128.0
+      ],
+      "volume_cm3": 13.3,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_rail_left_mid",
+      "solids": 1,
+      "bbox_min": [
+        -67.9,
+        -86.2,
+        152.0
+      ],
+      "bbox_max": [
+        -57.65,
+        -73.8,
+        344.0
+      ],
+      "size_mm": [
+        10.25,
+        12.4,
+        192.0
+      ],
+      "volume_cm3": 20.19,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_rail_left_upper",
+      "solids": 1,
+      "bbox_min": [
+        -67.9,
+        -86.2,
+        332.0
+      ],
+      "bbox_max": [
+        -57.65,
+        -73.8,
+        516.0
+      ],
+      "size_mm": [
+        10.25,
+        12.4,
+        184.0
+      ],
+      "volume_cm3": 20.41,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_rail_right_lower",
+      "solids": 1,
+      "bbox_min": [
+        57.65,
+        -86.2,
+        36.0
+      ],
+      "bbox_max": [
+        67.9,
+        -73.8,
+        164.0
+      ],
+      "size_mm": [
+        10.25,
+        12.4,
+        128.0
+      ],
+      "volume_cm3": 13.3,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_rail_right_mid",
+      "solids": 1,
+      "bbox_min": [
+        57.65,
+        -86.2,
+        152.0
+      ],
+      "bbox_max": [
+        67.9,
+        -73.8,
+        344.0
+      ],
+      "size_mm": [
+        10.25,
+        12.4,
+        192.0
+      ],
+      "volume_cm3": 20.19,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_rail_right_upper",
+      "solids": 1,
+      "bbox_min": [
+        57.65,
+        -86.2,
+        332.0
+      ],
+      "bbox_max": [
+        67.9,
+        -73.8,
+        516.0
+      ],
+      "size_mm": [
+        10.25,
+        12.4,
+        184.0
+      ],
+      "volume_cm3": 20.41,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "P011_v002_assembled",
+      "solids": 12,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        540.15
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        540.15
+      ],
+      "volume_cm3": 577.12
+    },
+    {
+      "name": "P011_v002_exploded",
+      "solids": 12,
+      "bbox_min": [
+        -123.9,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        123.9,
+        16.5,
+        675.0
+      ],
+      "size_mm": [
+        247.8,
+        156.5,
+        675.0
+      ],
+      "volume_cm3": 577.12
+    }
+  ],
+  "source_sha256": {
+    "Design/v002/model.py": "25cca592f74fe70c1be3452cff99175cfc56ebafc1a41fc72fdaf452c0a8c997",
+    "Design/v002/params.json": "eb2b47c4b79a6a886687577362483fc5934d3cce076ad5ad5a1dac7b983e42c0"
+  },
+  "artifacts": {
+    "Exports/v002/P011_v002_assembled.stl": "9618e51a6aa3d8676bc95fb60e55ad3524423673d332f18c49ddf0e26ae6501a",
+    "Exports/v002/P011_v002_exploded.stl": "f8235856008444b4b31594f9e73e747bc79bb070f16db2e203940924cce94437",
+    "Exports/v002/build.json": "1fc69b8354ca354283eadd925558a9d696e9aaa569a5201a3f3aa3a9bc36e974",
+    "Exports/v002/model.glb": "f1f84b11c2645a54f87dea2907f8078c25edb8dd7ebaccc0e68364a2f6418ed2",
+    "Exports/v002/model.stl": "f8235856008444b4b31594f9e73e747bc79bb070f16db2e203940924cce94437",
+    "Exports/v002/parts/part_bottom.stl": "849910d9108595a5bb306219104869b2bc92b11545ee129e4a7e0bb6ba6cfdb0",
+    "Exports/v002/parts/part_cable_base.stl": "c77cdaea0cb59be72d8c9669b6726454afa4010044242ab25fbfe0aaeeeb0590",
+    "Exports/v002/parts/part_cable_blanking_cap.stl": "9b257cdb36c4b53a1601f3e388e6eccd7e55b583755602191b525ab320d27bb8",
+    "Exports/v002/parts/part_middle.stl": "20cf017a3b9b6eeb13517a51bedacb82bcff1c8c895505a86cb8d57136d6b77d",
+    "Exports/v002/parts/part_rail_left_lower.stl": "509eee6fd364db493e8b041421bbf5c95f18a81df089b6e64dcb511ee8c5765f",
+    "Exports/v002/parts/part_rail_left_mid.stl": "50102e3fb7b2927342b8b5177887027d560867021e46a645f5df09046ca19283",
+    "Exports/v002/parts/part_rail_left_upper.stl": "f436b14c014c1f5eec2577fb6b18aa118869112d6e1a0dcfc55e235a6198202d",
+    "Exports/v002/parts/part_rail_right_lower.stl": "2a001c95c20d863c2a410c2efcea684daa509147fcef608c224793dbebc107c3",
+    "Exports/v002/parts/part_rail_right_mid.stl": "56dfbb559ea36c116874812948ef442941d23a12d71f819ce8571b3595b4ebfe",
+    "Exports/v002/parts/part_rail_right_upper.stl": "c2c212a05d0aa62607dc864980452a5b6b0ca317caa85cbdf053ca061592c160",
+    "Exports/v002/parts/part_top.stl": "da311b79c0a92f1496c90b4c0569821361c1a07b83cf8de2e0abd1aae5c95b32",
+    "Exports/v002/parts/part_top_cap.stl": "f789978125a05fea26b863141c60a74939e7c897fcad406cb4a18275a75624a0"
+  }
+}

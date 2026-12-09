@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Exports/v003/parts/part_top_cap.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 2.33304,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 193,
+  "faces": 382,
+  "volume": 23096.34035467548,
+  "surface_area": 29915.780460695045,
+  "size_mm": [
+    144.0,
+    126.80000019073486,
+    4.600000023841858
+  ],
+  "bbox_min": [
+    -72.0,
+    -140.0,
+    -3.0
+  ],
+  "bbox_max": [
+    72.0,
+    -13.199999809265137,
+    1.600000023841858
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "EXTREME_ASPECT",
+        "message": "extreme aspect ratio (31.3:1 > 20.0:1)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/parts/part_top_cap_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/parts/part_top_cap_quad.png"
+    }
+  }
+}

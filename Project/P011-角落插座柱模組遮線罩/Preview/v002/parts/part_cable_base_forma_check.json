@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Exports/v002/parts/part_cable_base.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 11.234477,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 1704,
+  "faces": 3404,
+  "volume": 30497.63864340051,
+  "surface_area": 19821.076837272245,
+  "size_mm": [
+    92.0,
+    30.499465942382812,
+    140.0
+  ],
+  "bbox_min": [
+    -46.0,
+    -78.99946594238281,
+    0.0
+  ],
+  "bbox_max": [
+    46.0,
+    -48.5,
+    140.0
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v002/parts/part_cable_base_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v002/parts/part_cable_base_quad.png"
+    }
+  }
+}

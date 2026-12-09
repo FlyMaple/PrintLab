@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Exports/v003/P011_v003_exploded.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 18.249965,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 4,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 30,
+  "verts": 1646,
+  "faces": 3396,
+  "volume": 255892.44932364163,
+  "surface_area": 330882.3824742249,
+  "size_mm": [
+    144.0,
+    126.80000019073486,
+    670.0
+  ],
+  "bbox_min": [
+    -72.0,
+    -140.0,
+    0.0
+  ],
+  "bbox_max": [
+    72.0,
+    -13.199999809265137,
+    670.0
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "FLOATING_SHELL",
+        "message": "4 disconnected shells in one part (overlap/union or split into named parts)",
+        "part": "part",
+        "severity": "warn"
+      },
+      {
+        "code": "THIN_WALL",
+        "message": "paper-thin geometry (wall_proxy=0.0022 < 0.0050)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/P011_v003_exploded_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/P011_v003_exploded_quad.png",
+      "cover": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/cover.png",
+      "front": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/front.png",
+      "right": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/right.png",
+      "top": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v003/top.png"
+    }
+  }
+}

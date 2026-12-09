@@ -1,0 +1,191 @@
+{
+  "engine": "build123d",
+  "revision": "v003",
+  "built_at": "2026-12-08T16:31:32.578935+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    144.0,
+    126.8,
+    670.0
+  ],
+  "volume_mm3": 255892.449,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "all_parts_fit_a1_256mm": true
+  },
+  "verified": true,
+  "tools": {
+    "build123d": "0.13.0"
+  },
+  "parts": [
+    {
+      "name": "part_bottom",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        186.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        186.0
+      ],
+      "volume_cm3": 75.97,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_middle",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        186.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        186.0
+      ],
+      "volume_cm3": 80.39,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_top",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        178.4
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        178.4
+      ],
+      "volume_cm3": 76.54,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "part_top_cap",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -3.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        1.6
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        4.6
+      ],
+      "volume_cm3": 23.1,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "test_socket_ring",
+      "solids": 1,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        -0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -59.0,
+        20.0
+      ],
+      "size_mm": [
+        144.0,
+        81.0,
+        20.0
+      ],
+      "volume_cm3": 8.8,
+      "fits_a1_256mm": true
+    },
+    {
+      "name": "P011_v003_assembled",
+      "solids": 4,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        540.15
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        540.15
+      ],
+      "volume_cm3": 256.0
+    },
+    {
+      "name": "P011_v003_exploded",
+      "solids": 4,
+      "bbox_min": [
+        -72.0,
+        -140.0,
+        0.0
+      ],
+      "bbox_max": [
+        72.0,
+        -13.2,
+        670.0
+      ],
+      "size_mm": [
+        144.0,
+        126.8,
+        670.0
+      ],
+      "volume_cm3": 256.0
+    }
+  ],
+  "source_sha256": {
+    "Design/v003/model.py": "5f2964a41b5e0bd4e42e64ee5446ee8ed0a693862e2d09abc297fb2e35818116",
+    "Design/v003/params.json": "85468a2da614d043d5eae206d5ce5735fbcbb53d26dda246d55941729ec5c2b6"
+  },
+  "artifacts": {
+    "Exports/v003/P011_v003_assembled.stl": "e31ddbb74224a50442366886d7a81f16da873934062afc27f9442daa7d64917d",
+    "Exports/v003/P011_v003_exploded.stl": "df0c13d1d2407cd397e9d95999065e281856252f553445fc53e73504ebae6648",
+    "Exports/v003/model.glb": "6e9e62d1ef2fd95dca711cb0f3d2e96e10c8598a86415eed631268141a889145",
+    "Exports/v003/model.stl": "df0c13d1d2407cd397e9d95999065e281856252f553445fc53e73504ebae6648",
+    "Exports/v003/parts/part_bottom.stl": "90fa2f74675458389a03d25e786e400941aeb669d8713173b2278e404ea7e180",
+    "Exports/v003/parts/part_middle.stl": "647e8b915d2c48a49ad3bd220557ad3ce2ace518a45ed313ad83c646cfef3e3a",
+    "Exports/v003/parts/part_top.stl": "12150145a6c087776174c76619c81c3e1ee2965b4668eb96632ae46db19d1aa3",
+    "Exports/v003/parts/part_top_cap.stl": "c8e109cb3d58915bb12924c7ff37852774a02d9fffbbddd36c62cef6fb3dce91",
+    "Exports/v003/parts/test_socket_ring.stl": "01d74735bdbcbc6118f3b2ebda5b8b2e9a5e42f4e6410278fde1959766ea8851"
+  }
+}

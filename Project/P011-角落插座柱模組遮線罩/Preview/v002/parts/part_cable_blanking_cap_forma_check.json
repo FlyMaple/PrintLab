@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Exports/v002/parts/part_cable_blanking_cap.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 0.28323600000000004,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 22,
+  "faces": 40,
+  "volume": 3362.6761188391088,
+  "surface_area": 2224.093621553703,
+  "size_mm": [
+    14.69705581665039,
+    40.0,
+    19.400000378489494
+  ],
+  "bbox_min": [
+    57.30294418334961,
+    -99.5,
+    0.20000000298023224
+  ],
+  "bbox_max": [
+    72.0,
+    -59.5,
+    19.600000381469727
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v002/parts/part_cable_blanking_cap_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P011-角落插座柱模組遮線罩/Preview/v002/parts/part_cable_blanking_cap_quad.png"
+    }
+  }
+}
