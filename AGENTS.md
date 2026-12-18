@@ -69,6 +69,8 @@ Sara 负责设备、材料、故障和配件。Mike 负责工作台、工具和�
   2. 產出 `Preview/<rev>/cover.png`（及四視角預覽圖）。
   3. 更新專案 `project.json` 的 `"current_revision"` 為 `"<rev>"`（不可為 `null` 或停留在舊版）與對應 `"status"`（如 `"awaiting_review"`）。
   4. 實際呼叫 `GET https://<cf-host>/api/projects/<PID>` 確認 `current_revision`、`cover_url`、`model_url`、`dimensions_mm` 皆非 `null`，且 `cover_url` 與 `model_url` 均回傳 HTTP `200`。
+- **凡產出 3D 模型必上 Web 預覽器，不上 Web 就不浪費時間生成**：`Harness/studio/src/main.jsx` 的版本選單僅匹配 `v\d+` 目錄，且支援切換同版本下的 `Exports/<rev>/model.glb`（組裝）與 `Exports/<rev>/exploded.glb`（爆炸，自動顯示「组装 / 爆炸」切換鈕）。因此任何產出給使用者檢視的 3D 模型（`.glb`），必須確保能直接在 PrintLab Studio Web 3D 檢視器開啟（`model.glb` 或 `exploded.glb`）；若該 3D 檔無法直接在 Web 檢視器打開，不得浪費時間生成，應改為僅產出可於瀏覽器開啟的預覽 PNG，或先讓 Web 檢視器支援切換後再生成。
+- **同版本所有產出（PNG / 3MF / STL / build.json）集中標準目錄以供 Web 切版完整呈現**：每次產出版本 `<rev>`（`v\d+`）時，所有對應預覽圖（`Preview/<rev>/*.png`）、3MF 排盤檔（`Exports/<rev>/*.3mf`）、獨立零件與整機 STL（`Exports/<rev>/model.stl`、`Exports/<rev>/parts/*.stl`）及 `Exports/<rev>/build.json` 必須放置於標準版本路徑下；`Harness/studio/src/main.jsx` 在切換版本時會自動彙整顯示該版本的全部 PNG 預覽、3MF、STL 零件規格與尺寸體積資訊，並保持專案 `decisions.md` 與版本現況同步。
 
 ## 第三方来源与发布
 
