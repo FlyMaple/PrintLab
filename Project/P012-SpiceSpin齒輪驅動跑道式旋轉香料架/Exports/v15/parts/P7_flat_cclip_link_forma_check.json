@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v15/parts/P7_flat_cclip_link.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 1.511185,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 4,
+  "verts": 284,
+  "faces": 580,
+  "volume": 730.4687810091845,
+  "surface_area": 1503.5866330497875,
+  "size_mm": [
+    71.97624206542969,
+    14.377817153930664,
+    1.2000000476837158
+  ],
+  "bbox_min": [
+    -35.988121032714844,
+    -7.188908576965332,
+    0.0
+  ],
+  "bbox_max": [
+    35.988121032714844,
+    7.188908576965332,
+    1.2000000476837158
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "EXTREME_ASPECT",
+        "message": "extreme aspect ratio (60.0:1 > 20.0:1)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v15/parts/P7_flat_cclip_link_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v15/parts/P7_flat_cclip_link_quad.png"
+    }
+  }
+}

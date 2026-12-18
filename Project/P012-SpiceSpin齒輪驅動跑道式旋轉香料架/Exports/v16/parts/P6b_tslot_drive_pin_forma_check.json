@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v16/parts/P6b_tslot_drive_pin.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 2.408878,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 507,
+  "faces": 1010,
+  "volume": 885.2284557122445,
+  "surface_area": 812.5434225940829,
+  "size_mm": [
+    14.199999809265137,
+    14.199999809265137,
+    16.799999237060547
+  ],
+  "bbox_min": [
+    -7.099999904632568,
+    -7.099999904632568,
+    0.0
+  ],
+  "bbox_max": [
+    7.099999904632568,
+    7.099999904632568,
+    16.799999237060547
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v16/parts/P6b_tslot_drive_pin_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v16/parts/P6b_tslot_drive_pin_quad.png"
+    }
+  }
+}

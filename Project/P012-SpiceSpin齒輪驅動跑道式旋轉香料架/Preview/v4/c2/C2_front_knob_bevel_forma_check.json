@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v4/concepts/C2_front_knob_bevel.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 42.511216,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 4,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 16,
+  "verts": 3991,
+  "faces": 8030,
+  "volume": 1216138.5650171104,
+  "surface_area": 394272.991176525,
+  "size_mm": [
+    175.0,
+    450.5,
+    48.80000153183937
+  ],
+  "bbox_min": [
+    -87.5,
+    -264.0,
+    -0.4000000059604645
+  ],
+  "bbox_max": [
+    87.5,
+    186.5,
+    48.400001525878906
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "FLOATING_SHELL",
+        "message": "4 disconnected shells in one part (overlap/union or split into named parts)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v4/c2/C2_front_knob_bevel_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v4/c2/C2_front_knob_bevel_quad.png"
+    }
+  }
+}

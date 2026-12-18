@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v15/parts/P6a_gravity_cup.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 3.635481,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 1,
+  "verts": 768,
+  "faces": 1536,
+  "volume": 13532.24173397603,
+  "surface_area": 8127.801505124944,
+  "size_mm": [
+    51.0,
+    51.0,
+    16.0
+  ],
+  "bbox_min": [
+    -25.5,
+    -25.5,
+    0.0
+  ],
+  "bbox_max": [
+    25.5,
+    25.5,
+    16.0
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v15/parts/P6a_gravity_cup_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v15/parts/P6a_gravity_cup_quad.png"
+    }
+  }
+}

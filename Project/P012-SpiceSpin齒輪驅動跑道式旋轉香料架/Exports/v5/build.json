@@ -1,0 +1,99 @@
+{
+  "revision": "v5",
+  "title": "SpiceSpin Pro (C1 迴轉履帶載盤 + C3 前低後高高架階梯)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 172.0,
+    "y": 347.0,
+    "z": 68.0
+  },
+  "parts": {
+    "P1_front_sloped_housing": {
+      "file": "Exports/v5/parts/P1_front_sloped_housing.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 172.0,
+        "y": 140.3,
+        "z": 28.25
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_rear_sloped_housing": {
+      "file": "Exports/v5/parts/P2_rear_sloped_housing.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 172.0,
+        "y": 151.8,
+        "z": 48.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_center_dovetail_bridge": {
+      "file": "Exports/v5/parts/P3_center_dovetail_bridge.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 172.0,
+        "y": 71.0,
+        "z": 34.65
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_front_thumbwheel_sprocket": {
+      "file": "Exports/v5/parts/P4_front_thumbwheel_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 162.0,
+        "y": 162.0,
+        "z": 9.9
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5_rear_sprocket": {
+      "file": "Exports/v5/parts/P5_rear_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 80.92,
+        "y": 80.92,
+        "z": 9.9
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6_tiered_center_island_inverted": {
+      "file": "Exports/v5/parts/P6_tiered_center_island_inverted.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 44.0,
+        "y": 224.0,
+        "z": 67.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P7_conveyor_tray_link": {
+      "file": "Exports/v5/parts/P7_conveyor_tray_link.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 50.0,
+        "y": 50.0,
+        "z": 15.0
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "usage_verification": {
+    "dial_protrusion_mm": 6.5,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "tray_count": 12,
+    "lower_mixed_bottles": 6,
+    "upper_tiered_jars": 3,
+    "all_bottles_collision_free": true
+  }
+}

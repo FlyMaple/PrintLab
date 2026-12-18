@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P1a_lower_base_tray.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 9.555016,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 1754,
+  "faces": 3504,
+  "volume": 224555.51483840166,
+  "surface_area": 82730.82668426898,
+  "size_mm": [
+    141.0,
+    247.33576202392578,
+    20.399999618530273
+  ],
+  "bbox_min": [
+    -70.5,
+    -118.66788482666016,
+    0.0
+  ],
+  "bbox_max": [
+    70.5,
+    128.66787719726562,
+    20.399999618530273
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P1a_lower_base_tray_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P1a_lower_base_tray_quad.png"
+    }
+  }
+}

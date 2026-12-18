@@ -1,0 +1,84 @@
+{
+  "revision": "v7",
+  "title": "SpiceSpin Dynamic-8 (黃金8格最順暢＋45/42/41mm階梯動態兼容載盤)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 162.0,
+    "y": 238.5,
+    "z": 68.0
+  },
+  "parts": {
+    "P1_unibody_sloped_housing": {
+      "file": "Exports/v7/parts/P1_unibody_sloped_housing.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 162.0,
+        "y": 232.0,
+        "z": 46.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_front_thumbwheel_sprocket": {
+      "file": "Exports/v7/parts/P2_front_thumbwheel_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 151.0,
+        "y": 151.0,
+        "z": 10.2
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_rear_sprocket": {
+      "file": "Exports/v7/parts/P3_rear_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 55.91,
+        "y": 55.91,
+        "z": 4.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_center_island_inverted": {
+      "file": "Exports/v7/parts/P4_center_island_inverted.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 38.0,
+        "y": 120.0,
+        "z": 67.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5_dynamic_step_tray": {
+      "file": "Exports/v7/parts/P5_dynamic_step_tray.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 51.0,
+        "y": 51.0,
+        "z": 19.0
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "usage_verification": {
+    "optimal_slot_count": 8,
+    "dial_protrusion_mm": 6.5,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "tray_upper_id_mm": 46.2,
+    "tray_lower_id_mm": 43.0,
+    "compliant_claw_min_d_mm": 40.8,
+    "tested_bottles": {
+      "45mm": 2,
+      "42mm": 2,
+      "41mm": 2,
+      "empty": 2
+    },
+    "all_bottles_rigid_collision_free": true
+  }
+}

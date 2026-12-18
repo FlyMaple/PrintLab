@@ -1,0 +1,79 @@
+{
+  "revision": "v6",
+  "title": "SpiceSpin Compact Pro (6格內一體成型＋雙階大小瓶通用載盤)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 180.0,
+    "y": 254.5,
+    "z": 68.0
+  },
+  "parts": {
+    "P1_unibody_sloped_housing": {
+      "file": "Exports/v6/parts/P1_unibody_sloped_housing.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 180.0,
+        "y": 248.0,
+        "z": 48.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_front_thumbwheel_sprocket": {
+      "file": "Exports/v6/parts/P2_front_thumbwheel_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 169.0,
+        "y": 169.0,
+        "z": 10.2
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_rear_sprocket": {
+      "file": "Exports/v6/parts/P3_rear_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 55.91,
+        "y": 55.91,
+        "z": 4.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_compact_center_island_inverted": {
+      "file": "Exports/v6/parts/P4_compact_center_island_inverted.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 23.0,
+        "y": 103.0,
+        "z": 67.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5_dual_step_tray_link": {
+      "file": "Exports/v6/parts/P5_dual_step_tray_link.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 66.0,
+        "y": 66.0,
+        "z": 16.0
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "usage_verification": {
+    "dial_protrusion_mm": 6.5,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "tray_capacity": 6,
+    "tray_outer_id_mm": 62.0,
+    "small_bottle_centering_ring_mm": 46.0,
+    "mixed_bottles_tested": 5,
+    "empty_slots": 1,
+    "all_bottles_collision_free": true
+  }
+}

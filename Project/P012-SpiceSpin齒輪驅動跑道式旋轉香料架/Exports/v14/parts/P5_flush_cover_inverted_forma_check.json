@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v14/parts/P5_flush_cover_inverted.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 5.370486,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 1,
+  "verts": 1028,
+  "faces": 2056,
+  "volume": 29663.781210815974,
+  "surface_area": 25254.40083311922,
+  "size_mm": [
+    81.80000305175781,
+    162.91436767578125,
+    16.100000381469727
+  ],
+  "bbox_min": [
+    -40.900001525878906,
+    -81.45718383789062,
+    0.0
+  ],
+  "bbox_max": [
+    40.900001525878906,
+    81.45718383789062,
+    16.100000381469727
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v14/parts/P5_flush_cover_inverted_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v14/parts/P5_flush_cover_inverted_quad.png"
+    }
+  }
+}

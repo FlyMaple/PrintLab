@@ -1,0 +1,141 @@
+{
+  "revision": "v2",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 175.0,
+    "y": 369.42,
+    "z": 45.0
+  },
+  "parameters": {
+    "module_mm": 3.0,
+    "z_large": 54,
+    "z_idler": 12,
+    "center_distance_mm": 198.0,
+    "track_width_mm": 52.0,
+    "island_radius_mm": 23.0,
+    "housing_height_mm": 45.0,
+    "transition_deck_z_mm": 11.2,
+    "gear_top_z_mm": 11.5,
+    "front_slot_width_mm": 96.0,
+    "front_slot_height_mm": 11.0
+  },
+  "usage_verification": {
+    "dial_protrusion_mm": 5.416,
+    "part_intersections_mm3": {
+      "p4_front_vs_p5_idler": 0.0,
+      "p4_rear_vs_p5_idler": 0.0,
+      "p4_front_vs_p4_rear": 0.0,
+      "housing_vs_p4_front": 0.0,
+      "housing_vs_p4_rear": 0.0,
+      "housing_vs_p5_idler": 0.0,
+      "island_vs_p4_front": 0.0,
+      "island_vs_p4_rear": 0.0,
+      "island_vs_p5_idler": 0.0,
+      "island_vs_housing": 0.0
+    },
+    "bottle_count": 12,
+    "bottle_diameter_mm": 48.0,
+    "bottle_height_mm": 110.0,
+    "min_bottle_spacing_mm": 55.22,
+    "all_bottles_collision_free": true,
+    "bottle_positions_xy": [
+      {
+        "index": 0,
+        "xy": [
+          -0.0,
+          -148.0
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 1,
+        "xy": [
+          45.62,
+          -116.89
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 2,
+        "xy": [
+          49.0,
+          -58.66
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 3,
+        "xy": [
+          49.0,
+          -0.0
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 4,
+        "xy": [
+          49.0,
+          58.66
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 5,
+        "xy": [
+          45.62,
+          116.89
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 6,
+        "xy": [
+          0.0,
+          148.0
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 7,
+        "xy": [
+          -45.62,
+          116.89
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 8,
+        "xy": [
+          -49.0,
+          58.66
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 9,
+        "xy": [
+          -49.0,
+          0.0
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 10,
+        "xy": [
+          -49.0,
+          -58.66
+        ],
+        "collision_vol": 0.0
+      },
+      {
+        "index": 11,
+        "xy": [
+          -45.62,
+          -116.89
+        ],
+        "collision_vol": 0.0
+      }
+    ]
+  }
+}

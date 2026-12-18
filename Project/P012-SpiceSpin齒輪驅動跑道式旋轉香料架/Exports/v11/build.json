@@ -1,0 +1,257 @@
+{
+  "revision": "v11",
+  "title": "SpiceSpin Flat-8 v11 (全面倒圓 R1.5/R4.0 + 45°防象腳與導引倒角強化版)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 141.0,
+    "y": 253.84,
+    "z": 46.99
+  },
+  "chamfers_and_fillets": {
+    "housing_rear_corners_fillet_mm": 4.0,
+    "housing_bottom_elephant_foot_chamfer_mm": 0.8,
+    "housing_sloped_wall_top_chamfer_mm": 1.0,
+    "track_slot_chamfer_mm": 0.5,
+    "thumbwheel_rim_chamfer_mm": 0.8,
+    "tray_outer_top_fillet_mm": 1.4,
+    "tray_inner_lead_in_chamfer_mm": 1.0,
+    "tray_bottom_elephant_foot_chamfer_mm": 0.6,
+    "pins_axles_lead_in_chamfer_mm": 0.4
+  },
+  "parts": {
+    "P1a_lower_base_tray": {
+      "file": "Exports/v11/parts/P1a_lower_base_tray.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 141.0,
+        "y": 247.34,
+        "z": 20.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P1b_upper_track_deck": {
+      "file": "Exports/v11/parts/P1b_upper_track_deck.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 141.0,
+        "y": 247.35,
+        "z": 32.59
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_front_wheel_star_sprocket": {
+      "file": "Exports/v11/parts/P2_front_wheel_star_sprocket.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 134.0,
+        "y": 134.0,
+        "z": 6.1
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_rear_star_sprocket_inverted": {
+      "file": "Exports/v11/parts/P3_rear_star_sprocket_inverted.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 76.88,
+        "y": 76.88,
+        "z": 6.1
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_flat_inner_cover": {
+      "file": "Exports/v11/parts/P4_flat_inner_cover.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 65.8,
+        "y": 182.14,
+        "z": 3.2
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5a_gravity_tray_square": {
+      "file": "Exports/v11/parts/P5a_gravity_tray_square.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 51.0,
+        "y": 51.0,
+        "z": 14.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5b_tray_square_pin": {
+      "file": "Exports/v11/parts/P5b_tray_square_pin.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.6,
+        "y": 14.6,
+        "z": 13.5
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5c_tray_lock_cap_inverted": {
+      "file": "Exports/v11/parts/P5c_tray_lock_cap_inverted.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 11.0,
+        "y": 11.0,
+        "z": 5.1
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5b_roller_top_flange_inverted": {
+      "file": "Exports/v11/parts/P5b_roller_top_flange_inverted.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.6,
+        "y": 14.6,
+        "z": 7.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6_step_axle": {
+      "file": "Exports/v11/parts/P6_step_axle.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.0,
+        "y": 14.0,
+        "z": 15.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6b_axle_lock_cap_inverted": {
+      "file": "Exports/v11/parts/P6b_axle_lock_cap_inverted.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 13.2,
+        "y": 13.2,
+        "z": 4.5
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P7_slotted_chain_link": {
+      "file": "Exports/v11/parts/P7_slotted_chain_link.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 44.48,
+        "y": 14.6,
+        "z": 0.65
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P8_thrust_washer": {
+      "file": "Exports/v11/parts/P8_thrust_washer.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 22.0,
+        "y": 22.0,
+        "z": 0.4
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "engineering_verification": {
+    "dial_protrusion_mm": 6.5,
+    "p7_top_insertion_collision_free": true,
+    "p5a_pull_lock_overlap_mm3": 83.17,
+    "p1b_snap_lock_overlap_mm3": 10.75,
+    "p4_axle_cap_lock_overlap_mm3": 78.8,
+    "dynamic_phases_checked_with_all_16_links": [
+      {
+        "deg": 0.0,
+        "closure_err_mm": 0.0,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 5.0,
+        "closure_err_mm": 0.0874,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 10.0,
+        "closure_err_mm": 0.2693,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 15.0,
+        "closure_err_mm": 0.4495,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 20.0,
+        "closure_err_mm": 0.5592,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 22.5,
+        "closure_err_mm": 0.5738,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 25.0,
+        "closure_err_mm": 0.5582,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 30.0,
+        "closure_err_mm": 0.4413,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 35.0,
+        "closure_err_mm": 0.2468,
+        "max_inter_mm3": 0.0
+      },
+      {
+        "deg": 40.0,
+        "closure_err_mm": 0.0605,
+        "max_inter_mm3": 0.0
+      }
+    ],
+    "full_cycle_max_closure_err_mm": 0.5738,
+    "full_cycle_min_tray_gap_mm": 2.74,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "all_bottles_zero_interference": true
+  }
+}

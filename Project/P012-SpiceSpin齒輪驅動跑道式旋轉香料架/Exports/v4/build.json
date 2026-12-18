@@ -1,0 +1,56 @@
+{
+  "revision": "v4",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 856.0,
+    "y": 450.5,
+    "z": 266.6
+  },
+  "concepts": [
+    {
+      "name": "C1_sushi_conveyor",
+      "watertight": true,
+      "dimensions_mm": {
+        "x": 156.0,
+        "y": 336.0,
+        "z": 110.2
+      },
+      "stl": "Exports/v4/concepts/C1_sushi_conveyor.stl",
+      "glb": "Exports/v4/concepts/C1_sushi_conveyor.glb"
+    },
+    {
+      "name": "C2_front_knob_bevel",
+      "watertight": true,
+      "dimensions_mm": {
+        "x": 175.0,
+        "y": 450.5,
+        "z": 48.8
+      },
+      "stl": "Exports/v4/concepts/C2_front_knob_bevel.stl",
+      "glb": "Exports/v4/concepts/C2_front_knob_bevel.glb"
+    },
+    {
+      "name": "C3_amphitheater_tiered",
+      "watertight": true,
+      "dimensions_mm": {
+        "x": 175.0,
+        "y": 369.42,
+        "z": 106.3
+      },
+      "stl": "Exports/v4/concepts/C3_amphitheater_tiered.stl",
+      "glb": "Exports/v4/concepts/C3_amphitheater_tiered.glb"
+    },
+    {
+      "name": "C4_vertical_ferris_wheel",
+      "watertight": true,
+      "dimensions_mm": {
+        "x": 118.0,
+        "y": 258.43,
+        "z": 266.2
+      },
+      "stl": "Exports/v4/concepts/C4_vertical_ferris_wheel.stl",
+      "glb": "Exports/v4/concepts/C4_vertical_ferris_wheel.glb"
+    }
+  ]
+}

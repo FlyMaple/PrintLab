@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P1b_upper_track_deck.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 9.062951,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 5,
+  "verts": 1824,
+  "faces": 3664,
+  "volume": 158209.25869343992,
+  "surface_area": 63732.82074853731,
+  "size_mm": [
+    141.0,
+    247.3464126586914,
+    32.5922908782959
+  ],
+  "bbox_min": [
+    -70.5,
+    -118.67853546142578,
+    14.399999618530273
+  ],
+  "bbox_max": [
+    70.5,
+    128.66787719726562,
+    46.99229049682617
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P1b_upper_track_deck_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P1b_upper_track_deck_quad.png"
+    }
+  }
+}

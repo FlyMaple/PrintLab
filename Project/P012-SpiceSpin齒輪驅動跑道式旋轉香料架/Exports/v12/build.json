@@ -1,0 +1,61 @@
+{
+  "revision": "v12",
+  "title": "SpiceSpin Flat-8 v12 (B 方案：極簡 6 種 / 20 件單層連桿版)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 155.0,
+    "y": 231.61,
+    "z": 46.98
+  },
+  "bom_summary": {
+    "part_types": 6,
+    "total_pieces": 20,
+    "parts": [
+      {
+        "step": 1,
+        "code": "P1a",
+        "name": "整合式下底座",
+        "qty": 1
+      },
+      {
+        "step": 2,
+        "code": "P2",
+        "name": "前撥輪＋5 齒開放星輪",
+        "qty": 1
+      },
+      {
+        "step": 3,
+        "code": "P7",
+        "name": "單層階梯短長孔連桿",
+        "qty": 8
+      },
+      {
+        "step": 4,
+        "code": "P6",
+        "name": "一體式兩階防拔載盤",
+        "qty": 8
+      },
+      {
+        "step": 5,
+        "code": "P1b",
+        "name": "上軌道斜切外框",
+        "qty": 1
+      },
+      {
+        "step": 6,
+        "code": "P5",
+        "name": "齊平防塵分叉穿扣內蓋",
+        "qty": 1
+      }
+    ]
+  },
+  "engineering_verification": {
+    "max_part_intersection_mm3": 0.0,
+    "dynamic_max_interference_mm3": 0.0,
+    "p6_tray_pull_lock_overlap_mm3": 46.24,
+    "p5_cover_snap_overlap_mm3": 11.99,
+    "pitch_closure_err_mm": 1.3359,
+    "all_fit_a1_bed_250mm": true
+  }
+}

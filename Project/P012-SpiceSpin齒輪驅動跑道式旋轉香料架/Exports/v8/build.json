@@ -1,0 +1,141 @@
+{
+  "revision": "v8",
+  "title": "SpiceSpin Mechanical-8 (16節滾子鏈條+雙8齒星形鏈輪+T型防拔脫分體蓋板)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 141.6,
+    "y": 253.84,
+    "z": 68.0
+  },
+  "parts": {
+    "P1a_lower_base_tray": {
+      "file": "Exports/v8/parts/P1a_lower_base_tray.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 141.6,
+        "y": 247.34,
+        "z": 16.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P1b_upper_track_deck": {
+      "file": "Exports/v8/parts/P1b_upper_track_deck.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 141.0,
+        "y": 247.34,
+        "z": 31.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_front_wheel_star_sprocket": {
+      "file": "Exports/v8/parts/P2_front_wheel_star_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 134.0,
+        "y": 134.0,
+        "z": 8.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_rear_star_sprocket": {
+      "file": "Exports/v8/parts/P3_rear_star_sprocket.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 84.81,
+        "y": 84.81,
+        "z": 8.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_center_island_upright": {
+      "file": "Exports/v8/parts/P4_center_island_upright.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 65.8,
+        "y": 182.14,
+        "z": 53.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5a_gravity_step_tray": {
+      "file": "Exports/v8/parts/P5a_gravity_step_tray.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 51.0,
+        "y": 51.0,
+        "z": 13.5
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5b_t_flange_tray_pin": {
+      "file": "Exports/v8/parts/P5b_t_flange_tray_pin.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.6,
+        "y": 14.6,
+        "z": 12.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5b_t_flange_roller_pin": {
+      "file": "Exports/v8/parts/P5b_t_flange_roller_pin.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.6,
+        "y": 14.6,
+        "z": 6.3
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6_dual_support_axle": {
+      "file": "Exports/v8/parts/P6_dual_support_axle.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 23.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P7_chain_link": {
+      "file": "Exports/v8/parts/P7_chain_link.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 43.68,
+        "y": 14.6,
+        "z": 0.8
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "engineering_verification": {
+    "dial_protrusion_mm": 6.5,
+    "pull_out_lock_flange_d_mm": 14.6,
+    "track_slot_width_mm": 10.2,
+    "z_retention_locked": true,
+    "vertical_assembly_p2_p3_collision_free": true,
+    "full_cycle_max_chain_closure_err_mm": 0.5565,
+    "full_cycle_min_tray_gap_mm": 2.74,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "gravity_step_bottles_tested": {
+      "45mm": 2,
+      "42mm": 2,
+      "41mm": 2,
+      "empty": 2
+    },
+    "all_bottles_zero_interference": true
+  }
+}

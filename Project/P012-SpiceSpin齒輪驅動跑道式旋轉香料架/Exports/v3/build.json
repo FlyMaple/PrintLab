@@ -1,0 +1,95 @@
+{
+  "revision": "v3",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 175.0,
+    "y": 369.42,
+    "z": 45.0
+  },
+  "optimizations": [
+    "全包覆外殼消除側面齒尖外露，僅留前端 96x11mm 撥輪槽",
+    "6 件 5 種獨立可列印分件（P1/P2/P3 燕尾卡榫 + 側牆階梯卡扣，0.2mm 裝配公差）",
+    "P4/P5 底部增設 0.4mm 止推減摩墊環",
+    "P2 後角與側牆盲槽鏤空減重",
+    "P6 三格儲物加強肋 + 軸端 0.8mm 導角 + 倒置免支撐 STL"
+  ],
+  "parts": {
+    "P1_front_housing": {
+      "file": "Exports/v3/parts/P1_front_housing.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 175.0,
+        "y": 153.3,
+        "z": 45.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_rear_housing": {
+      "file": "Exports/v3/parts/P2_rear_housing.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 175.0,
+        "y": 162.3,
+        "z": 45.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_center_connector": {
+      "file": "Exports/v3/parts/P3_center_connector.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 175.0,
+        "y": 75.0,
+        "z": 45.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_large_gear": {
+      "file": "Exports/v3/parts/P4_large_gear.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 167.98,
+        "y": 167.83,
+        "z": 8.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5_idler_gear": {
+      "file": "Exports/v3/parts/P5_idler_gear.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 41.92,
+        "y": 41.92,
+        "z": 7.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6_center_island_print_inverted": {
+      "file": "Exports/v3/parts/P6_center_island_print_inverted.stl",
+      "watertight": true,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 46.0,
+        "y": 244.0,
+        "z": 44.0
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "usage_verification": {
+    "dial_protrusion_mm": 5.416,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "bottle_count": 12,
+    "bottle_diameter_mm": 48.0,
+    "bottle_height_mm": 110.0,
+    "min_bottle_spacing_mm": 55.22,
+    "all_bottles_collision_free": true
+  }
+}

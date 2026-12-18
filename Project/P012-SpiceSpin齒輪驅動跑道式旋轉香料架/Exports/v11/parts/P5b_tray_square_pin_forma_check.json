@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P5b_tray_square_pin.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 2.436883,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 566,
+  "faces": 1128,
+  "volume": 860.1422220711339,
+  "surface_area": 680.0888045711403,
+  "size_mm": [
+    14.600000381469727,
+    14.600000381469727,
+    13.499999523162842
+  ],
+  "bbox_min": [
+    -7.300000190734863,
+    -7.300000190734863,
+    6.900000095367432
+  ],
+  "bbox_max": [
+    7.300000190734863,
+    7.300000190734863,
+    20.399999618530273
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P5b_tray_square_pin_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P5b_tray_square_pin_quad.png"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v14/parts/test_plate_v14.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 31.340411999999997,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 12,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 13,
+  "verts": 4760,
+  "faces": 9524,
+  "volume": 89219.5542405293,
+  "surface_area": 56037.951107270004,
+  "size_mm": [
+    203.0999984741211,
+    190.5,
+    25.700000762939453
+  ],
+  "bbox_min": [
+    -91.5,
+    -100.5,
+    0.0
+  ],
+  "bbox_max": [
+    111.5999984741211,
+    90.0,
+    25.700000762939453
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "FLOATING_SHELL",
+        "message": "12 disconnected shells in one part (overlap/union or split into named parts)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v14/test_plate_v14_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v14/test_plate_v14_quad.png"
+    }
+  }
+}

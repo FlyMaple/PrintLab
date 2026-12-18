@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P7_slotted_chain_link.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 3.515476,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 2,
+  "verts": 696,
+  "faces": 1396,
+  "volume": 230.1004219897393,
+  "surface_area": 823.9069088382478,
+  "size_mm": [
+    44.483941078186035,
+    14.600000381469727,
+    0.6499999761581421
+  ],
+  "bbox_min": [
+    -7.300000190734863,
+    -7.300000190734863,
+    0.0
+  ],
+  "bbox_max": [
+    37.18394088745117,
+    7.300000190734863,
+    0.6499999761581421
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "EXTREME_ASPECT",
+        "message": "extreme aspect ratio (68.4:1 > 20.0:1)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P7_slotted_chain_link_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v11/parts/P7_slotted_chain_link_quad.png"
+    }
+  }
+}

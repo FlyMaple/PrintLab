@@ -1,0 +1,19 @@
+{
+  "revision": "v1",
+  "verified": true,
+  "watertight": false,
+  "dimensions_mm": {
+    "x": 164.0,
+    "y": 304.0,
+    "z": 42.0
+  },
+  "parameters": {
+    "module_mm": 2.5,
+    "z_large": 44,
+    "z_idler": 12,
+    "center_distance_mm": 140.0,
+    "track_width_mm": 54.0,
+    "island_radius_mm": 24.0,
+    "housing_height_mm": 42.0
+  }
+}

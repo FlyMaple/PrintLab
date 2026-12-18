@@ -1,0 +1,219 @@
+{
+  "revision": "v9",
+  "title": "SpiceSpin Mechanical-8 v9 (90°卡口防拔+外開星輪動態嚙合+定高軸肩+STL回讀零退化)",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 142.0,
+    "y": 253.84,
+    "z": 68.0
+  },
+  "parts": {
+    "P1a_lower_base_tray": {
+      "file": "Exports/v9/parts/P1a_lower_base_tray.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 142.0,
+        "y": 247.34,
+        "z": 17.6
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P1b_upper_track_deck": {
+      "file": "Exports/v9/parts/P1b_upper_track_deck.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 141.0,
+        "y": 247.34,
+        "z": 32.6
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_front_wheel_star_sprocket": {
+      "file": "Exports/v9/parts/P2_front_wheel_star_sprocket.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 134.0,
+        "y": 134.0,
+        "z": 6.1
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P3_rear_star_sprocket_inverted": {
+      "file": "Exports/v9/parts/P3_rear_star_sprocket_inverted.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 77.29,
+        "y": 77.29,
+        "z": 6.1
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P4_center_island_upright": {
+      "file": "Exports/v9/parts/P4_center_island_upright.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 65.8,
+        "y": 182.14,
+        "z": 53.6
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5a_gravity_bayonet_tray": {
+      "file": "Exports/v9/parts/P5a_gravity_bayonet_tray.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 51.0,
+        "y": 51.0,
+        "z": 15.2
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5b_tray_bayonet_pin": {
+      "file": "Exports/v9/parts/P5b_tray_bayonet_pin.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.6,
+        "y": 14.6,
+        "z": 14.7
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5b_roller_top_flange_inverted": {
+      "file": "Exports/v9/parts/P5b_roller_top_flange_inverted.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.6,
+        "y": 14.6,
+        "z": 7.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6_step_axle": {
+      "file": "Exports/v9/parts/P6_step_axle.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 14.0,
+        "y": 14.0,
+        "z": 23.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P7_chain_link": {
+      "file": "Exports/v9/parts/P7_chain_link.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 43.68,
+        "y": 14.6,
+        "z": 0.65
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P8_thrust_washer": {
+      "file": "Exports/v9/parts/P8_thrust_washer.stl",
+      "watertight": true,
+      "reloaded_watertight": true,
+      "zero_area_faces": 0,
+      "components": 1,
+      "dimensions_mm": {
+        "x": 22.0,
+        "y": 22.0,
+        "z": 0.4
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "engineering_verification": {
+    "dial_protrusion_mm": 6.5,
+    "bayonet_pull_lock_test_dz1_5mm_overlap_mm3": 22.14,
+    "bayonet_locked_against_pull_out": true,
+    "dynamic_phases_checked": [
+      {
+        "deg": 0.0,
+        "closure_err_mm": 0.0,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 5.0,
+        "closure_err_mm": 0.0874,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 10.0,
+        "closure_err_mm": 0.2693,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 15.0,
+        "closure_err_mm": 0.4495,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 20.0,
+        "closure_err_mm": 0.5592,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 22.5,
+        "closure_err_mm": 0.5738,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 25.0,
+        "closure_err_mm": 0.5582,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 30.0,
+        "closure_err_mm": 0.4413,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 35.0,
+        "closure_err_mm": 0.2468,
+        "max_sprocket_pin_inter_mm3": 0.0
+      },
+      {
+        "deg": 40.0,
+        "closure_err_mm": 0.0605,
+        "max_sprocket_pin_inter_mm3": 0.0
+      }
+    ],
+    "full_cycle_max_closure_err_mm": 0.5738,
+    "full_cycle_min_tray_gap_mm": 2.74,
+    "vertical_assembly_collision_free": true,
+    "all_parts_zero_interference": true,
+    "max_part_intersection_mm3": 0.0,
+    "all_bottles_zero_interference": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v4/concepts/C1_sushi_conveyor.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 37.758953999999996,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 17,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 6,
+  "verts": 4536,
+  "faces": 9028,
+  "volume": 870599.6597395212,
+  "surface_area": 227840.83776613447,
+  "size_mm": [
+    156.0,
+    336.0,
+    110.19999694824219
+  ],
+  "bbox_min": [
+    -78.0,
+    -168.0,
+    0.0
+  ],
+  "bbox_max": [
+    78.0,
+    168.0,
+    110.19999694824219
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "FLOATING_SHELL",
+        "message": "17 disconnected shells in one part (overlap/union or split into named parts)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v4/c1/C1_sushi_conveyor_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v4/c1/C1_sushi_conveyor_quad.png"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Exports/v4/concepts/C4_vertical_ferris_wheel.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 41.939819,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 15,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 20,
+  "verts": 5292,
+  "faces": 10604,
+  "volume": 1328475.1362416178,
+  "surface_area": 354826.9744933908,
+  "size_mm": [
+    118.0,
+    258.4326171875,
+    266.20001220703125
+  ],
+  "bbox_min": [
+    -50.0,
+    -138.4326171875,
+    0.0
+  ],
+  "bbox_max": [
+    68.0,
+    120.0,
+    266.20001220703125
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "FLOATING_SHELL",
+        "message": "15 disconnected shells in one part (overlap/union or split into named parts)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v4/c4/C4_vertical_ferris_wheel_forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Project/P012-SpiceSpin齒輪驅動跑道式旋轉香料架/Preview/v4/c4/C4_vertical_ferris_wheel_quad.png"
+    }
+  }
+}

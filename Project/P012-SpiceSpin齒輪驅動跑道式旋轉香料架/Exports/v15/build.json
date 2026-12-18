@@ -1,0 +1,167 @@
+{
+  "revision": "v15",
+  "title": "SpiceSpin Flat-8 v15 (7 種 / 28 件｜100% 全機零支撐免試印版)",
+  "verified": true,
+  "watertight": true,
+  "zero_support_all_parts": true,
+  "dimensions_mm": {
+    "x": 160.4,
+    "y": 231.61,
+    "z": 48.49
+  },
+  "lightweight_metrics": {
+    "solid_baseline_cm3": 607.84,
+    "lightweight_total_cm3": 570.63,
+    "material_saved_pct": 6.12
+  },
+  "parts": {
+    "P1a_lower_base": {
+      "file": "Exports/v15/parts/P1a_lower_base.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 222.02,
+      "dimensions_mm": {
+        "x": 160.4,
+        "y": 226.11,
+        "z": 23.3
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P1b_upper_track_deck": {
+      "file": "Exports/v15/parts/P1b_upper_track_deck.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 146.21,
+      "dimensions_mm": {
+        "x": 160.4,
+        "y": 226.13,
+        "z": 31.29
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P2_front_wheel_5star": {
+      "file": "Exports/v15/parts/P2_front_wheel_5star.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 50.92,
+      "dimensions_mm": {
+        "x": 146.0,
+        "y": 146.0,
+        "z": 5.4
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P5_flush_cover_inverted": {
+      "file": "Exports/v15/parts/P5_flush_cover_inverted.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 30.3,
+      "dimensions_mm": {
+        "x": 81.8,
+        "y": 162.91,
+        "z": 17.3
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6a_gravity_cup": {
+      "file": "Exports/v15/parts/P6a_gravity_cup.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 13.53,
+      "dimensions_mm": {
+        "x": 51.0,
+        "y": 51.0,
+        "z": 16.0
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P6b_tslot_drive_pin": {
+      "file": "Exports/v15/parts/P6b_tslot_drive_pin.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 0.89,
+      "dimensions_mm": {
+        "x": 14.2,
+        "y": 14.2,
+        "z": 16.8
+      },
+      "fits_a1_bed_250mm": true
+    },
+    "P7_flat_cclip_link": {
+      "file": "Exports/v15/parts/P7_flat_cclip_link.stl",
+      "watertight": true,
+      "zero_area_faces": 0,
+      "volume_cm3": 0.73,
+      "dimensions_mm": {
+        "x": 71.98,
+        "y": 14.38,
+        "z": 1.2
+      },
+      "fits_a1_bed_250mm": true
+    }
+  },
+  "print_guide": [
+    {
+      "part": "P1a_lower_base.stl",
+      "qty": 1,
+      "orientation": "正放（底板貼床 Z=0）",
+      "supports": "免支撐（45° 錐形沉孔與 45° 鉤底皆可直印）"
+    },
+    {
+      "part": "P1b_upper_track_deck.stl",
+      "qty": 1,
+      "orientation": "正放（外防拔壓緣直接貼床 Z=0）",
+      "supports": "免支撐（側扣槽與副扣頂皆改 45° 斜頂）"
+    },
+    {
+      "part": "P2_front_wheel_5star.stl",
+      "qty": 1,
+      "orientation": "正放（撥輪底面貼床 Z=0）",
+      "supports": "免支撐"
+    },
+    {
+      "part": "P5_flush_cover_inverted.stl",
+      "qty": 1,
+      "orientation": "倒置（純平頂面朝下貼床 Z=0）",
+      "supports": "免支撐"
+    },
+    {
+      "part": "P6a_gravity_cup.stl",
+      "qty": 8,
+      "orientation": "正放（杯底平面貼床 Z=0）",
+      "supports": "免支撐（抬高環狀托座＋R0.3 圓角方孔）"
+    },
+    {
+      "part": "P6b_tslot_drive_pin.stl",
+      "qty": 8,
+      "orientation": "正放（Ø8.6 底端貼床 Z=0）",
+      "supports": "免支撐（建議開 4 mm brim 增加貼床穩定度）"
+    },
+    {
+      "part": "P7_flat_cclip_link.stl",
+      "qty": 8,
+      "orientation": "平放（1.2 mm 純平直片貼床 Z=0）",
+      "supports": "免支撐（雙端皆可側面直接扣入 Ø7.2 腰段）"
+    }
+  ],
+  "engineering_verification": {
+    "signed_closure_gap_range_mm": [
+      0.3315,
+      2.9601
+    ],
+    "sweep_180_phases_zero_interference": true,
+    "p2_72_tooth_phases_zero_interference": true,
+    "p2_drop_in_z0_to_30_zero_interference": true,
+    "cclip_measured_throat_left_mm": 6.75,
+    "cclip_measured_throat_right_mm": 6.75,
+    "worst_case_p7_clearance_above_p2_mm": 0.75,
+    "three_bottle_seating_45_42_41_zero_interference": true,
+    "nominal_and_gravity_settled_zero_interference": true,
+    "p6b_outer_pull_lock_overlap_mm3": 14.56,
+    "p6b_inner_pull_lock_overlap_mm3": 13.16,
+    "p6a_cup_snap_lock_overlap_mm3": 2.15,
+    "p5_cover_snap_overlap_mm3": 11.2,
+    "p1b_side_clip_pull_overlap_mm3": 12.39,
+    "all_fit_a1_bed_250mm": true
+  }
+}
