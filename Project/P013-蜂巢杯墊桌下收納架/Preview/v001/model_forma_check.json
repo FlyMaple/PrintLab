@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "Project/P013-蜂巢杯墊桌下收納架/Exports/v001/model.stl",
+  "unit": "mm",
+  "strict": true,
+  "elapsed_ms": 11.4117,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 0,
+  "verts": 954,
+  "faces": 1904,
+  "volume": 30056.054320294887,
+  "surface_area": 24811.342524805772,
+  "size_mm": [
+    108.0,
+    105.0,
+    28.0
+  ],
+  "bbox_min": [
+    -54.0,
+    -4.440892098500626e-16,
+    0.0
+  ],
+  "bbox_max": [
+    54.0,
+    105.0,
+    28.0
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "Project/P013-蜂巢杯墊桌下收納架/Preview/v001/model_forma_check.json",
+    "views": {
+      "quad": "Project/P013-蜂巢杯墊桌下收納架/Preview/v001/model_quad.png",
+      "cover": "Project/P013-蜂巢杯墊桌下收納架/Preview/v001/cover.png",
+      "front": "Project/P013-蜂巢杯墊桌下收納架/Preview/v001/front.png",
+      "right": "Project/P013-蜂巢杯墊桌下收納架/Preview/v001/right.png",
+      "top": "Project/P013-蜂巢杯墊桌下收納架/Preview/v001/top.png"
+    }
+  }
+}

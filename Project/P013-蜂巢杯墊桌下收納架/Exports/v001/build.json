@@ -1,0 +1,31 @@
+{
+  "revision": "v001",
+  "verified": true,
+  "watertight": true,
+  "dimensions_mm": {
+    "x": 108,
+    "y": 105,
+    "z": 28
+  },
+  "volume_mm3": 30056.1598891789,
+  "source": "Design/v001/build.py",
+  "build123d": "0.13.0",
+  "pad_diameter_mm": 90,
+  "pad_thickness_mm": 1,
+  "centered_pad_clearance_mm": 1.5,
+  "vertical_separation_mm": 4,
+  "sha256": {
+    "model.stl": "3ee5844e16d5ff00fc8361f1c533a7288ba70db3615216e02fe8b620b676a97e",
+    "model.glb": "3e325ae28d5b5d27451acb7c08d855c33b6d02a86915d5666bfca254db8046a2",
+    "model.step": "9297380ea13aaf3988b40499a0387cc28301823291de2f377317dcbf36c204c3",
+    "P013_v001_A1_PLA_Matte.3mf": "6ee81fa15114752b2b847ab21358ad5587084e72d397eed27a526f4378842d85"
+  },
+  "slice": {
+    "file": "P013_v001_A1_PLA_Matte.3mf",
+    "time_s": 9052,
+    "grams": 36.59,
+    "layers": 525,
+    "reslice_verified": true,
+    "physical_test": false
+  }
+}
