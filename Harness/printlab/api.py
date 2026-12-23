@@ -5,11 +5,15 @@ from contextlib import asynccontextmanager, suppress
 import asyncio
 import logging
 
-from fastapi import FastAPI, HTTPException
+from typing import Any
+from urllib.parse import urlsplit
+
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict
 
-from . import __version__, bambuddy, core, shop, history
+from . import __version__, bambuddy, core, shop, history, parametric, printability
 from .prepared_api import router as prepared_router
 
 @asynccontextmanager
@@ -66,7 +70,7 @@ async def security_headers(request, call_next):
 @app.get("/api/health")
 def health():
     return {"ok": True, "version": __version__, "read_only": False,
-            "features": ["native-observation-v2", "material-slots-v2", "confirmation-card", "traceable-retry", "print-history-v1", "prepared-print-v1"]}
+            "features": ["native-observation-v2", "material-slots-v2", "confirmation-card", "traceable-retry", "print-history-v1", "prepared-print-v1", "parametric-rebuild-v1", "printability-check-v1"]}
 
 
 @app.get('/api/history')
@@ -82,6 +86,45 @@ def projects():
 @app.get("/api/projects/{pid}")
 def project(pid: str):
     return core.detail(pid)
+
+
+class RebuildRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    values: dict[str, Any]
+    client_hash: str | None = None
+
+
+def _check_same_origin(request: Request) -> None:
+    if request.headers.get("sec-fetch-site") == "cross-site":
+        raise HTTPException(403, "仅允许同源请求")
+    origin = request.headers.get("origin")
+    host = request.headers.get("host", "")
+    if origin and host and urlsplit(origin).netloc != host:
+        raise HTTPException(403, "请求来源不匹配")
+
+
+@app.get("/api/projects/{pid}/params")
+def project_params(pid: str):
+    try:
+        return parametric.get_params(pid)
+    except parametric.ParamValidationError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/projects/{pid}/rebuild")
+async def project_rebuild(pid: str, body: RebuildRequest, request: Request):
+    _check_same_origin(request)
+    try:
+        return await asyncio.to_thread(parametric.rebuild, pid, body.values, body.client_hash)
+    except parametric.ParamValidationError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except core.WorkflowError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+
+@app.get("/api/projects/{pid}/printability")
+async def project_printability(pid: str, rev: str | None = None):
+    return await asyncio.to_thread(printability.project_printability, pid, rev)
 
 
 @app.get("/api/projects/{pid}/confirmation")

@@ -12,6 +12,6 @@
 
 使用当前子命令帮助查看参数。源码包含项目、版本、建模、切片、设计选择、正式 3MF、材料、购物清单、历史、待打印、官方发送和实物复盘。
 
-FastAPI 服务由 `scripts/start.sh` 启动，React 页面由 `studio/` 构建。数据根目录默认当前仓库，Python 接口可用 `PRINTLAB_ROOT` 指定隔离工作空间。网页静态资源来自该工作空间的 `Harness/studio/dist`。
+FastAPI 服务由 `scripts/start.sh` 启动，React 页面由 `studio/` 使用 `pnpm` 构建。新增 `printlab/parametric.py`、`printlab/parametric_runner.py`（隔离 subprocess 参数化 `build123d` 重建与 `Forma` 渲染）及 `printlab/printability.py`（`trimesh` A1 FDM 打印体检）。数据根目录默认当前仓库，Python 接口可用 `PRINTLAB_ROOT` 指定隔离工作空间。网页静态资源来自该工作空间的 `Harness/studio/dist`。
 
 `Runtime/config.json` 存本机工具和服务路径，`Runtime/private/` 存凭据。独立第三方程序从原作者处安装，来源见 `../docs/DEPENDENCIES.md`。历史原生发送客户端在首版中不可用，当前打印路线见 `../docs/PRINTING.md`。
