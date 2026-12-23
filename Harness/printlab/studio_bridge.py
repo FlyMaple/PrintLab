@@ -30,7 +30,7 @@ BUNDLE = '/Applications/BambuStudio.app'
 def display_name():
     value = core.config().get('studio_printer_name')
     if not isinstance(value, str) or not value.strip():
-        raise core.WorkflowError('请在 Runtime/config.json 设置 Studio 中显示的打印机名称 studio_printer_name')
+        raise core.WorkflowError('請在 Runtime/config.json 設定 Studio 中顯示的印表機名稱 studio_printer_name')
     return value.strip()
 
 
@@ -59,7 +59,7 @@ def _build_manifest_path():
 def build_helper():
     """Build and install a dedicated local app; never requests privacy permission."""
     if sys.platform != "darwin":
-        raise core.WorkflowError("发送助手构建需要 macOS。Windows 使用 docs/WINDOWS.md 中的官方 Studio 流程。")
+        raise core.WorkflowError("發送助手建置需要 macOS。Windows 請使用 docs/WINDOWS.md 中的官方 Studio 流程。")
     source = core.ROOT / 'Harness/macos/StudioBridge.swift'
     build_root = core.ROOT / 'Runtime/macos-build'
     build_root.mkdir(parents=True, exist_ok=True)
@@ -72,7 +72,7 @@ def build_helper():
         info={'CFBundleIdentifier':HELPER_BUNDLE_ID,'CFBundleName':HELPER_APP_NAME,'CFBundleDisplayName':HELPER_APP_NAME,
               'CFBundleExecutable':'StudioBridge','CFBundlePackageType':'APPL','CFBundleShortVersionString':'1.0',
               'CFBundleVersion':'1','LSMinimumSystemVersion':'14.0','LSUIElement':True,'NSHighResolutionCapable':True,
-              'NSPrincipalClass':'NSApplication','NSHumanReadableCopyright':'PrintLab 本机发送桥，不包含账号或打印机凭据'}
+              'NSPrincipalClass':'NSApplication','NSHumanReadableCopyright':'PrintLab 本機傳送橋，不包含帳號或印表機憑證'}
         icon=core.ROOT/'Harness/macos/Assets/PrintLab.icns'
         if icon.is_file():
             shutil.copy2(icon,resources/'PrintLab.icns');info['CFBundleIconFile']='PrintLab'
@@ -97,7 +97,7 @@ def _verify_bundle():
             or manifest.get('binary_sha256') != core.digest(_helper_path())
             or manifest.get('info_sha256') != core.digest(_bundle_path()/'Contents/Info.plist')
             or manifest.get('bundle_id') != HELPER_BUNDLE_ID):
-        raise core.WorkflowError('PrintLab发送助手未安装或发生变化，需要重新构建和验证')
+        raise core.WorkflowError('PrintLab發送助手未安裝或已變更，需要重新建置與驗證')
     subprocess.run(['/usr/bin/codesign','--verify','--strict',str(_bundle_path())],check=True,capture_output=True,timeout=10)
 
 
@@ -116,9 +116,9 @@ def _run(*args, timeout=20):
         subprocess.run(['/usr/bin/open','-n','-W','-a',str(_bundle_path()),'--args','--ipc',str(request),str(response)],
                        check=True,capture_output=True,text=True,timeout=timeout)
         try:data=json.loads(response.read_text(encoding="utf-8"))
-        except (OSError,ValueError,TypeError):raise core.WorkflowError('发送助手没有返回有效的独立进程回执') from None
-        if data.get('request_id') != request_id:raise core.WorkflowError('发送助手回执不属于本次请求')
-        if data.get('ok') is not True:raise core.WorkflowError(data.get('error','发送助手执行失败'))
+        except (OSError,ValueError,TypeError):raise core.WorkflowError('發送助手沒有回傳有效的獨立行程回執') from None
+        if data.get('request_id') != request_id:raise core.WorkflowError('發送助手回執不屬於本次請求')
+        if data.get('ok') is not True:raise core.WorkflowError(data.get('error','發送助手執行失敗'))
         return data
 
 
@@ -129,51 +129,51 @@ def setup_permissions():
     The caller should later re-run capability to observe the user's OS choices.
     """
     if sys.platform != 'darwin':
-        raise core.WorkflowError('此发送助手使用 macOS 系统接口。Windows 请按 docs/WINDOWS.md 交接到官方 Studio。')
+        raise core.WorkflowError('此發送助手使用 macOS 系統介面。Windows 請依 docs/WINDOWS.md 交接至官方 Studio。')
     _verify_bundle()
     subprocess.run(['/usr/bin/open','-n','-a',str(_bundle_path()),'--args','request-permissions'],
                    check=True,capture_output=True,text=True,timeout=10)
     return {'requested':True,'printed':False,'granted':None,'requires_recheck':True,
             'app_name':HELPER_APP_NAME,'app_path':str(_bundle_path()),'bundle_id':HELPER_BUNDLE_ID,
-            'message':'系统将为 PrintLab发送助手 请求辅助功能和屏幕读取权限；授权后回到工作台重新核验。'}
+            'message':'系統將為 PrintLab發送助手 請求輔助功能與螢幕讀取權限；授權後回到工作台重新核驗。'}
 
 
 def _job_supported(job):
     m = job.get('mapping', {})
     reasons = []
-    if m.get('transport') != 'bambu_studio': reasons.append('需要官方 Studio 发送副本')
-    if job.get('plate') != 1: reasons.append('脚本当前仅验证单盘 plate 1')
-    if m.get('use_ams') is not True or len(m.get('ams_mapping', [])) != 1: reasons.append('脚本当前仅验证单主料 AMS 路线')
+    if m.get('transport') != 'bambu_studio': reasons.append('需要官方 Studio 傳送副本')
+    if job.get('plate') != 1: reasons.append('腳本目前僅驗證單盤 plate 1')
+    if m.get('use_ams') is not True or len(m.get('ams_mapping', [])) != 1: reasons.append('腳本目前僅驗證單主料 AMS 路線')
     slots = m.get('ams_mapping', [])
-    if len(slots) != 1 or type(slots[0]) is not int or not 0 <= slots[0] <= 7: reasons.append('AMS 槽位不在已验证范围 A1–B4')
-    if m.get('extruder_mapping') != [1]: reasons.append('脚本当前仅验证左主喷嘴')
-    if len(m.get('filament_types', [])) != 1 or m['filament_types'][0] not in {'PETG', 'PLA'}: reasons.append('脚本当前仅验证单种 PLA/PETG')
-    if job.get('curr_bed_type') != 'Textured PEI Plate': reasons.append('脚本当前仅验证纹理 PEI 板')
-    if job.get('sliced_printer_model') not in {'Bambu Lab X2D', 'X2D'}: reasons.append('脚本当前仅验证 X2D')
+    if len(slots) != 1 or type(slots[0]) is not int or not 0 <= slots[0] <= 7: reasons.append('AMS 槽位不在已驗證範圍 A1–B4')
+    if m.get('extruder_mapping') != [1]: reasons.append('腳本目前僅驗證左主噴嘴')
+    if len(m.get('filament_types', [])) != 1 or m['filament_types'][0] not in {'PETG', 'PLA'}: reasons.append('腳本目前僅驗證單種 PLA/PETG')
+    if job.get('curr_bed_type') != 'Textured PEI Plate': reasons.append('腳本目前僅驗證紋理 PEI 板')
+    if job.get('sliced_printer_model') not in {'Bambu Lab X2D', 'X2D'}: reasons.append('腳本目前僅驗證 X2D')
     return reasons
 
 
 def capability(pid=None, jid=None):
     """Read-only live capability, optionally constrained to an exact job."""
     if sys.platform != 'darwin':
-        message = 'Windows 使用官方 Bambu Studio 交接流程。核对具体任务并记录批准后，在 Studio 中确认发送，步骤见 docs/WINDOWS.md。'
+        message = 'Windows 使用官方 Bambu Studio 交接流程。核對具體任務並記錄核准後，在 Studio 中確認傳送，步驟見 docs/WINDOWS.md。'
         return {'available': False, 'setup_supported': False, 'message': message,
                 'blockers': [message], 'transport': 'bambu_studio_manual'}
     blockers = []
     try:
         observed = _run('probe', timeout=10)
-        if observed.get('helper_bundle_id') != HELPER_BUNDLE_ID: blockers.append('发送助手未通过专用 App 身份运行')
-        if observed.get('studio_version') != STUDIO_VERSION: blockers.append('Studio 版本变更，需重新验证界面适配器')
-        if not observed.get('accessibility'): blockers.append('PrintLab发送助手 尚未获得辅助功能权限')
-        if not observed.get('screen_capture'): blockers.append('PrintLab发送助手 尚未获得屏幕读取权限')
-        if not observed.get('session_on_console') or observed.get('screen_locked'): blockers.append('需要本机已登录且未锁屏的桌面会话')
+        if observed.get('helper_bundle_id') != HELPER_BUNDLE_ID: blockers.append('發送助手未透過專用 App 身分執行')
+        if observed.get('studio_version') != STUDIO_VERSION: blockers.append('Studio 版本變更，需重新驗證介面轉接器')
+        if not observed.get('accessibility'): blockers.append('PrintLab發送助手 尚未取得輔助功能權限')
+        if not observed.get('screen_capture'): blockers.append('PrintLab發送助手 尚未取得螢幕讀取權限')
+        if not observed.get('session_on_console') or observed.get('screen_locked'): blockers.append('需要本機已登入且未鎖定螢幕的桌面工作階段')
         if pid is not None and jid is not None:
             job = core.read_json(core.job_path(pid,jid)/'job.json')
             blockers.extend(_job_supported(job))
-            if (core.job_path(pid,jid)/'HOLD-DO-NOT-PRINT.md').exists(): blockers.append('该任务仍保留暂缓打印标记；需新的启动要求后解除，本轮不打印')
-        return {'available': not blockers, 'message': '可通过本机 Studio 脚本发送；发送前仍逐项核验窗口和具体任务' if not blockers else '；'.join(blockers),
+            if (core.job_path(pid,jid)/'HOLD-DO-NOT-PRINT.md').exists(): blockers.append('該任務仍保留暫緩列印標記；需新的啟動要求後解除，本輪不列印')
+        return {'available': not blockers, 'message': '可透過本機 Studio 腳本傳送；傳送前仍逐項核驗視窗與具體任務' if not blockers else '；'.join(blockers),
                 'blockers': blockers, 'transport': 'bambu_studio_script', 'observation': observed,
-                'limitations': ['仅已验证的中文 Studio 版本', '仅 X2D 单主料 AMS、左主喷嘴、纹理 PEI 单盘', '需要已登录且未锁屏桌面', '发送成功仍需设备读回，不自动重发']}
+                'limitations': ['僅已驗證的中文 Studio 版本', '僅 X2D 單主料 AMS、左主噴嘴、紋理 PEI 單盤', '需要已登入且未鎖定螢幕桌面', '傳送成功仍需裝置讀回，不自動重送']}
     except (core.WorkflowError, OSError, ValueError, subprocess.SubprocessError) as exc:
         return {'available': False, 'message': str(exc), 'blockers': [str(exc)], 'transport': 'bambu_studio_script'}
 

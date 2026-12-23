@@ -98,11 +98,11 @@ class RebuildRequest(BaseModel):
 
 def _check_same_origin(request: Request) -> None:
     if request.headers.get("sec-fetch-site") == "cross-site":
-        raise HTTPException(403, "仅允许同源请求")
+        raise HTTPException(403, "僅允許同源請求")
     origin = request.headers.get("origin")
     host = request.headers.get("host", "")
     if origin and host and urlsplit(origin).netloc != host:
-        raise HTTPException(403, "请求来源不匹配")
+        raise HTTPException(403, "請求來源不符")
 
 
 @app.get("/api/projects/{pid}/params")
@@ -193,9 +193,9 @@ def overview():
     counts = {s: sum(p.get("status") == s for p in projects) for s in ("designing", "awaiting_review", "printing", "completed")}
     counts["total"] = len(projects)
     counts["active"] = sum(p.get("status") in {"preparing", "running", "printing", "paused", "dispatching", "submitted"} for p in projects)
-    actions = [{"title": p["name"], "detail": "模型待确认" if p["status"] == "awaiting_review" else "打印结束，等待实物检查", "project_id": p["id"]} for p in projects if p.get("status") in {"awaiting_review", "awaiting_physical_review"}]
+    actions = [{"title": p["name"], "detail": "模型待確認" if p["status"] == "awaiting_review" else "列印結束，等待實物檢查", "project_id": p["id"]} for p in projects if p.get("status") in {"awaiting_review", "awaiting_physical_review"}]
     if device["state"] != "online" or device.get("stale"):
-        actions.append({"title": "设备连接待核验", "detail": device["message"]})
+        actions.append({"title": "裝置連線待核驗", "detail": device["message"]})
     return {"projects": projects, "counts": counts, "device": device, "inventory": inventory,
             "bambuddy_url": core.config().get("bambuddy_url", "http://127.0.0.1:8017"),
             "updated_at": core.now(), "library_count": len(core.library()["documents"]), "action_items": actions}

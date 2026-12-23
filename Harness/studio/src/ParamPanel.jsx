@@ -68,7 +68,7 @@ export default function ParamPanel({projectId,onDraftUpdate,onRebuilt,onDraftDis
    const data=await res.json().catch(()=>({}));
    if(ctrl.signal.aborted||reqKey!==latestKeyRef.current)return;
    if(!res.ok||!data.ok){
-    const errObj=data.error||{message:data.detail||'重建失败'};
+    const errObj=data.error||{message:data.detail||'重建失敗'};
     setStatus('error');
     setError(errObj);
     return;
@@ -91,7 +91,7 @@ export default function ParamPanel({projectId,onDraftUpdate,onRebuilt,onDraftDis
   }catch(err){
    if(err.name==='AbortError'||reqKey!==latestKeyRef.current)return;
    setStatus('error');
-   setError({message:err.message||'网络请求失败'});
+   setError({message:err.message||'網路請求失敗'});
   }
  },[projectId,onDraftUpdate,onRebuilt,onDraftDiscard]);
 
@@ -139,13 +139,13 @@ export default function ParamPanel({projectId,onDraftUpdate,onRebuilt,onDraftDis
 
  const busy=status==='pending'||status==='building'||status==='saving';
 
- return <section className="param-panel" aria-label="参数化调整">
+ return <section className="param-panel" aria-label="參數化調整">
    <div className="param-panel-head">
-     <div className="section-eyebrow"><SlidersHorizontal size={14}/>参数调整</div>
+     <div className="section-eyebrow"><SlidersHorizontal size={14}/>參數調整</div>
      <div className="param-panel-status">
-       {busy&&<span className="param-busy"><LoaderCircle className="spin" size={13}/>{status==='saving'?'保存版本中…':(status==='pending'?'等待预览':'预览中…')}</span>}
+       {busy&&<span className="param-busy"><LoaderCircle className="spin" size={13}/>{status==='saving'?'儲存版本中…':(status==='pending'?'等待預覽':'預覽中…')}</span>}
        {!busy&&lastBuild&&<span className="param-ok">{lastBuild.rev} · {(lastBuild.ms/1000).toFixed(1)}s</span>}
-       <button type="button" className="icon-button param-reset-btn" onClick={resetDefaults} title="恢复默认值预览" disabled={status==='saving'}><RotateCcw size={14}/></button>
+       <button type="button" className="icon-button param-reset-btn" onClick={resetDefaults} title="恢復預設值預覽" disabled={status==='saving'}><RotateCcw size={14}/></button>
      </div>
    </div>
    <div className="param-list">
@@ -185,12 +185,12 @@ export default function ParamPanel({projectId,onDraftUpdate,onRebuilt,onDraftDis
      })}
    </div>
    {hasDraft&&<div className="param-draft-bar">
-     <span>草稿预览不会新增版本号</span>
+     <span>草稿預覽不會新增版本號</span>
      <div className="param-draft-actions">
-       <button type="button" className="param-btn-ghost" onClick={handleDiscardDraft} disabled={status==='saving'}><Undo2 size={13}/>放弃</button>
-       <button type="button" className="param-btn-save" onClick={handleSaveVersion} disabled={status==='saving'}><Save size={13}/>保存为新版本</button>
+       <button type="button" className="param-btn-ghost" onClick={handleDiscardDraft} disabled={status==='saving'}><Undo2 size={13}/>放棄</button>
+       <button type="button" className="param-btn-save" onClick={handleSaveVersion} disabled={status==='saving'}><Save size={13}/>儲存為新版本</button>
      </div>
    </div>}
-   {error&&<div className="param-error"><AlertCircle size={14}/><div><strong>{error.message||'重建失败'}</strong>{error.line!=null&&<span>第 {error.line} 行</span>}{error.hint&&<p>{error.hint}</p>}</div></div>}
+   {error&&<div className="param-error"><AlertCircle size={14}/><div><strong>{error.message||'重建失敗'}</strong>{error.line!=null&&<span>第 {error.line} 行</span>}{error.hint&&<p>{error.hint}</p>}</div></div>}
  </section>;
 }

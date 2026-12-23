@@ -435,16 +435,16 @@ def slice_metadata(path, plate=1):
 def print_configuration_issues(job):
     issues = []
     if job.get("printer_id") is None:
-        issues.append("未绑定实际打印机")
+        issues.append("未綁定實際印表機")
     mapping = job.get("mapping", {})
     if mapping.get("routing_verified") is not True or not mapping.get("ams_mapping") or not mapping.get("extruder_mapping"):
-        issues.append("实际耗材和挤出机路线尚未核验")
+        issues.append("實際耗材與擠出機路線尚未核驗")
     if mapping.get("fts_installed") is not False or fts_declaration() is not False:
-        issues.append("直连路线需绑定用户明确确认的无 FTS 配置")
+        issues.append("直連路線需綁定使用者明確確認的無 FTS 設定")
     if not job.get("requested_bed_type"):
-        issues.append("未明确确认实际打印板；切片中的板型仅为试算配置")
+        issues.append("未明確確認實際列印板；切片中的板型僅為試算設定")
     elif job.get("curr_bed_type") != job["requested_bed_type"]:
-        issues.append("切片板型与明确指定的打印板不一致")
+        issues.append("切片板型與明確指定的列印板不一致")
     return issues
 
 
@@ -669,7 +669,7 @@ def approve(pid, jid, confirmation="", plate_clear=False, confirmation_event_id=
         plate_clear = True
     if not plate_clear:
         raise WorkflowError("Explicit build-plate-clear confirmation is required")
-    if not confirmation_facts and (not confirmation or not any(t in confirmation.lower() for t in ("确认打印", "开始打印", "approve print", "start print"))):
+    if not confirmation_facts and (not confirmation or not any(t in confirmation.lower() for t in ("確認列印", "開始列印", "确认打印", "开始打印", "approve print", "start print"))):
         raise WorkflowError("Record the user's explicit print confirmation, not design approval")
     if config().get("printer_id") is None:
         raise WorkflowError("Configure and verify the target printer before approval")

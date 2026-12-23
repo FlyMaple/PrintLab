@@ -118,7 +118,7 @@ export async function createPhysicsSession(modelRoot, scene, options = {}) {
 
   const rootBox = new THREE.Box3().setFromObject(modelRoot);
   if (rootBox.isEmpty()) {
-    throw new Error('模型包围盒为空，无法初始化物理场景');
+    throw new Error('模型包圍盒為空，無法初始化物理場景');
   }
   const rootSize = rootBox.getSize(new THREE.Vector3());
   const maxExtent = Math.max(rootSize.x, rootSize.y, rootSize.z, 0.02);

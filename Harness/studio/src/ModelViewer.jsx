@@ -6,10 +6,10 @@ import {RotateCcw, Move, Box, LoaderCircle, Maximize2, Minimize2, Scissors, Rule
 
 const PLA_SWATCHES=[
  {id:'default',label:'原色',hex:null},
- {id:'sage',label:'鼠尾草绿',hex:'#6c8468'},
- {id:'charcoal',label:'雾面炭黑',hex:'#373b40'},
+ {id:'sage',label:'鼠尾草綠',hex:'#6c8468'},
+ {id:'charcoal',label:'霧面炭黑',hex:'#373b40'},
  {id:'ivory',label:'暖陶白',hex:'#ebe7df'},
- {id:'ice',label:'冰川蓝',hex:'#6484a3'},
+ {id:'ice',label:'冰川藍',hex:'#6484a3'},
 ];
 
 function disposeObject(obj){
@@ -243,7 +243,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    setPhysicsStatus('ready');
   }catch(err){
    setPhysicsStatus('error');
-   setPhysicsError(err?.message||'物理引擎加载失败');
+   setPhysicsError(err?.message||'物理引擎載入失敗');
   }
  },[projectId]);
 
@@ -374,7 +374,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    renderer.setClearColor(0,0);
    renderer.shadowMap.enabled=true;
    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-   renderer.domElement.setAttribute('aria-label',`${name||'模型'} 三维模型，可拖动或用方向键旋转，用滚轮或加减键缩放`);
+   renderer.domElement.setAttribute('aria-label',`${name||'模型'} 三維模型，可拖曳或用方向鍵旋轉，用滾輪或加減鍵縮放`);
    renderer.domElement.setAttribute('role','img');
    renderer.domElement.tabIndex=interactive?0:-1;
    el.appendChild(renderer.domElement);
@@ -614,7 +614,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
   if(!eng)return;
   eng.controls.enabled=interactive;
   eng.renderer.domElement.tabIndex=interactive?0:-1;
-  eng.renderer.domElement.setAttribute('aria-label',`${name||'模型'} 三维模型，可拖动或用方向键旋转，用滚轮或加减键缩放`);
+  eng.renderer.domElement.setAttribute('aria-label',`${name||'模型'} 三維模型，可拖曳或用方向鍵旋轉，用滾輪或加減鍵縮放`);
  },[interactive,name]);
 
  // Load or hot-reload GLB while preserving camera/clip state when preserveViewKey matches.
@@ -762,7 +762,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
  const handleCopyPartNote=useCallback(()=>{
   if(!selectedPart)return;
   const tag=[projectId,revision].filter(Boolean).join(' ');
-  const hit=selectedPart.hitMm?`CAD 坐标 (${selectedPart.hitMm[0]}, ${selectedPart.hitMm[1]}, ${selectedPart.hitMm[2]}) mm`:'';
+  const hit=selectedPart.hitMm?`CAD 座標 (${selectedPart.hitMm[0]}, ${selectedPart.hitMm[1]}, ${selectedPart.hitMm[2]}) mm`:'';
   const msg=`[${tag||'模型'}] 零件「${selectedPart.name}」（尺寸 ${selectedPart.dims[0]}×${selectedPart.dims[1]}×${selectedPart.dims[2]} mm）${hit?` · ${hit}`:''}，請在此位置調整：`;
   navigator.clipboard?.writeText(msg).then(()=>{
    setCopiedNote(true);
@@ -781,23 +781,23 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
  return <div className={`model-viewer model-${state}${expanded?' model-fullscreen':''}${measureMode?' model-measuring':''}`}>
    <div ref={host} className="model-canvas"/>
    {expanded&&<div className="model-fullscreen-title">{name}</div>}
-   {(state==='empty'||state==='error')&&(cover?<img className="model-fallback" src={cover} alt={`${name} 模型预览`}/>:<div className="model-empty"><Box size={48} strokeWidth={1}/><span>{state==='error'?'三维预览暂不可用':'模型预览待生成'}</span></div>)}
-   {state==='loading'&&<div className="model-loading"><LoaderCircle className="spin" size={22}/><span>载入模型</span></div>}
+   {(state==='empty'||state==='error')&&(cover?<img className="model-fallback" src={cover} alt={`${name} 模型預覽`}/>:<div className="model-empty"><Box size={48} strokeWidth={1}/><span>{state==='error'?'三維預覽暫不可用':'模型預覽待產生'}</span></div>)}
+   {state==='loading'&&<div className="model-loading"><LoaderCircle className="spin" size={22}/><span>載入模型</span></div>}
    {state==='ready'&&interactive&&<>
-     {selectedPart&&!measureMode&&<div className="model-overlay-chip model-part-chip"><div><strong>{selectedPart.name}</strong><span>{selectedPart.dims[0]} × {selectedPart.dims[1]} × {selectedPart.dims[2]} mm{selectedPart.hitMm?` · (${selectedPart.hitMm[0]}, ${selectedPart.hitMm[1]}, ${selectedPart.hitMm[2]}) mm`:''}</span></div><button type="button" className="model-part-copy" onClick={handleCopyPartNote} title="复制此位置修改指令">{copiedNote?<Check size={14}/>:<Copy size={14}/>}</button><button type="button" onClick={clearHighlight} title="取消选中"><X size={14}/></button></div>}
-     <div className="model-view-bar" role="group" aria-label="标准视角">
-       {[['front','正'],['right','右'],['top','俯'],['iso','等']].map(([v,label])=><button key={v} type="button" onClick={()=>snapView(v)} title={`切换至${label}视图`}>{label}</button>)}
+     {selectedPart&&!measureMode&&<div className="model-overlay-chip model-part-chip"><div><strong>{selectedPart.name}</strong><span>{selectedPart.dims[0]} × {selectedPart.dims[1]} × {selectedPart.dims[2]} mm{selectedPart.hitMm?` · (${selectedPart.hitMm[0]}, ${selectedPart.hitMm[1]}, ${selectedPart.hitMm[2]}) mm`:''}</span></div><button type="button" className="model-part-copy" onClick={handleCopyPartNote} title="複製此位置修改指令">{copiedNote?<Check size={14}/>:<Copy size={14}/>}</button><button type="button" onClick={clearHighlight} title="取消選取"><X size={14}/></button></div>}
+     <div className="model-view-bar" role="group" aria-label="標準視角">
+       {[['front','正'],['right','右'],['top','俯'],['iso','等']].map(([v,label])=><button key={v} type="button" onClick={()=>snapView(v)} title={`切換至${label}視圖`}>{label}</button>)}
      </div>
-     {partsOpen&&partsList.length>0&&<div className="model-parts-panel" role="group" aria-label="零件与爆炸">
+     {partsOpen&&partsList.length>0&&<div className="model-parts-panel" role="group" aria-label="零件與爆炸">
        <div className="model-physics-head">
-         <strong>零件列表 · {partsList.length} 件</strong>
+         <strong>零件清單 · {partsList.length} 件</strong>
          <div>
-           {partsList.some(pt=>!pt.visible)&&<button type="button" className="model-parts-reset" onClick={showAllParts}>全部显示</button>}
-           <button type="button" onClick={()=>setPartsOpen(false)} title="收起"><X size={14}/></button>
+           {partsList.some(pt=>!pt.visible)&&<button type="button" className="model-parts-reset" onClick={showAllParts}>全部顯示</button>}
+           <button type="button" onClick={()=>setPartsOpen(false)} title="收合"><X size={14}/></button>
          </div>
        </div>
        {partsList.length>1&&<label className="model-clip-slider">
-         <span>爆炸展开：{explodePct}%</span>
+         <span>爆炸展開：{explodePct}%</span>
          <input type="range" min="0" max="100" step="1" value={explodePct} onChange={e=>{if(physicsMode)stopPhysics();applyExplode(e.target.value)}}/>
        </label>}
        <ul className="model-parts-list">
@@ -806,52 +806,52 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
              <strong>{pt.name}</strong>
              <span>{pt.dims[0]} × {pt.dims[1]} × {pt.dims[2]} mm</span>
            </button>
-           <button type="button" className="model-part-eye" onClick={()=>togglePartVisibility(pt.id)} title={pt.visible?'隐藏零件':'显示零件'}>
+           <button type="button" className="model-part-eye" onClick={()=>togglePartVisibility(pt.id)} title={pt.visible?'隱藏零件':'顯示零件'}>
              {pt.visible?<Eye size={14}/>:<EyeOff size={14}/>}
            </button>
          </li>)}
        </ul>
      </div>}
-     {colorOpen&&<div className="model-color-panel" role="group" aria-label="PLA 预览配色">
+     {colorOpen&&<div className="model-color-panel" role="group" aria-label="PLA 預覽配色">
        {PLA_SWATCHES.map(sw=><button key={sw.id} type="button" className={`model-swatch-btn${colorHex===sw.hex?' selected':''}`} onClick={()=>handlePickColor(sw.hex)} title={sw.label}>
          <span className="model-swatch-dot" style={{background:sw.hex||'linear-gradient(135deg,#c9d0c5 50%,#8fa089 50%)'}}/>
          <small>{sw.label}</small>
        </button>)}
      </div>}
-     {measureMode&&<div className="model-overlay-chip model-measure-chip"><div><strong>{measureDistMm!==null?`表面点距：${measureDistMm} mm`:`点选模型表面（已选 ${measurePts.length}/2 点）`}</strong><span>测量值为三角面表面距离，非特征中心距</span></div>{measurePts.length>0&&<button type="button" onClick={clearMeasure} title="清除量距"><X size={14}/></button>}</div>}
+     {measureMode&&<div className="model-overlay-chip model-measure-chip"><div><strong>{measureDistMm!==null?`表面點距：${measureDistMm} mm`:`點選模型表面（已選 ${measurePts.length}/2 點）`}</strong><span>量測值為三角面表面距離，非特徵中心距</span></div>{measurePts.length>0&&<button type="button" onClick={clearMeasure} title="清除量距"><X size={14}/></button>}</div>}
      {clipOpen&&<div className="model-clip-panel">
        <div className="model-clip-axes">
-         {[['none','关'],['x','X'],['y','Y'],['z','Z']].map(([axis,label])=><button key={axis} type="button" className={clipAxis===axis?'selected':''} onClick={()=>setClipAxis(axis)}>{label}</button>)}
+         {[['none','關'],['x','X'],['y','Y'],['z','Z']].map(([axis,label])=><button key={axis} type="button" className={clipAxis===axis?'selected':''} onClick={()=>setClipAxis(axis)}>{label}</button>)}
          {clipAxis!=='none'&&<button type="button" className={clipFlip?'selected':''} onClick={()=>setClipFlip(v=>!v)}>反向</button>}
        </div>
        {clipAxis!=='none'&&<>
          <label className="model-clip-slider"><span>{clipAxis.toUpperCase()} = {clipCoordMm} mm</span><input type="range" min="0" max="100" step="1" value={clipPercent} onChange={e=>setClipPercent(Number(e.target.value))}/></label>
-         <small className="model-clip-note">剖面仅显示外壳内壁（无封口）</small>
+         <small className="model-clip-note">剖面僅顯示外殼內壁（無封口）</small>
        </>}
      </div>}
      {physicsMode&&<div className="model-physics-panel">
        <div className="model-physics-head">
-         <strong>重心 / 载重 / 倾倒测试{physicsStatus==='ready'?` · ${physicsParts} 件`:''}</strong>
-         <button type="button" onClick={stopPhysics} title="退出物理模拟"><X size={14}/></button>
+         <strong>重心 / 載重 / 傾倒測試{physicsStatus==='ready'?` · ${physicsParts} 件`:''}</strong>
+         <button type="button" onClick={stopPhysics} title="結束物理模擬"><X size={14}/></button>
        </div>
-       {physicsStatus==='loading'&&<div className="model-physics-loading"><LoaderCircle className="spin" size={14}/><span>加载 Rapier 物理引擎…</span></div>}
-       {physicsStatus==='error'&&<p className="model-physics-error">{physicsError||'物理引擎加载失败'}</p>}
+       {physicsStatus==='loading'&&<div className="model-physics-loading"><LoaderCircle className="spin" size={14}/><span>載入 Rapier 物理引擎…</span></div>}
+       {physicsStatus==='error'&&<p className="model-physics-error">{physicsError||'物理引擎載入失敗'}</p>}
        {physicsStatus==='ready'&&<>
          <div className="model-physics-row">
-           <span className="model-physics-label">点击模式</span>
+           <span className="model-physics-label">點選模式</span>
            <div className="model-clip-axes">
              <button type="button" className={physicsTool==='weight'?'selected':''} onClick={()=>setPhysicsTool('weight')}>放配重</button>
              <button type="button" className={physicsTool==='grab'?'selected':''} onClick={()=>setPhysicsTool('grab')}>抓拖</button>
              <button type="button" className={physicsTool==='push'?'selected':''} onClick={()=>setPhysicsTool('push')}>推力</button>
            </div>
-           {physicsMultiPart&&<button type="button" className={`model-swatch-btn${lockCompound?' selected':''}`} onClick={toggleCompoundLock} title="多零件锁定为单一刚体测试整体重心与倾倒">{lockCompound?'组合锁定':'拆分多体'}</button>}
+           {physicsMultiPart&&<button type="button" className={`model-swatch-btn${lockCompound?' selected':''}`} onClick={toggleCompoundLock} title="多零件鎖定為單一剛體測試整體重心與傾倒">{lockCompound?'組合鎖定':'拆分多體'}</button>}
            {physicsTool==='weight'&&<div className="model-clip-axes">
              {[50,150,300].map(g=><button key={g} type="button" className={weightMassG===g?'selected':''} onClick={()=>setWeightMassG(g)}>{g}g</button>)}
            </div>}
          </div>
          <div className="model-physics-tilt">
            <label className="model-clip-slider">
-             <span>桌面倾角：{tiltDeg.toFixed(1)}°</span>
+             <span>桌面傾角：{tiltDeg.toFixed(1)}°</span>
              <input type="range" min="0" max="45" step="0.5" value={tiltDeg} onChange={e=>{const v=Number(e.target.value);setAutoTiltRunning(false);setTiltResult(null);setTiltDeg(v);physicsRef.current?.setTiltDeg(v)}}/>
            </label>
            <div className="model-physics-btns">
@@ -864,21 +864,21 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
                  setTiltDeg(st.tiltDeg);
                  if(st.done){
                    setAutoTiltRunning(false);
-                   setTiltResult(st.tipped?`临界倾倒角：${st.criticalAngleDeg.toFixed(1)}°`:'45° 内未倾倒');
+                   setTiltResult(st.tipped?`臨界傾倒角：${st.criticalAngleDeg.toFixed(1)}°`:'45° 內未傾倒');
                  }
                });
-             }}>{autoTiltRunning?'停止测量':'自动测倾倒角'}</button>
+             }}>{autoTiltRunning?'停止量測':'自動測傾倒角'}</button>
              {weightCount>0&&<button type="button" onClick={()=>{physicsRef.current?.clearWeights();setWeightCount(0)}}><Trash2 size={13}/>清除配重 ({weightCount})</button>}
            </div>
            {tiltResult&&<div className="model-physics-result">{tiltResult}</div>}
          </div>
          <div className="model-physics-btns">
-           <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);setJointMotors({});physicsRef.current?.reset(0.025,false)}} title="抬高 25mm 后自由落体"><ArrowDownToLine size={13}/>落下测试</button>
-           <button type="button" onClick={()=>setPhysicsPaused(v=>!v)}>{physicsPaused?<><Play size={13}/>继续</>:<><Pause size={13}/>暂停</>}</button>
+           <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);setJointMotors({});physicsRef.current?.reset(0.025,false)}} title="抬高 25mm 後自由落體"><ArrowDownToLine size={13}/>落下測試</button>
+           <button type="button" onClick={()=>setPhysicsPaused(v=>!v)}>{physicsPaused?<><Play size={13}/>繼續</>:<><Pause size={13}/>暫停</>}</button>
            <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);setWeightCount(0);setJointMotors({});setJointTargets({});physicsRef.current?.reset(0,true)}}><RotateCcw size={13}/>重置</button>
          </div>
          {physicsJoints.length>0&&<div className="model-physics-joints">
-           <span className="model-physics-label">机构关节 ({physicsJoints.length})</span>
+           <span className="model-physics-label">機構關節 ({physicsJoints.length})</span>
            {physicsJoints.map(j=>{
              const dir=jointMotors[j.id]||0;
              const target=jointTargets[j.id]??(j.limits?j.limits[0]:0);
@@ -886,33 +886,33 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
                <div className="model-joint-head">
                  <strong>{j.label}</strong>
                  <div className="model-clip-axes">
-                   <button type="button" className={dir===-1?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:-1}));physicsRef.current?.setJointMotor(j.id,-1)}}>反转</button>
+                   <button type="button" className={dir===-1?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:-1}));physicsRef.current?.setJointMotor(j.id,-1)}}>反轉</button>
                    <button type="button" className={dir===0?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:0}));physicsRef.current?.setJointMotor(j.id,0)}}>停</button>
-                   <button type="button" className={dir===1?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:1}));physicsRef.current?.setJointMotor(j.id,1)}}>正转</button>
+                   <button type="button" className={dir===1?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:1}));physicsRef.current?.setJointMotor(j.id,1)}}>正轉</button>
                  </div>
                </div>
                {j.limits&&<label className="model-clip-slider">
-                 <span>目标：{Number(target).toFixed(0)}{j.unit}</span>
+                 <span>目標：{Number(target).toFixed(0)}{j.unit}</span>
                  <input type="range" min={j.limits[0]} max={j.limits[1]} step={j.type==='revolute'?1:0.5} value={target} onChange={e=>{const val=Number(e.target.value);setJointTargets(t=>({...t,[j.id]:val}));setJointMotors(m=>({...m,[j.id]:0}));physicsRef.current?.setJointTarget(j.id,val)}}/>
                </label>}
              </div>;
            })}
          </div>}
-         <small className="model-clip-note">红点为计算重心与底面投影 · 刚体凸包近似，供重心/载重/倾倒初测（非结构强度 FEA）</small>
+         <small className="model-clip-note">紅點為計算重心與底面投影 · 剛體凸包近似，供重心/載重/傾倒初測（非結構強度 FEA）</small>
        </>}
      </div>}
-     <div className="model-hint"><Move size={14}/> {physicsMode?(physicsTool==='weight'?`点击模型上方落下 ${weightMassG}g 配重 · 拖动旋转`:(physicsTool==='grab'?'左键拖曳模型晃动/抬起 · 空白处旋转':'点击模型表面施加推力 · 拖动旋转')):(measureMode?'点击模型拾取量距点':(expanded?'左键旋转 · 中/右键平移 · 滚轮缩放 · 点击零件 · Esc 退出':'左键旋转 · 中/右键平移 · 滚轮缩放 · 点击零件'))}</div>
+     <div className="model-hint"><Move size={14}/> {physicsMode?(physicsTool==='weight'?`點選模型上方落下 ${weightMassG}g 配重 · 拖曳旋轉`:(physicsTool==='grab'?'左鍵拖曳模型晃動/抬起 · 空白處旋轉':'點選模型表面施加推力 · 拖曳旋轉')):(measureMode?'點選模型拾取量距點':(expanded?'左鍵旋轉 · 中/右鍵平移 · 滾輪縮放 · 點選零件 · Esc 離開':'左鍵旋轉 · 中/右鍵平移 · 滾輪縮放 · 點選零件'))}</div>
      <div className="model-actions">
-       <button type="button" className={`icon-button model-action-btn${partsOpen||explodePct>0?' active':''}`} onClick={()=>setPartsOpen(v=>!v)} title="零件列表与爆炸"><Layers size={16}/></button>
-       <button type="button" className={`icon-button model-action-btn${colorOpen?' active':''}`} onClick={()=>setColorOpen(v=>!v)} title="PLA 预览配色"><Palette size={16}/></button>
-       <button type="button" className={`icon-button model-action-btn${physicsMode?' active':''}`} onClick={togglePhysics} title="物理模拟（Try it）"><FlaskConical size={16}/></button>
+       <button type="button" className={`icon-button model-action-btn${partsOpen||explodePct>0?' active':''}`} onClick={()=>setPartsOpen(v=>!v)} title="零件清單與爆炸"><Layers size={16}/></button>
+       <button type="button" className={`icon-button model-action-btn${colorOpen?' active':''}`} onClick={()=>setColorOpen(v=>!v)} title="PLA 預覽配色"><Palette size={16}/></button>
+       <button type="button" className={`icon-button model-action-btn${physicsMode?' active':''}`} onClick={togglePhysics} title="物理模擬"><FlaskConical size={16}/></button>
        <button type="button" className={`icon-button model-action-btn${clipOpen||clipAxis!=='none'?' active':''}`} onClick={()=>{if(physicsMode)stopPhysics();setClipOpen(v=>!v)}} title="剖切面"><Scissors size={16}/></button>
-       <button type="button" className={`icon-button model-action-btn${measureMode?' active':''}`} onClick={()=>{if(physicsMode)stopPhysics();setMeasureMode(v=>{if(v)clearMeasure();else clearHighlight();return !v})}} title="两点量距"><Ruler size={16}/></button>
-       <button type="button" className="icon-button model-action-btn" onClick={captureSnapshot} title="保存当前视角截图 PNG"><Camera size={16}/></button>
-       <button type="button" className="icon-button model-action-btn" onClick={()=>resetRef.current?.()} title="重置视角"><RotateCcw size={16}/></button>
-       <button type="button" className="icon-button model-action-btn" onClick={()=>setExpanded(v=>!v)} title={expanded?'退出全屏 (Esc)':'全屏预览'}>{expanded?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
+       <button type="button" className={`icon-button model-action-btn${measureMode?' active':''}`} onClick={()=>{if(physicsMode)stopPhysics();setMeasureMode(v=>{if(v)clearMeasure();else clearHighlight();return !v})}} title="兩點量距"><Ruler size={16}/></button>
+       <button type="button" className="icon-button model-action-btn" onClick={captureSnapshot} title="儲存目前視角截圖 PNG"><Camera size={16}/></button>
+       <button type="button" className="icon-button model-action-btn" onClick={()=>resetRef.current?.()} title="重設視角"><RotateCcw size={16}/></button>
+       <button type="button" className="icon-button model-action-btn" onClick={()=>setExpanded(v=>!v)} title={expanded?'離開全螢幕 (Esc)':'全螢幕預覽'}>{expanded?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
      </div>
    </>}
-   {state==='error'&&cover&&<span className="model-hint">静态预览 · 三维模型加载失败</span>}
+   {state==='error'&&cover&&<span className="model-hint">靜態預覽 · 三維模型載入失敗</span>}
  </div>
 }

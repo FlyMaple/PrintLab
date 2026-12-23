@@ -61,7 +61,7 @@ class StudioBridgeTests(unittest.TestCase):
         observed={'studio_version':bridge.STUDIO_VERSION,'accessibility':False,'screen_capture':True,'session_on_console':True,'screen_locked':False}
         with patch.object(bridge,'_run',return_value=observed) as run:
             result=bridge.capability()
-            self.assertFalse(result['available']);self.assertIn('辅助功能',result['message']);run.assert_called_once_with('probe',timeout=10)
+            self.assertFalse(result['available']);self.assertIn('輔助功能',result['message']);run.assert_called_once_with('probe',timeout=10)
 
     def test_permission_setup_is_explicit_and_never_prints(self):
         with patch.object(bridge,'_verify_bundle'),patch.object(bridge.subprocess,'run') as run:
@@ -89,7 +89,7 @@ class StudioBridgeTests(unittest.TestCase):
             def reply(command,**kwargs):
                 Path(command[-1]).write_text(json.dumps({'ok':True,'request_id':'wrong'}))
             with patch.object(bridge.core,'ROOT',Path(root)),patch.object(bridge,'_verify_bundle'),patch.object(bridge.subprocess,'run',side_effect=reply):
-                with self.assertRaisesRegex(core.WorkflowError,'不属于本次请求'):bridge._run('probe')
+                with self.assertRaisesRegex(core.WorkflowError,'不屬於本次請求'):bridge._run('probe')
 
     def test_prepare_error_is_proven_not_sent(self):
         with patch.object(bridge,'_dispatch_impl',side_effect=core.WorkflowError('prepare failed')):

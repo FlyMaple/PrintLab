@@ -76,7 +76,7 @@ def sanitize_device(raw):
 
 def device():
     pid = core.config().get("printer_id")
-    result = {"state": "unconfigured", "message": "打印机尚未连接；没有实时状态。", "updated_at": None, "printer": None}
+    result = {"state": "unconfigured", "message": "印表機尚未連線；沒有即時狀態。", "updated_at": None, "printer": None}
     if pid is None:
         return result
     client = None
@@ -89,7 +89,7 @@ def device():
         stale = age is None or age > 60
         result.update(state="online" if online else "offline", printer=printer, updated_at=core.now(),
                       telemetry_age_seconds=age, telemetry_source="AMS report; no global printer timestamp available", stale=stale,
-                      message="已连接；设备数据时间未知或已过期。" if online and stale else "设备已连接。" if online else "打印机离线；状态不可用于开始打印。")
+                      message="已連線；裝置資料時間未知或已過期。" if online and stale else "裝置已連線。" if online else "印表機離線；狀態不可用於開始列印。")
         assignments, spools = [], []
         try:
             assignments = client.get("inventory/assignments")
@@ -105,9 +105,9 @@ def device():
                                       "fts_reported_installed": reported_fts,
                                       "fts_user_confirmed_installed": declared_fts, "fts_resolution": fts_resolution,
                                       "validated_for_dispatch": False,
-                                      "message": "设备报告与用户确认冲突，禁止提交。" if fts_resolution == "conflict" else "用户已明确确认没有 FTS；设备未报告不等于设备证实。仍需核对本次实际路线、打印板和批准。" if fts_resolution == "user_confirmed_absent" else "FTS 未获得无配件的明确用户确认；不能把空设备字段当作不存在。"}
+                                      "message": "裝置回報與使用者確認衝突，禁止送出。" if fts_resolution == "conflict" else "使用者已明確確認沒有 FTS；裝置未回報不等於裝置證實。仍需核對本次實際路線、列印板與核准。" if fts_resolution == "user_confirmed_absent" else "FTS 未獲得無配件的明確使用者確認；不能將空白裝置欄位當作不存在。"}
     except (httpx.HTTPError, core.WorkflowError, ValueError):
-        result.update(state="offline", message="无法读取 Bambuddy；设备状态未知。")
+        result.update(state="offline", message="無法讀取 Bambuddy；裝置狀態未知。")
     finally:
         if client:
             client.close()
@@ -125,7 +125,7 @@ def inventory():
         rows = client.get("inventory/spools")
         baseline = core.read_json(core.ROOT / "Library/Materials/quantity-baseline-2026-10-25.json", {})
         return {"state": "online", "kind": "inventory_ledger", "items": materials.inventory_items(rows, baseline),
-                "updated_at": core.now(), "quantity_note": "实际余量未知；设备报告与台账估算分开，历史100%不代表当前满卷。不人工扣料，保留Bambuddy原生追踪。"}
+                "updated_at": core.now(), "quantity_note": "實際餘量未知；裝置回報與帳面估算分開，歷史 100% 不代表目前滿捲。不人工扣料，保留 Bambuddy 原生追蹤。"}
     except (httpx.HTTPError, core.WorkflowError, ValueError, TypeError):
         return {"state": "unavailable", "items": [], "updated_at": None}
     finally:
@@ -454,7 +454,7 @@ def reconcile(pid, jid, client=None):
         core.write_json(jd / "observation.json", observation)
         job.update(state=mapped, queue_id=receipt["queue_id"], last_reconciled_at=stamp, updated_at=stamp,
                    reconciliation={"state": "stale" if stale else "current", "observed_at": stamp, "last_success_at": stamp,
-                                   "message": "设备数据过期或未知；队列记录已读回。" if stale else "已读取对应队列记录和设备状态。"})
+                                   "message": "裝置資料過期或未知；佇列紀錄已讀回。" if stale else "已讀取對應佇列紀錄與裝置狀態。"})
         core.write_json(jd / "job.json", job)
         project = core.read_json(core.project_path(pid) / "project.json")
         project_state = "needs_changes" if mapped == "failed" else mapped
@@ -507,7 +507,7 @@ def reconcile_active_jobs(client_factory=None):
                 except Exception as exc:
                     prior = job.get("reconciliation", {})
                     job["reconciliation"] = {"state": "unavailable", "checked_at": core.now(), "last_success_at": prior.get("last_success_at"),
-                                             "error_type": type(exc).__name__, "message": "无法读回对应任务；保留上次状态，不重发。"}
+                                             "error_type": type(exc).__name__, "message": "無法讀回對應任務；保留上次狀態，不重送。"}
                     core.write_json(path, job)
                     outcomes.append({"project_id": pid, "job_id": job["id"], "state": "unavailable"})
         finally:

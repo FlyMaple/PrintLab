@@ -173,7 +173,7 @@ def normalize(archive, run, jobs):
         'id': f"run-{run['id']}" if run else f"archive-{archive['id']}",
         'archive_id': archive.get('id') or source.get('archive_id'),
         'printer_id': source.get('printer_id'),
-        'name': source.get('print_name') or archive.get('print_name') or '未命名打印',
+        'name': source.get('print_name') or archive.get('print_name') or '未命名列印',
         **linked,
         'origin': 'linked_project' if linked['project_id'] else 'external',
         'launch_app': None,  # Cloud task/design IDs do not prove Handy versus Studio.
@@ -213,7 +213,7 @@ def view(force=False, client_factory=None):
         pid = core.config().get('printer_id')
         if type(pid) is not int:
             return {'state': 'unconfigured', 'stale': False, 'items': [],
-                    'message': '连接 Bambuddy 并配置打印机后，这里会显示已捕获的打印历史。'}
+                    'message': '連線 Bambuddy 並設定印表機後，這裡會顯示已擷取的列印歷史。'}
         if cached.get('printer_id') != pid:
             cached = {}
         stamp = timestamp(cached.get('updated_at'))
@@ -278,12 +278,12 @@ def view(force=False, client_factory=None):
                                    'all_recorded_pages_loaded': True, 'all_lifetime_prints_verified': False,
                                    'cloud_history_synced': False},
                       'recovery': recovery,
-                      'message': '已读取本机保存的全部分页记录；未捕获的旧任务及云端完整历史尚未核实。'}
+                      'message': '已讀取本機儲存的全部分頁紀錄；未擷取的舊任務及雲端完整歷史尚未核實。'}
             core.write_json(cache_path, result)
             return result
         except (httpx.HTTPError, core.WorkflowError, OSError, ValueError, KeyError, TypeError):
             return {**cached, 'state': 'unavailable', 'stale': True, 'items': cached.get('items', []),
-                    'message': '历史同步失败，保留上次成功记录；本次没有确认完整覆盖。'}
+                    'message': '歷史同步失敗，保留上次成功紀錄；本次未確認完整涵蓋。'}
         finally:
             if client:
                 client.close()
