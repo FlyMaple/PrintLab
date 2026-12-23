@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "design_file": "Sources/design.py",
+  "params": [
+    {
+      "key": "width_mm",
+      "label": "支架寬度",
+      "type": "number",
+      "unit": "mm",
+      "min": 55,
+      "max": 120,
+      "step": 1,
+      "default": 76,
+      "value": 90
+    },
+    {
+      "key": "back_angle_deg",
+      "label": "背板仰角",
+      "type": "number",
+      "unit": "deg",
+      "min": 55,
+      "max": 80,
+      "step": 1,
+      "default": 68,
+      "value": 59
+    },
+    {
+      "key": "base_depth_mm",
+      "label": "底座深度",
+      "type": "number",
+      "unit": "mm",
+      "min": 60,
+      "max": 130,
+      "step": 2,
+      "default": 90,
+      "value": 114.0
+    },
+    {
+      "key": "wall_mm",
+      "label": "壁厚",
+      "type": "number",
+      "unit": "mm",
+      "min": 3.5,
+      "max": 8,
+      "step": 0.5,
+      "default": 4.5,
+      "value": 4.5
+    },
+    {
+      "key": "cable_slot_mm",
+      "label": "充電線槽寬",
+      "type": "number",
+      "unit": "mm",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "value": 25
+    }
+  ]
+}

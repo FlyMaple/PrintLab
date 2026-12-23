@@ -1,0 +1,26 @@
+{
+  "id": "20261221-side-by-side",
+  "stage": "shape",
+  "outcome": "none",
+  "options": [
+    {
+      "id": "D",
+      "label": "並排",
+      "images": [
+        "Preview/D.png"
+      ]
+    },
+    {
+      "id": "E",
+      "label": "錯層",
+      "images": [
+        "Preview/E.png"
+      ]
+    }
+  ],
+  "selected_option_ids": [],
+  "user_feedback": {
+    "quote": "都不好, 常駐那款幾乎不會收",
+    "source": "P013 對話，見 decisions.md"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "fixed_parts": ["base_box"],
+  "joints": [
+    {
+      "id": "hinge_1",
+      "label": "掀蓋鉸鏈",
+      "type": "revolute",
+      "parent": "base_box",
+      "child": "hinged_lid",
+      "anchor_mm": [0, 35, 50],
+      "axis": [-1, 0, 0],
+      "limits": [0, 115],
+      "motor_speed": 60
+    },
+    {
+      "id": "drawer_1",
+      "label": "前抽屜滑軌",
+      "type": "prismatic",
+      "parent": "base_box",
+      "child": "front_drawer",
+      "anchor_mm": [0, 0, 12],
+      "axis": [0, -1, 0],
+      "limits": [0, 45],
+      "motor_speed": 30
+    }
+  ]
+}

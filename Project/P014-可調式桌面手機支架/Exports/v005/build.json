@@ -1,0 +1,100 @@
+{
+  "engine": "build123d",
+  "revision": "v005",
+  "build_id": "523ed38d11f9",
+  "params_hash": "068ce779272d32a1",
+  "client_hash": "{\"back_angle_deg\":59,\"base_depth_mm\":114,\"cable_slot_mm\":25,\"wall_mm\":4.5,\"width_mm\":90}",
+  "params": {
+    "width_mm": 90,
+    "back_angle_deg": 59,
+    "base_depth_mm": 114.0,
+    "wall_mm": 4.5,
+    "cable_slot_mm": 25
+  },
+  "built_at": "2026-12-23T04:19:21.096699+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    90.0,
+    114.0,
+    91.931
+  ],
+  "volume_mm3": 95437.792,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "within_a1_volume": true,
+    "forma_watertight": true,
+    "forma_manifold": true
+  },
+  "verified": true,
+  "telemetry": {
+    "dimensions_mm": {
+      "x": 90.0,
+      "y": 114.0,
+      "z": 91.931
+    },
+    "volume_mm3": 95437.792,
+    "watertight": true,
+    "manifold": true,
+    "part_count": 1,
+    "part_names": [
+      "phone_stand"
+    ],
+    "verified": true,
+    "warnings": []
+  },
+  "printability": {
+    "schema_version": 1,
+    "printer": "A1",
+    "build_volume_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "status": "warn",
+    "dimensions_mm": [
+      90.0,
+      114.0,
+      91.93
+    ],
+    "margin_mm": [
+      166.0,
+      142.0,
+      164.07
+    ],
+    "within_build_volume": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "volume_mm3": 95437.79,
+    "surface_area_mm2": 45617.26,
+    "triangle_count": 96,
+    "bed_contact_area_mm2": 10260.0,
+    "bed_contact_ratio": 1.0,
+    "overhang_45_area_mm2": 131.25,
+    "overhang_60_area_mm2": 131.25,
+    "overhang_45_pct": 0.29,
+    "overhang_60_pct": 0.29,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "steep_overhang",
+        "message": "偵測到高角度懸空（>60°）：131.2 mm²（佔表面 0.29%）",
+        "suggestion": "建議確認是否需要開啟支撐（Tree/Normal），或旋轉模型減少懸空。"
+      }
+    ],
+    "disclaimer": "僅為網格幾何估算，實際列印強度與配合仍需切片確認與實印驗證。"
+  },
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2",
+    "forma": "forma 0.4.5"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "20261221-stacked",
+  "stage": "view_set",
+  "outcome": "selected",
+  "options": [
+    {
+      "id": "1",
+      "label": "雙側長缺口",
+      "images": [
+        "Preview/stack-1.png"
+      ]
+    },
+    {
+      "id": "2",
+      "label": "右側長缺口",
+      "images": [
+        "Preview/stack-2.png"
+      ]
+    },
+    {
+      "id": "3",
+      "label": "左側長缺口",
+      "images": [
+        "Preview/stack-3.png"
+      ]
+    },
+    {
+      "id": "4",
+      "label": "雙側短缺口",
+      "images": [
+        "Preview/stack-4.png"
+      ]
+    }
+  ],
+  "selected_option_ids": [
+    "1"
+  ],
+  "user_feedback": {
+    "quote": "先按照你推薦的, 把架子上lab讓我預覽, 然後剛剛傳給你的3mf有要調整的?",
+    "source": "P013 對話，見 decisions.md"
+  }
+}

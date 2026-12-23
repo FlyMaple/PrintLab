@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/exports/model.stl",
+  "unit": "mm",
+  "strict": false,
+  "elapsed_ms": 4.892627,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 1,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 1,
+  "verts": 48,
+  "faces": 96,
+  "volume": 74950.34648679104,
+  "surface_area": 36176.81302461041,
+  "size_mm": [
+    76.0,
+    90.0,
+    99.07275390625
+  ],
+  "bbox_min": [
+    -38.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max": [
+    38.0,
+    90.0,
+    99.07275390625
+  ],
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/preview/forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/preview/quad.png",
+      "cover": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/preview/cover.png",
+      "front": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/preview/front.png",
+      "right": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/preview/right.png",
+      "top": "/home/nebula/side_project/PrintLab/Runtime/staging/build-56e36e63ece1/preview/top.png"
+    }
+  }
+}

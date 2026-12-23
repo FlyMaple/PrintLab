@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "name": "雙機構掀蓋抽屜收納盒",
+  "slug": "雙機構掀蓋抽屜收納盒",
+  "status": "awaiting_review",
+  "kind": "functional",
+  "created_at": "2026-12-23T04:51:41.578860+00:00",
+  "updated_at": "2026-12-23T04:59:51.729278+00:00",
+  "current_revision": "v002",
+  "bambuddy_project_id": null,
+  "summary": "三零件雙機構 Demo：支援掀蓋鉸鏈（0°–115°）與前抽屜滑軌（0–45 mm）即時馬達/滑桿物理模擬、即時爆炸與參數草稿預覽。",
+  "latest_session": "Sessions/handoff.md"
+}

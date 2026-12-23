@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "name": "可調式桌面手機支架",
+  "slug": "可調式桌面手機支架",
+  "status": "awaiting_review",
+  "kind": "functional",
+  "created_at": "2026-12-23T04:17:18.692420+00:00",
+  "updated_at": "2026-12-23T04:19:21.100731+00:00",
+  "current_revision": "v005",
+  "bambuddy_project_id": null,
+  "summary": "3D Builds 對標測試件：支援 5 個參數滑桿熱重建、剖切量距、A1 列印健檢與傾倒/配重物理測試。",
+  "latest_session": "Sessions/handoff.md"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "appearance_primary": {
+    "path": null,
+    "sha256": null,
+    "kind": "text",
+    "layout": "single_object"
+  },
+  "selection": {
+    "status": "confirmed",
+    "quote": "好",
+    "source": "P013 對話，文字確認上下對齊雙層主副槽，見 decisions.md"
+  },
+  "inspiration": [],
+  "mechanical_sources": [],
+  "features": [
+    {
+      "id": "silhouette",
+      "requirement": "上下對齊雙層"
+    },
+    {
+      "id": "surface",
+      "requirement": "桌下背膠固定，避開 Ø90 止滑面"
+    },
+    {
+      "id": "topology",
+      "requirement": "上層側推、下層底推，兩片獨立"
+    }
+  ],
+  "modeling_inputs": [],
+  "view_consistency_review": {
+    "status": "reviewed",
+    "primary_sha256": null,
+    "reviewer": "Codex",
+    "findings": [
+      "正面雙層、側面長缺口與俯視貼面相符。v001 增加導入圓角。"
+    ]
+  },
+  "unresolved_conflicts": [],
+  "note": "v3: choose one hero shape, offer four same-shape three-view sets, record the user choice of one complete set, then model and review. Original inspiration cannot replace the chosen GPT shape.",
+  "shape_options": {},
+  "required_concept_views": [
+    "front",
+    "right",
+    "top"
+  ],
+  "required_model_views": [
+    "front",
+    "right",
+    "top"
+  ],
+  "three_view_sets": {
+    "1": {
+      "path": "Preview/stack-1.png",
+      "sha256": "c218d36ca16549f32d6fb4250c2d9375044d1cf9b414d3cc1333c3800e48095d",
+      "label": "雙側長缺口"
+    },
+    "2": {
+      "path": "Preview/stack-2.png",
+      "sha256": "e2cfc1af04357b063da5d55731fa8ec06fbb5205b89d6120a1f5f6d69ba516c1",
+      "label": "右側長缺口"
+    },
+    "3": {
+      "path": "Preview/stack-3.png",
+      "sha256": "05aefa51b134f5008d8e05e30fa04c0e4a8385a88f8320bb933c69baa7a3a419",
+      "label": "左側長缺口"
+    },
+    "4": {
+      "path": "Preview/stack-4.png",
+      "sha256": "ec60d50fcc45d602abbcc0baf15421040f4cb8ca20b362645735256fee7f1ac1",
+      "label": "雙側短缺口"
+    }
+  },
+  "view_set_selection": {
+    "status": "confirmed",
+    "set_id": "1",
+    "quote": "先按照你推薦的, 把架子上lab讓我預覽, 然後剛剛傳給你的3mf有要調整的?",
+    "source": "P013 本輪對話，推薦第 1 款雙側長缺口"
+  }
+}
