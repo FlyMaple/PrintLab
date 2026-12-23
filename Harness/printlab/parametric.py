@@ -183,7 +183,11 @@ def rebuild(
     values: dict[str, Any],
     client_hash: str | None = None,
     timeout_sec: int = 120,
+    mode: str = "commit",
 ) -> dict[str, Any]:
+    if mode not in {"draft", "commit"}:
+        raise ParamValidationError(f"Unsupported rebuild mode: {mode!r}")
+    is_draft = mode == "draft"
     started = time.monotonic()
     project_dir = core.project_path(pid)
     schema = _load_schema(project_dir)
@@ -210,7 +214,7 @@ def rebuild(
         preview_dir = project_dir / "Preview"
         exports_dir.mkdir(parents=True, exist_ok=True)
         preview_dir.mkdir(parents=True, exist_ok=True)
-        rev = _next_revision(exports_dir)
+        rev = "_draft" if is_draft else _next_revision(exports_dir)
 
         staging_root = core.ROOT / "Runtime" / "staging" / f"build-{build_id}"
         staging_exports = staging_root / "exports"
@@ -298,6 +302,7 @@ def rebuild(
             build_record = {
                 "engine": "build123d",
                 "revision": rev,
+                "is_draft": is_draft,
                 "build_id": build_id,
                 "params_hash": params_hash,
                 "client_hash": client_hash,
@@ -313,32 +318,50 @@ def rebuild(
                 "tools": payload.get("tools", {}),
             }
             core.write_json(staging_exports / "build.json", build_record)
+            if is_draft:
+                # Replace previous _draft directories cleanly without incrementing vNNN.
+                if dest_exports.exists():
+                    shutil.rmtree(dest_exports)
+                if dest_preview.exists():
+                    shutil.rmtree(dest_preview)
             os.replace(staging_exports, dest_exports)
             os.replace(staging_preview, dest_preview)
 
-            # Persist latest parameter values in Sources/params.json.
-            for item in schema["params"]:
-                item["value"] = validated[item["key"]]
-            core.write_json(project_dir / PARAMS_REL, schema)
-
-            # Update project.json current_revision without overriding active print/completed status.
             meta = core.read_json(project_meta_path, {})
-            meta["current_revision"] = rev
-            meta["updated_at"] = core.now()
-            if meta.get("status") not in {"preparing", "running", "printing", "paused", "dispatching", "submitted", "completed"}:
-                meta["status"] = "awaiting_review"
-            core.write_json(project_meta_path, meta)
+            if not is_draft:
+                # Persist latest parameter values in Sources/params.json and promote current_revision.
+                for item in schema["params"]:
+                    item["value"] = validated[item["key"]]
+                core.write_json(project_dir / PARAMS_REL, schema)
+
+                meta["current_revision"] = rev
+                meta["updated_at"] = core.now()
+                if meta.get("status") not in {"preparing", "running", "printing", "paused", "dispatching", "submitted", "completed"}:
+                    meta["status"] = "awaiting_review"
+                core.write_json(project_meta_path, meta)
+
+                # Clean up any leftover draft after a formal commit.
+                shutil.rmtree(exports_dir / "_draft", ignore_errors=True)
+                shutil.rmtree(preview_dir / "_draft", ignore_errors=True)
 
             project_id = meta.get("id", pid)
             cover_exists = (dest_preview / "cover.png").is_file()
+            exports_map = {
+                "glb": f"/api/files/{project_id}/Exports/{rev}/model.glb?b={build_id}" if (dest_exports / "model.glb").is_file() else None,
+                "stl": f"/api/files/{project_id}/Exports/{rev}/model.stl?b={build_id}" if (dest_exports / "model.stl").is_file() else None,
+                "step": f"/api/files/{project_id}/Exports/{rev}/model.step?b={build_id}" if (dest_exports / "model.step").is_file() else None,
+                "threemf": f"/api/files/{project_id}/Exports/{rev}/model.3mf?b={build_id}" if (dest_exports / "model.3mf").is_file() else None,
+            }
             return {
                 "ok": True,
                 "rev": rev,
+                "is_draft": is_draft,
                 "build_id": build_id,
                 "params_hash": params_hash,
                 "duration_ms": elapsed,
-                "model_url": f"/api/files/{project_id}/Exports/{rev}/model.glb?b={build_id}",
+                "model_url": exports_map["glb"],
                 "cover_url": f"/api/files/{project_id}/Preview/{rev}/cover.png?b={build_id}" if cover_exists else None,
+                "exports": exports_map,
                 "telemetry": telemetry,
                 "printability": payload.get("printability"),
                 "values": validated,

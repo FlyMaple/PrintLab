@@ -151,3 +151,31 @@ def test_real_build123d_multipart_rebuild(tmp_path, monkeypatch):
     assert meta["current_revision"] == "v002"
     assert meta["status"] == "awaiting_review"
     assert (pdir / "Exports" / "v001" / "model.glb").is_file()
+    assert (exp1 / "model.3mf").is_file() and (exp1 / "model.3mf").stat().st_size > 0
+
+    # Draft mode updates _draft without bumping vNNN or touching project.json
+    r_draft = client.post(
+        f"/api/projects/{pid}/rebuild",
+        json={"values": {"width": 80, "depth": 30, "height": 8, "hole_d": 8}, "mode": "draft"},
+    )
+    assert r_draft.status_code == 200
+    d_draft = r_draft.json()
+    assert d_draft["ok"] is True
+    assert d_draft["is_draft"] is True
+    assert d_draft["rev"] == "_draft"
+    assert d_draft["exports"]["threemf"] is not None
+    assert (pdir / "Exports" / "_draft" / "model.3mf").is_file()
+    meta_after_draft = json.loads((pdir / "project.json").read_text(encoding="utf-8"))
+    assert meta_after_draft["current_revision"] == "v002"
+    assert not (pdir / "Exports" / "v003").exists()
+
+    # Commit promotes to v003 and removes _draft
+    r_commit = client.post(
+        f"/api/projects/{pid}/rebuild",
+        json={"values": {"width": 80, "depth": 30, "height": 8, "hole_d": 8}, "mode": "commit"},
+    )
+    assert r_commit.status_code == 200
+    assert r_commit.json()["rev"] == "v003"
+    assert not (pdir / "Exports" / "_draft").exists()
+    meta_after_commit = json.loads((pdir / "project.json").read_text(encoding="utf-8"))
+    assert meta_after_commit["current_revision"] == "v003"

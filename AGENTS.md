@@ -46,10 +46,10 @@ Sara 负责设备、材料、故障和配件。Mike 负责工作台、工具和�
 
 ### PrintLab Studio 互動式 CAD 與檢驗能力（Stage 1–3）
 
-- **參數化熱重建**：專案若提供 `Sources/design.py` 與 `Sources/params.json`（`schema_version: 1`），Studio 側欄會自動生成參數滑桿，透過 `GET /api/projects/{pid}/params` 與隔離 subprocess `POST /api/projects/{pid}/rebuild`（`RLIMIT_CPU` `120s`、`RLIMIT_DATA` `4 GiB`、process group timeout、環境變數 allowlist、同專案檔案鎖、atomic 遞增 `vNNN`）即時重建並熱重載 GLB（保留相機視角與剖切面）。
-- **3D 檢視器互動**（`Harness/studio/src/ModelViewer.jsx`）：內建 X/Y/Z 剖切面（無封口提示）、兩點表面量距（`mm`）、零件點選與局部尺寸顯示、滑鼠中／右鍵螢幕空間平移。
-- **A1 自動化列印健檢**：`GET /api/projects/{pid}/printability?rev=...`（`Harness/printlab/printability.py`）以 `trimesh` 檢查 Bambu Lab A1 `256³` 空間、水密流形、床面接觸面積與 `>45° / >60°` 懸空比例；重建版本自動快取於 `build.json`，既有專案即時讀取 STL 分析。
-- **瀏覽器端 Rapier WASM 剛體物理**（`Harness/studio/src/physics.js`，延遲載入 `@dimforge/rapier3d-compat`）：支援即時重心與底板垂線投影、傾斜平台自動測傾倒角（`0°–45°`）、點擊落下配重（`50g / 150g / 300g`）與推力測試；依模型尺度設定 `world.lengthUnit` 避免小件抖動，並於 `convexHull` 失敗時自動降級 `cuboid` 碰撞體。
+- **參數化熱重建與草稿預覽**：專案若提供 `Sources/design.py` 與 `Sources/params.json`（`schema_version: 1`），Studio 側欄會自動生成參數滑桿，透過 `GET /api/projects/{pid}/params` 與隔離 subprocess `POST /api/projects/{pid}/rebuild`（`RLIMIT_CPU` `120s`、`RLIMIT_DATA` `4 GiB`、process group timeout、環境變數 allowlist、同專案檔案鎖）即時重建。滑桿預設走 `mode: "draft"`（覆寫 `Exports/_draft/`，不洗爆 `vNNN`），按下「保存为新版本」才以 `mode: "commit"` atomic 遞增正式版本；`parametric_runner.py` 同步以 `build123d.Mesher()` 匯出 `model.3mf`，模型下方並列 `GLB / STL / 3MF / STEP` 快捷下載。
+- **3D 檢視器互動**（`Harness/studio/src/ModelViewer.jsx`）：內建 X/Y/Z 剖切面（無封口提示）、兩點表面量距（`mm`）、零件點選（顯示尺寸並可一鍵複製 CAD Z-up 座標修改指令）、滑鼠中／右鍵螢幕空間平移、一鍵標準視角（`正/右/俯/等`）、棚拍網格與柔和接觸陰影、PLA 霧面配色切換（自動補 `flatShading` 支援無 `NORMAL` 屬性 GLB）、零件清單顯示／隱藏、即時爆炸滑桿（`0%–100%`）與一鍵截圖 PNG。
+- **A1 自動化列印健檢**：`GET /api/projects/{pid}/printability?rev=...`（`Harness/printlab/printability.py`）以 `trimesh` 檢查 Bambu Lab A1 `256³` 空間、水密流形、床面接觸面積與 `>45° / >60°` 懸空比例；重建版本快取於 `build.json`，拖動滑桿時即時連動顯示草稿健檢結果。
+- **瀏覽器端 Rapier WASM 剛體與關節物理**（`Harness/studio/src/physics.js`，延遲載入 `@dimforge/rapier3d-compat`）：支援即時重心與底板垂線投影、傾斜平台自動測傾倒角（`0°–45°`）、點擊落下配重（`50g / 150g / 300g`）、重力補償滑鼠抓拖、推力測試與多零件組合體鎖定；專案若提供 `Sources/physics.json`（`GET /api/projects/{pid}/physics`，feature: `physics-joints-v1`），自動建立 `fixed_parts` 固定基座與 `revolute / prismatic` 關節（以 `joint.setLimits` 設定限位與 `ForceBased` 位置伺服），支援馬達正反轉與目標滑桿驅動。依模型尺度設定 `world.lengthUnit` 避免小件抖動，並於 `convexHull` 失敗時自動降級 `cuboid` 碰撞體。
 
 打印授权绑定具体模型版本、切片文件、设备、材料与当次清板事实。使用 `printlab approve / submit / reconcile` 的同一任务记录。首次设置、建模、切片、测试均保持无设备动作。准备发送时先核对已有任务，结果不明先对账，避免重复发送。官方 Studio 路线见 `Context/official-studio-dispatch.md`。
 

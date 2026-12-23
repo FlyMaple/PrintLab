@@ -159,3 +159,45 @@
 .model-physics-tilt{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .model-physics-btns button.is-running{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .model-physics-result{font-size:12px;font-weight:550;color:var(--accent)}
+
+/* Polish: Studio PLA color swatches, part coordinate copy, export links & draft bar */
+.model-part-copy{width:24px;height:24px;display:grid;place-items:center;border-radius:5px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);background:var(--accent-soft)}
+.model-part-copy:hover{filter:brightness(.95)}
+.model-color-panel{position:absolute;bottom:52px;right:16px;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--panel) 95%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.1);z-index:4;display:flex;flex-wrap:wrap;gap:6px;max-width:260px}
+.model-viewer.model-fullscreen .model-color-panel{bottom:64px;right:24px}
+.model-swatch-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:11px}
+.model-swatch-btn.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.model-swatch-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex-shrink:0}
+.model-export-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.param-draft-bar{display:flex;flex-direction:column;gap:8px;padding:9px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accent-soft);font-size:12px;color:var(--text)}
+.param-draft-actions{display:flex;gap:6px;justify-content:flex-end}
+.param-btn-ghost,.param-btn-save{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500}
+.param-btn-ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.param-btn-save{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+[data-theme=dark] .param-btn-save{color:#172411}
+
+/* Optimization: quick standard view bar */
+.model-view-bar{position:absolute;top:14px;right:14px;display:flex;gap:4px;padding:4px;border-radius:8px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06);z-index:3}
+.model-viewer.model-fullscreen .model-view-bar{top:20px;right:24px}
+.model-view-bar button{padding:4px 8px;border-radius:5px;font-size:11px;font-weight:550;color:var(--muted);background:transparent}
+.model-view-bar button:hover{background:var(--hover);color:var(--accent)}
+
+/* Parts list & live explode panel */
+.model-parts-panel{position:absolute;bottom:52px;left:16px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--panel) 95%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.1);z-index:4;display:flex;flex-direction:column;gap:8px;width:248px;max-width:calc(100% - 32px)}
+.model-viewer.model-fullscreen .model-parts-panel{bottom:64px;left:24px}
+.model-parts-panel .model-physics-head>div{display:flex;align-items:center;gap:6px}
+.model-parts-reset{font-size:11px;color:var(--accent);padding:2px 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);width:auto!important;height:auto!important}
+.model-parts-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto}
+.model-part-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.model-part-row.is-hidden{opacity:.5}
+.model-part-select{flex:1;min-width:0;text-align:left;padding:2px}
+.model-part-select strong{display:block;font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.model-part-select span{display:block;font-size:10px;color:var(--muted)}
+.model-part-eye{width:26px;height:26px;display:grid;place-items:center;border-radius:5px;color:var(--muted);flex-shrink:0}
+.model-part-eye:hover{background:var(--hover);color:var(--accent)}
+
+/* Declarative physics joints panel */
+.model-physics-joints{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line);max-height:180px;overflow-y:auto}
+.model-joint-card{display:flex;flex-direction:column;gap:5px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.model-joint-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+.model-joint-head strong{color:var(--text);font-size:11px}

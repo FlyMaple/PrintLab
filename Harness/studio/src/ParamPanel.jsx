@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {SlidersHorizontal, RotateCcw, LoaderCircle, AlertCircle} from 'lucide-react';
+import {SlidersHorizontal, RotateCcw, LoaderCircle, AlertCircle, Save, Undo2} from 'lucide-react';
 
 function canonicalKey(values){
  const sorted={};
@@ -7,21 +7,24 @@ function canonicalKey(values){
  return JSON.stringify(sorted);
 }
 
-export default function ParamPanel({projectId,onRebuilt}){
+export default function ParamPanel({projectId,onDraftUpdate,onRebuilt,onDraftDiscard}){
  const [schema,setSchema]=useState(null);
  const [values,setValues]=useState({});
- const [status,setStatus]=useState('idle'); // 'idle' | 'pending' | 'building' | 'error'
+ const [savedValues,setSavedValues]=useState({});
+ const [status,setStatus]=useState('idle'); // 'idle' | 'pending' | 'building' | 'saving' | 'error'
  const [error,setError]=useState(null);
+ const [hasDraft,setHasDraft]=useState(false);
  const [lastBuild,setLastBuild]=useState(null);
 
  const timerRef=useRef(null);
  const abortRef=useRef(null);
  const latestKeyRef=useRef('');
  const committedKeyRef=useRef('');
+ const previewedKeyRef=useRef('');
 
  useEffect(()=>{
   let live=true;
-  setSchema(null);setValues({});setStatus('idle');setError(null);setLastBuild(null);
+  setSchema(null);setValues({});setSavedValues({});setStatus('idle');setError(null);setHasDraft(false);setLastBuild(null);
   if(timerRef.current)clearTimeout(timerRef.current);
   abortRef.current?.abort();
   fetch(`/api/projects/${encodeURIComponent(projectId)}/params`,{cache:'no-store'})
@@ -31,27 +34,35 @@ export default function ParamPanel({projectId,onRebuilt}){
     setSchema(d);
     const initial={...(d.values||{})};
     setValues(initial);
+    setSavedValues(initial);
     const k=canonicalKey(initial);
     latestKeyRef.current=k;
     committedKeyRef.current=k;
+    previewedKeyRef.current=k;
    })
    .catch(()=>{});
   return()=>{live=false;if(timerRef.current)clearTimeout(timerRef.current);abortRef.current?.abort()};
  },[projectId]);
 
- const triggerRebuild=useCallback(async(nextValues)=>{
+ const runRebuild=useCallback(async(nextValues,mode='draft')=>{
   const reqKey=canonicalKey(nextValues);
-  if(reqKey===committedKeyRef.current){setStatus('idle');return}
+  if(mode==='draft'&&reqKey===committedKeyRef.current){
+   setStatus('idle');
+   setHasDraft(false);
+   previewedKeyRef.current=reqKey;
+   onDraftDiscard?.();
+   return;
+  }
   abortRef.current?.abort();
   const ctrl=new AbortController();
   abortRef.current=ctrl;
-  setStatus('building');
+  setStatus(mode==='commit'?'saving':'building');
   setError(null);
   try{
    const res=await fetch(`/api/projects/${encodeURIComponent(projectId)}/rebuild`,{
     method:'POST',
     headers:{'content-type':'application/json'},
-    body:JSON.stringify({values:nextValues,client_hash:reqKey}),
+    body:JSON.stringify({values:nextValues,client_hash:reqKey,mode}),
     signal:ctrl.signal,
    });
    const data=await res.json().catch(()=>({}));
@@ -62,16 +73,27 @@ export default function ParamPanel({projectId,onRebuilt}){
     setError(errObj);
     return;
    }
-   committedKeyRef.current=reqKey;
-   setStatus('idle');
-   setLastBuild({rev:data.rev,ms:data.duration_ms});
-   onRebuilt?.(data);
+   if(mode==='commit'){
+    committedKeyRef.current=reqKey;
+    previewedKeyRef.current=reqKey;
+    setSavedValues(nextValues);
+    setHasDraft(false);
+    setStatus('idle');
+    setLastBuild({rev:data.rev,ms:data.duration_ms,draft:false});
+    onRebuilt?.(data);
+   }else{
+    previewedKeyRef.current=reqKey;
+    setHasDraft(true);
+    setStatus('idle');
+    setLastBuild({rev:'草稿',ms:data.duration_ms,draft:true});
+    onDraftUpdate?.(data);
+   }
   }catch(err){
    if(err.name==='AbortError'||reqKey!==latestKeyRef.current)return;
    setStatus('error');
    setError({message:err.message||'网络请求失败'});
   }
- },[projectId,onRebuilt]);
+ },[projectId,onDraftUpdate,onRebuilt,onDraftDiscard]);
 
  const updateParam=useCallback((key,rawValue)=>{
   setValues(prev=>{
@@ -79,10 +101,10 @@ export default function ParamPanel({projectId,onRebuilt}){
    latestKeyRef.current=canonicalKey(next);
    setStatus('pending');
    if(timerRef.current)clearTimeout(timerRef.current);
-   timerRef.current=setTimeout(()=>triggerRebuild(next),450);
+   timerRef.current=setTimeout(()=>runRebuild(next,'draft'),450);
    return next;
   });
- },[triggerRebuild]);
+ },[runRebuild]);
 
  const resetDefaults=useCallback(()=>{
   if(!schema)return;
@@ -91,18 +113,39 @@ export default function ParamPanel({projectId,onRebuilt}){
   setValues(defaults);
   latestKeyRef.current=canonicalKey(defaults);
   if(timerRef.current)clearTimeout(timerRef.current);
-  triggerRebuild(defaults);
- },[schema,triggerRebuild]);
+  runRebuild(defaults,'draft');
+ },[schema,runRebuild]);
+
+ const handleSaveVersion=useCallback(()=>{
+  if(timerRef.current)clearTimeout(timerRef.current);
+  runRebuild(values,'commit');
+ },[values,runRebuild]);
+
+ const handleDiscardDraft=useCallback(()=>{
+  if(timerRef.current)clearTimeout(timerRef.current);
+  abortRef.current?.abort();
+  setValues(savedValues);
+  const k=canonicalKey(savedValues);
+  latestKeyRef.current=k;
+  previewedKeyRef.current=k;
+  setHasDraft(false);
+  setStatus('idle');
+  setError(null);
+  setLastBuild(null);
+  onDraftDiscard?.();
+ },[savedValues,onDraftDiscard]);
 
  if(!schema||!schema.available||!schema.params?.length)return null;
+
+ const busy=status==='pending'||status==='building'||status==='saving';
 
  return <section className="param-panel" aria-label="参数化调整">
    <div className="param-panel-head">
      <div className="section-eyebrow"><SlidersHorizontal size={14}/>参数调整</div>
      <div className="param-panel-status">
-       {(status==='pending'||status==='building')&&<span className="param-busy"><LoaderCircle className="spin" size={13}/>{status==='pending'?'等待重建':'重建中…'}</span>}
-       {status==='idle'&&lastBuild&&<span className="param-ok">{lastBuild.rev} · {(lastBuild.ms/1000).toFixed(1)}s</span>}
-       <button type="button" className="icon-button param-reset-btn" onClick={resetDefaults} title="恢复默认值" disabled={status==='building'}><RotateCcw size={14}/></button>
+       {busy&&<span className="param-busy"><LoaderCircle className="spin" size={13}/>{status==='saving'?'保存版本中…':(status==='pending'?'等待预览':'预览中…')}</span>}
+       {!busy&&lastBuild&&<span className="param-ok">{lastBuild.rev} · {(lastBuild.ms/1000).toFixed(1)}s</span>}
+       <button type="button" className="icon-button param-reset-btn" onClick={resetDefaults} title="恢复默认值预览" disabled={status==='saving'}><RotateCcw size={14}/></button>
      </div>
    </div>
    <div className="param-list">
@@ -141,6 +184,13 @@ export default function ParamPanel({projectId,onRebuilt}){
        </div>;
      })}
    </div>
+   {hasDraft&&<div className="param-draft-bar">
+     <span>草稿预览不会新增版本号</span>
+     <div className="param-draft-actions">
+       <button type="button" className="param-btn-ghost" onClick={handleDiscardDraft} disabled={status==='saving'}><Undo2 size={13}/>放弃</button>
+       <button type="button" className="param-btn-save" onClick={handleSaveVersion} disabled={status==='saving'}><Save size={13}/>保存为新版本</button>
+     </div>
+   </div>}
    {error&&<div className="param-error"><AlertCircle size={14}/><div><strong>{error.message||'重建失败'}</strong>{error.line!=null&&<span>第 {error.line} 行</span>}{error.hint&&<p>{error.hint}</p>}</div></div>}
  </section>;
 }

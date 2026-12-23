@@ -184,6 +184,7 @@ def main() -> int:
         _fail("shape_error", "build", exc, hint="build(params) must return a build123d Shape/Part/Compound or dict[str, Shape].")
         return 1
 
+    warnings: list[str] = []
     try:
         b123.export_step(combined, str(out_dir / "model.step"))
         b123.export_stl(combined, str(out_dir / "model.stl"))
@@ -192,7 +193,15 @@ def main() -> int:
         _fail("export_error", "export", exc, hint="Failed exporting STEP/STL/GLB; verify the solid is valid and non-empty.")
         return 1
 
-    warnings: list[str] = []
+    # Export 3MF via build123d Mesher (Z-up, mm) for direct slicer import.
+    try:
+        mesher = b123.Mesher()
+        for name, shape in named_parts:
+            mesher.add_shape(shape, part_number=name)
+        mesher.write(str(out_dir / "model.3mf"))
+    except Exception as exc:
+        warnings.append(f"3MF export skipped/failed: {exc}")
+
     forma_summary: dict[str, Any] | None = None
     forma_version_str: str | None = None
     try:

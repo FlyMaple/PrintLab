@@ -33,3 +33,44 @@ def test_unconfigured_is_not_live(tmp_path, monkeypatch):
     assert result["state"] == "unconfigured"
     assert result["printer"] is None
     assert result["updated_at"] is None
+
+
+def test_physics_spec_endpoint(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "ROOT", tmp_path)
+    meta = core.new_project("Physics fixture")
+    pid = meta["id"]
+    pdir = core.project_path(pid)
+    client = TestClient(app)
+
+    r_empty = client.get(f"/api/projects/{pid}/physics")
+    assert r_empty.status_code == 200
+    assert r_empty.json()["available"] is False
+
+    (pdir / "Sources" / "physics.json").write_text("{invalid", encoding="utf-8")
+    assert client.get(f"/api/projects/{pid}/physics").status_code == 422
+
+    core.write_json(
+        pdir / "Sources" / "physics.json",
+        {
+            "schema_version": 1,
+            "fixed_parts": ["base"],
+            "joints": [
+                {
+                    "id": "hinge_1",
+                    "label": "Lid Hinge",
+                    "type": "revolute",
+                    "parent": "base",
+                    "child": "lid",
+                    "anchor_mm": [0, 10, 20],
+                    "axis": [1, 0, 0],
+                    "limits": [0, 90],
+                }
+            ],
+        },
+    )
+    r_ok = client.get(f"/api/projects/{pid}/physics")
+    assert r_ok.status_code == 200
+    body = r_ok.json()
+    assert body["available"] is True
+    assert body["fixed_parts"] == ["base"]
+    assert body["joints"][0]["id"] == "hinge_1"

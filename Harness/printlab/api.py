@@ -5,7 +5,8 @@ from contextlib import asynccontextmanager, suppress
 import asyncio
 import logging
 
-from typing import Any
+import json
+from typing import Any, Literal
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
@@ -70,7 +71,7 @@ async def security_headers(request, call_next):
 @app.get("/api/health")
 def health():
     return {"ok": True, "version": __version__, "read_only": False,
-            "features": ["native-observation-v2", "material-slots-v2", "confirmation-card", "traceable-retry", "print-history-v1", "prepared-print-v1", "parametric-rebuild-v1", "printability-check-v1"]}
+            "features": ["native-observation-v2", "material-slots-v2", "confirmation-card", "traceable-retry", "print-history-v1", "prepared-print-v1", "parametric-rebuild-v1", "printability-check-v1", "physics-joints-v1"]}
 
 
 @app.get('/api/history')
@@ -92,6 +93,7 @@ class RebuildRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     values: dict[str, Any]
     client_hash: str | None = None
+    mode: Literal["draft", "commit"] = "commit"
 
 
 def _check_same_origin(request: Request) -> None:
@@ -115,7 +117,7 @@ def project_params(pid: str):
 async def project_rebuild(pid: str, body: RebuildRequest, request: Request):
     _check_same_origin(request)
     try:
-        return await asyncio.to_thread(parametric.rebuild, pid, body.values, body.client_hash)
+        return await asyncio.to_thread(parametric.rebuild, pid, body.values, body.client_hash, 120, body.mode)
     except parametric.ParamValidationError as exc:
         raise HTTPException(422, str(exc)) from exc
     except core.WorkflowError as exc:
@@ -125,6 +127,36 @@ async def project_rebuild(pid: str, body: RebuildRequest, request: Request):
 @app.get("/api/projects/{pid}/printability")
 async def project_printability(pid: str, rev: str | None = None):
     return await asyncio.to_thread(printability.project_printability, pid, rev)
+
+
+@app.get("/api/projects/{pid}/physics")
+def project_physics(pid: str):
+    project_dir = core.project_path(pid)
+    meta = core.read_json(project_dir / "project.json", {})
+    project_id = meta.get("id", pid)
+    try:
+        spec_path = core.safe_path(project_dir, "Sources/physics.json", require_file=True)
+    except core.WorkflowError:
+        return {"available": False, "project_id": project_id, "fixed_parts": [], "joints": []}
+    try:
+        data = json.loads(spec_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(422, f"Invalid Sources/physics.json: {exc}") from exc
+    if not isinstance(data, dict):
+        raise HTTPException(422, "Sources/physics.json must be a JSON object")
+    fixed_parts = data.get("fixed_parts", [])
+    joints = data.get("joints", [])
+    if not isinstance(fixed_parts, list) or not all(isinstance(x, str) for x in fixed_parts):
+        raise HTTPException(422, "fixed_parts must be an array of strings")
+    if not isinstance(joints, list) or not all(isinstance(j, dict) for j in joints):
+        raise HTTPException(422, "joints must be an array of objects")
+    return {
+        "available": True,
+        "project_id": project_id,
+        "schema_version": data.get("schema_version", 1),
+        "fixed_parts": fixed_parts,
+        "joints": joints,
+    }
 
 
 @app.get("/api/projects/{pid}/confirmation")

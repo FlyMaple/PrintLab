@@ -7,12 +7,13 @@ const STATUS_META={
  fail:{label:'需修正',Icon:XCircle,cls:'is-fail'},
 };
 
-export default function PrintabilityCard({projectId,revision,refreshKey=''}){
- const [data,setData]=useState(null);
+export default function PrintabilityCard({projectId,revision,refreshKey='',overrideData=null,isDraft=false}){
+ const [fetched,setFetched]=useState(null);
  const [loading,setLoading]=useState(false);
 
  useEffect(()=>{
-  if(!projectId||!revision){setData(null);return}
+  if(overrideData){setLoading(false);return}
+  if(!projectId||!revision){setFetched(null);return}
   const ctrl=new AbortController();
   setLoading(true);
   fetch(`/api/projects/${encodeURIComponent(projectId)}/printability?rev=${encodeURIComponent(revision)}`,{
@@ -20,10 +21,12 @@ export default function PrintabilityCard({projectId,revision,refreshKey=''}){
    signal:ctrl.signal,
   })
    .then(r=>r.ok?r.json():null)
-   .then(d=>{if(!ctrl.signal.aborted){setData(d);setLoading(false)}})
-   .catch(e=>{if(e.name!=='AbortError'){setData(null);setLoading(false)}});
+   .then(d=>{if(!ctrl.signal.aborted){setFetched(d);setLoading(false)}})
+   .catch(e=>{if(e.name!=='AbortError'){setFetched(null);setLoading(false)}});
   return()=>ctrl.abort();
- },[projectId,revision,refreshKey]);
+ },[projectId,revision,refreshKey,overrideData]);
+
+ const data=overrideData?{available:true,...overrideData}:fetched;
 
  if(loading&&!data){
   return <section className="printability-card" aria-label="A1 打印体检">
@@ -38,7 +41,7 @@ export default function PrintabilityCard({projectId,revision,refreshKey=''}){
 
  return <section className={`printability-card ${meta.cls}`} aria-label="A1 打印体检">
    <div className="printability-head">
-     <span className="section-eyebrow">{data.printer||'A1'} 打印体检</span>
+     <span className="section-eyebrow">{data.printer||'A1'} 打印体检{isDraft?' · 草稿':''}</span>
      <span className={`printability-badge ${meta.cls}`}><StatusIcon size={13}/>{meta.label}</span>
    </div>
    <div className="printability-grid">

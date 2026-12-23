@@ -2,17 +2,28 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {RotateCcw, Move, Box, LoaderCircle, Maximize2, Minimize2, Scissors, Ruler, X, Play, Pause, FlaskConical, ArrowDownToLine, Trash2} from 'lucide-react';
+import {RotateCcw, Move, Box, LoaderCircle, Maximize2, Minimize2, Scissors, Ruler, X, Play, Pause, FlaskConical, ArrowDownToLine, Trash2, Palette, Copy, Check, Layers, Eye, EyeOff, Camera} from 'lucide-react';
+
+const PLA_SWATCHES=[
+ {id:'default',label:'原色',hex:null},
+ {id:'sage',label:'鼠尾草绿',hex:'#6c8468'},
+ {id:'charcoal',label:'雾面炭黑',hex:'#373b40'},
+ {id:'ivory',label:'暖陶白',hex:'#ebe7df'},
+ {id:'ice',label:'冰川蓝',hex:'#6484a3'},
+];
 
 function disposeObject(obj){
  obj.traverse(o=>{
   o.geometry?.dispose();
-  if(o.material){
-   (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{
-    Object.values(m).forEach(v=>{if(v?.isTexture)v.dispose()});
-    m.dispose();
-   });
-  }
+  const mats=new Set();
+  const collect=m=>{if(m)(Array.isArray(m)?m:[m]).forEach(x=>x&&mats.add(x))};
+  collect(o.material);
+  collect(o.userData?.origMaterial);
+  collect(o.userData?.swatchMaterial);
+  mats.forEach(m=>{
+   Object.values(m).forEach(v=>{if(v?.isTexture)v.dispose()});
+   m.dispose();
+  });
  });
 }
 
@@ -34,11 +45,15 @@ function forEachMaterial(root,fn){
  });
 }
 
-export default function ModelViewer({url,cover,name,interactive=true,preserveViewKey=''}){
+export default function ModelViewer({url,cover,name,interactive=true,preserveViewKey='',projectId='',revision=''}){
  const host=useRef(null);
  const resetRef=useRef(null);
  const engineRef=useRef(null);
  const modelRef=useRef(null);
+ const studioFloorRef=useRef(null);
+ const keyLightRef=useRef(null);
+ const scaleRef=useRef(0.1);
+ const modelCenterRef=useRef(new THREE.Vector3());
  const measureGroupRef=useRef(null);
  const clipPlaneRef=useRef(new THREE.Plane(new THREE.Vector3(0,-1,0),0));
  const lastViewKeyRef=useRef(null);
@@ -57,18 +72,30 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
  const [bboxMm,setBboxMm]=useState({min:[0,0,0],max:[0,0,0]});
  const [measureMode,setMeasureMode]=useState(false);
  const [measurePts,setMeasurePts]=useState([]); // [{pos:[x,y,z]}]
- const [selectedPart,setSelectedPart]=useState(null); // {name,dims:[x,y,z]}
+ const [selectedPart,setSelectedPart]=useState(null); // {name,dims:[x,y,z],hitMm:[x,y,z]}
+ const [copiedNote,setCopiedNote]=useState(false);
+ const [colorOpen,setColorOpen]=useState(false);
+ const [colorHex,setColorHex]=useState(null);
+ const [partsOpen,setPartsOpen]=useState(false);
+ const [partsList,setPartsList]=useState([]); // [{id,name,dims,visible}]
+ const [explodePct,setExplodePct]=useState(0);
+ const partsRef=useRef([]); // [{id,name,node,dims,origPos,explodeDir,visible}]
  const [physicsMode,setPhysicsMode]=useState(false);
  const [physicsStatus,setPhysicsStatus]=useState('idle'); // 'idle' | 'loading' | 'ready' | 'error'
  const [physicsPaused,setPhysicsPaused]=useState(false);
  const [physicsError,setPhysicsError]=useState('');
  const [physicsParts,setPhysicsParts]=useState(0);
- const [physicsTool,setPhysicsTool]=useState('weight'); // 'weight' | 'push'
+ const [physicsMultiPart,setPhysicsMultiPart]=useState(false);
+ const [lockCompound,setLockCompound]=useState(false);
+ const [physicsTool,setPhysicsTool]=useState('weight'); // 'weight' | 'grab' | 'push'
  const [weightMassG,setWeightMassG]=useState(150);
  const [weightCount,setWeightCount]=useState(0);
  const [tiltDeg,setTiltDeg]=useState(0);
  const [autoTiltRunning,setAutoTiltRunning]=useState(false);
  const [tiltResult,setTiltResult]=useState(null);
+ const [physicsJoints,setPhysicsJoints]=useState([]);
+ const [jointTargets,setJointTargets]=useState({});
+ const [jointMotors,setJointMotors]=useState({});
 
  const clearHighlight=useCallback(()=>{
   const prev=selectedRef.current;
@@ -80,6 +107,32 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    selectedRef.current=null;
   }
   setSelectedPart(null);
+  setCopiedNote(false);
+ },[]);
+
+ const applyColorSwatch=useCallback((model,hex)=>{
+  if(!model)return;
+  model.traverse(o=>{
+   if(!o.isMesh||!o.material)return;
+   if(!o.userData.origMaterial){o.userData.origMaterial=o.material}
+   if(o.userData.swatchMaterial){
+    o.userData.swatchMaterial.dispose();
+    o.userData.swatchMaterial=null;
+   }
+   if(!hex){
+    o.material=o.userData.origMaterial;
+   }else{
+    const hasNormals=Boolean(o.geometry?.attributes?.normal);
+    const mat=new THREE.MeshStandardMaterial({
+     color:new THREE.Color(hex),
+     roughness:0.58,
+     metalness:0.05,
+     flatShading:!hasNormals||Boolean(o.userData.origMaterial?.flatShading),
+    });
+    o.userData.swatchMaterial=mat;
+    o.material=mat;
+   }
+  });
  },[]);
 
  const clearMeasure=useCallback(()=>{
@@ -138,41 +191,164 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
   setPhysicsPaused(false);
   setPhysicsError('');
   setPhysicsParts(0);
+  setPhysicsMultiPart(false);
   setWeightCount(0);
   setTiltDeg(0);
   setAutoTiltRunning(false);
   setTiltResult(null);
+  setPhysicsJoints([]);
+  setJointTargets({});
+  setJointMotors({});
  },[]);
+
+ const startPhysicsSession=useCallback(async(compoundFlag)=>{
+  const model=modelRef.current;
+  const eng=engineRef.current;
+  if(!model||!eng)return;
+  if(physicsRef.current){
+   physicsRef.current.dispose();
+   physicsRef.current=null;
+  }
+  setPhysicsMode(true);
+  setPhysicsStatus('loading');
+  setPhysicsPaused(false);
+  setPhysicsError('');
+  setWeightCount(0);
+  setTiltDeg(0);
+  setAutoTiltRunning(false);
+  setTiltResult(null);
+  setPhysicsJoints([]);
+  setJointTargets({});
+  setJointMotors({});
+  try{
+   let physicsSpec=null;
+   if(projectId){
+    try{
+     const r=await fetch(`/api/projects/${encodeURIComponent(projectId)}/physics`,{cache:'no-store'});
+     if(r.ok)physicsSpec=await r.json();
+    }catch{physicsSpec=null}
+   }
+   const {createPhysicsSession}=await import('./physics.js');
+   if(!modelRef.current||modelRef.current!==model||!engineRef.current)return;
+   const session=await createPhysicsSession(model,eng.scene,{
+    lockCompound:compoundFlag,
+    physicsSpec,
+    modelCenterOffset:modelCenterRef.current,
+   });
+   physicsRef.current=session;
+   setPhysicsParts(session.partCount);
+   setPhysicsMultiPart(session.multiPartCapable);
+   setLockCompound(session.lockCompound);
+   setPhysicsJoints(session.joints||[]);
+   setPhysicsStatus('ready');
+  }catch(err){
+   setPhysicsStatus('error');
+   setPhysicsError(err?.message||'物理引擎加载失败');
+  }
+ },[projectId]);
+
+ const applyExplode=useCallback((pct)=>{
+  const clamped=Math.max(0,Math.min(100,Number(pct)||0));
+  setExplodePct(clamped);
+  const amount=(clamped/100)*scaleRef.current*0.65;
+  partsRef.current.forEach(item=>{
+   item.node.position.copy(item.origPos).addScaledVector(item.explodeDir,amount);
+  });
+ },[]);
+
+ const togglePartVisibility=useCallback((partId)=>{
+  partsRef.current=partsRef.current.map(item=>{
+   if(item.id!==partId)return item;
+   const nextVis=!item.visible;
+   item.node.visible=nextVis;
+   return {...item,visible:nextVis};
+  });
+  setPartsList(partsRef.current.map(({id,name:pname,dims,visible})=>({id,name:pname,dims,visible})));
+ },[]);
+
+ const showAllParts=useCallback(()=>{
+  partsRef.current=partsRef.current.map(item=>{
+   item.node.visible=true;
+   return {...item,visible:true};
+  });
+  setPartsList(partsRef.current.map(({id,name:pname,dims,visible})=>({id,name:pname,dims,visible})));
+ },[]);
+
+ const selectPartById=useCallback((partId)=>{
+  const model=modelRef.current;
+  const item=partsRef.current.find(p=>p.id===partId);
+  if(!model||!item)return;
+  clearHighlight();
+  item.node.visible=true;
+  if(!item.visible){
+   item.visible=true;
+   setPartsList(partsRef.current.map(({id,name:pname,dims,visible})=>({id,name:pname,dims,visible})));
+  }
+  const meshes=[];
+  item.node.traverse(o=>{
+   if(o.isMesh&&o.material&&!Array.isArray(o.material)&&o.material.emissive){
+    const origMaterial=o.material;
+    const highlightMaterial=origMaterial.clone();
+    highlightMaterial.userData={...origMaterial.userData};
+    highlightMaterial.clippingPlanes=origMaterial.clippingPlanes||[];
+    highlightMaterial.emissive.setHex(0x3f6234);
+    highlightMaterial.emissiveIntensity=0.35;
+    o.material=highlightMaterial;
+    meshes.push({mesh:o,origMaterial,highlightMaterial});
+   }
+  });
+  selectedRef.current={meshes};
+  setCopiedNote(false);
+  setSelectedPart({name:item.name,dims:item.dims,hitMm:null});
+ },[clearHighlight]);
+
+ const captureSnapshot=useCallback(()=>{
+  const eng=engineRef.current;
+  if(!eng)return;
+  eng.renderer.render(eng.scene,eng.camera);
+  const dataUrl=eng.renderer.domElement.toDataURL('image/png');
+  const link=document.createElement('a');
+  const base=[projectId||name||'model',revision||'view'].join('-').replace(/[^\w\u4e00-\u9fff-]+/g,'_');
+  link.download=`${base}.png`;
+  link.href=dataUrl;
+  link.click();
+ },[projectId,name,revision]);
 
  const togglePhysics=useCallback(async()=>{
   if(physicsMode){
    stopPhysics();
    return;
   }
-  const model=modelRef.current;
-  const eng=engineRef.current;
-  if(!model||!eng)return;
+  applyExplode(0);
+  setPartsOpen(false);
   clearHighlight();
   clearMeasure();
   setMeasureMode(false);
   setClipOpen(false);
   setClipAxis('none');
-  setPhysicsMode(true);
-  setPhysicsStatus('loading');
-  setPhysicsPaused(false);
-  setPhysicsError('');
-  try{
-   const {createPhysicsSession}=await import('./physics.js');
-   if(!modelRef.current||modelRef.current!==model||!engineRef.current)return;
-   const session=await createPhysicsSession(model,eng.scene);
-   physicsRef.current=session;
-   setPhysicsParts(session.partCount);
-   setPhysicsStatus('ready');
-  }catch(err){
-   setPhysicsStatus('error');
-   setPhysicsError(err?.message||'物理引擎加载失败');
+  await startPhysicsSession(lockCompound);
+ },[physicsMode,stopPhysics,applyExplode,startPhysicsSession,lockCompound,clearHighlight,clearMeasure]);
+
+ const toggleCompoundLock=useCallback(async()=>{
+  const next=!lockCompound;
+  setLockCompound(next);
+  if(physicsMode){
+   await startPhysicsSession(next);
   }
- },[physicsMode,stopPhysics,clearHighlight,clearMeasure]);
+ },[lockCompound,physicsMode,startPhysicsSession]);
+
+ const snapView=useCallback((view)=>{
+  const eng=engineRef.current;
+  if(!eng)return;
+  const s=scaleRef.current;
+  const d=s*2.4;
+  if(view==='front')eng.camera.position.set(0,0,d);
+  else if(view==='right')eng.camera.position.set(d,0,0);
+  else if(view==='top')eng.camera.position.set(0,d,0.001);
+  else eng.camera.position.set(s*1.5,s*1.1,s*1.8);
+  eng.controls.target.set(0,0,0);
+  eng.controls.update();
+ },[]);
 
  useEffect(()=>{
   if(!expanded)return;
@@ -193,6 +369,8 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
    renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.toneMapping=THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure=1.0;
    renderer.setClearColor(0,0);
    renderer.shadowMap.enabled=true;
    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -212,9 +390,21 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    const renderHidden=()=>{if(document.hidden)renderer.render(scene,camera)};
    controls.addEventListener('change',renderHidden);
 
-   scene.add(new THREE.HemisphereLight(0xffffff,0x8b9188,2.8));
-   const key=new THREE.DirectionalLight(0xffffff,4);key.position.set(3,5,4);scene.add(key);
-   const fill=new THREE.DirectionalLight(0xe7eddf,2);fill.position.set(-3,1,-2);scene.add(fill);
+   scene.add(new THREE.HemisphereLight(0xffffff,0x9aa396,1.35));
+   const key=new THREE.DirectionalLight(0xffffff,1.85);
+   key.position.set(3,5,4);
+   key.castShadow=true;
+   key.shadow.mapSize.set(1024,1024);
+   key.shadow.bias=-0.0002;
+   key.shadow.normalBias=0;
+   scene.add(key);
+   keyLightRef.current=key;
+   const fill=new THREE.DirectionalLight(0xe7eddf,0.75);fill.position.set(-3,1,-2);scene.add(fill);
+
+   const studioFloor=new THREE.Group();
+   studioFloor.visible=false;
+   scene.add(studioFloor);
+   studioFloorRef.current=studioFloor;
 
    const measureGroup=new THREE.Group();
    scene.add(measureGroup);
@@ -238,27 +428,66 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    };
    renderer.domElement.addEventListener('keydown',keyboard);
 
+   const grabPlane=new THREE.Plane();
+   const grabHit=new THREE.Vector3();
+   const grabCamDir=new THREE.Vector3();
+   let grabbing=false;
+
+   const getNdc=(e)=>{
+    const rect=renderer.domElement.getBoundingClientRect();
+    return new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+   };
+
    const onPointerDown=e=>{
     if(e.button!==0)return;
     pointerDown.x=e.clientX;pointerDown.y=e.clientY;pointerDown.active=true;
+    if(modeRef.current.physics&&modeRef.current.physicsTool==='grab'&&physicsRef.current&&modelRef.current&&modeRef.current.interactive){
+     raycaster.setFromCamera(getNdc(e),camera);
+     const hits=raycaster.intersectObject(modelRef.current,true).filter(h=>h.object.isMesh);
+     if(hits.length>0&&physicsRef.current.startGrab(hits[0].object,hits[0].point)){
+      e.stopPropagation();
+      e.preventDefault();
+      grabbing=true;
+      pointerDown.active=false;
+      camera.getWorldDirection(grabCamDir);
+      grabPlane.setFromNormalAndCoplanarPoint(grabCamDir.negate(),hits[0].point);
+      controls.enabled=false;
+      renderer.domElement.style.cursor='grabbing';
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+     }
+    }
+   };
+   const onPointerMove=e=>{
+    if(!grabbing||!physicsRef.current)return;
+    raycaster.setFromCamera(getNdc(e),camera);
+    if(raycaster.ray.intersectPlane(grabPlane,grabHit)){
+     physicsRef.current.moveGrab(grabHit);
+    }
+   };
+   const endActiveGrab=(e)=>{
+    if(!grabbing)return;
+    grabbing=false;
+    physicsRef.current?.endGrab();
+    controls.enabled=modeRef.current.interactive;
+    renderer.domElement.style.cursor=modeRef.current.physics&&modeRef.current.physicsTool==='grab'?'grab':'';
+    if(e?.pointerId!=null)renderer.domElement.releasePointerCapture?.(e.pointerId);
    };
    const onPointerUp=e=>{
+    if(grabbing){endActiveGrab(e);return}
     if(!pointerDown.active||!modeRef.current.interactive)return;
     pointerDown.active=false;
     const dist=Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y);
     if(dist>=5)return; // Ignore OrbitControls drag
     const model=modelRef.current;
     if(!model)return;
-    const rect=renderer.domElement.getBoundingClientRect();
-    const ndc=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
-    raycaster.setFromCamera(ndc,camera);
+    raycaster.setFromCamera(getNdc(e),camera);
     const hits=raycaster.intersectObject(model,true).filter(h=>h.object.isMesh);
     if(modeRef.current.physics){
      if(hits.length>0&&physicsRef.current){
       if(modeRef.current.physicsTool==='weight'){
        const count=physicsRef.current.dropWeightAt(hits[0].point,modeRef.current.weightMassG);
        setWeightCount(count);
-      }else{
+      }else if(modeRef.current.physicsTool==='push'){
        physicsRef.current.pushAtHit(hits[0].object,hits[0].point,raycaster.ray.direction);
       }
      }
@@ -311,16 +540,22 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
     selectedRef.current={meshes};
     const partBox=new THREE.Box3().setFromObject(node);
     const partSize=partBox.getSize(new THREE.Vector3());
+    const modelBox=new THREE.Box3().setFromObject(model);
+    const hp=hits[0].point;
+    setCopiedNote(false);
     setSelectedPart({
      name:node.name||hits[0].object.name||'未命名零件',
      dims:[+(partSize.x*1000).toFixed(2),+(partSize.y*1000).toFixed(2),+(partSize.z*1000).toFixed(2)],
+     hitMm:[+(hp.x*1000).toFixed(1),+(-hp.z*1000).toFixed(1),+((hp.y-modelBox.min.y)*1000).toFixed(1)],
     });
    };
    const preventMiddleScroll=e=>{if(e.button===1)e.preventDefault()};
    renderer.domElement.addEventListener('mousedown',preventMiddleScroll);
    renderer.domElement.addEventListener('auxclick',preventMiddleScroll);
-   renderer.domElement.addEventListener('pointerdown',onPointerDown);
+   renderer.domElement.addEventListener('pointerdown',onPointerDown,true);
+   renderer.domElement.addEventListener('pointermove',onPointerMove);
    renderer.domElement.addEventListener('pointerup',onPointerUp);
+   renderer.domElement.addEventListener('pointercancel',endActiveGrab);
 
    const resize=()=>{
     if(disposed)return;
@@ -352,11 +587,14 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
     renderer.domElement.removeEventListener('keydown',keyboard);
     renderer.domElement.removeEventListener('mousedown',preventMiddleScroll);
     renderer.domElement.removeEventListener('auxclick',preventMiddleScroll);
-    renderer.domElement.removeEventListener('pointerdown',onPointerDown);
+    renderer.domElement.removeEventListener('pointerdown',onPointerDown,true);
+    renderer.domElement.removeEventListener('pointermove',onPointerMove);
     renderer.domElement.removeEventListener('pointerup',onPointerUp);
+    renderer.domElement.removeEventListener('pointercancel',endActiveGrab);
     controls.removeEventListener('change',renderHidden);
     controls.dispose();
     if(physicsRef.current){physicsRef.current.dispose();physicsRef.current=null}
+    if(studioFloorRef.current){disposeObject(studioFloorRef.current);studioFloorRef.current=null}
     if(modelRef.current){disposeObject(modelRef.current);modelRef.current=null}
     if(measureGroupRef.current){disposeObject(measureGroupRef.current);measureGroupRef.current=null}
     renderer.dispose();
@@ -403,12 +641,17 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    if(box.isEmpty()){disposeObject(model);setState('error');return}
    const size=box.getSize(new THREE.Vector3());
    const center=box.getCenter(new THREE.Vector3());
+   modelCenterRef.current.copy(center);
    model.position.sub(center);
 
    // Dispose previous physics session and model after new model is ready so hot-reload avoids flashing blank.
    stopPhysics();
    clearHighlight();
    if(modelRef.current){eng.scene.remove(modelRef.current);disposeObject(modelRef.current)}
+   model.traverse(o=>{
+    if(o.isMesh){o.castShadow=true;o.receiveShadow=false}
+   });
+   if(colorHex)applyColorSwatch(model,colorHex);
    eng.scene.add(model);
    modelRef.current=model;
 
@@ -420,6 +663,67 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    setBboxMm(bounds);
 
    const scale=Math.max(size.x,size.y,size.z,.001);
+   scaleRef.current=scale;
+
+   // Build parts list & explode direction vectors relative to model center.
+   const hasMeshChild=obj=>{let ok=false;obj.traverse(c=>{if(c.isMesh)ok=true});return ok};
+   let candidateNodes=model.children.filter(hasMeshChild);
+   if(candidateNodes.length===1&&candidateNodes[0].children.filter(hasMeshChild).length>1){
+    candidateNodes=candidateNodes[0].children.filter(hasMeshChild);
+   }
+   const modelCenter=centeredBox.getCenter(new THREE.Vector3());
+   const builtParts=candidateNodes.map((pNode,idx)=>{
+    const pb=new THREE.Box3().setFromObject(pNode);
+    const pSize=pb.getSize(new THREE.Vector3());
+    const pCenter=pb.getCenter(new THREE.Vector3());
+    const dir=pCenter.clone().sub(modelCenter);
+    if(dir.lengthSq()<1e-8){dir.set(0,idx%2===0?1:-1,0)}else{dir.normalize()}
+    const rawName=pNode.name&&!/^geometry_\d+$/i.test(pNode.name)?pNode.name:`part_${idx+1}`;
+    return {
+     id:`p_${idx}`,
+     name:rawName,
+     node:pNode,
+     dims:[+(pSize.x*1000).toFixed(1),+(pSize.y*1000).toFixed(1),+(pSize.z*1000).toFixed(1)],
+     origPos:pNode.position.clone(),
+     explodeDir:dir,
+     visible:true,
+    };
+   });
+   partsRef.current=builtParts;
+   setPartsList(builtParts.map(({id,name:pname,dims,visible})=>({id,name:pname,dims,visible})));
+   setExplodePct(0);
+   if(keyLightRef.current){
+    const s=scale*1.6;
+    keyLightRef.current.position.set(scale*2.2,scale*3.8,scale*2.8);
+    keyLightRef.current.shadow.camera.left=-s;
+    keyLightRef.current.shadow.camera.right=s;
+    keyLightRef.current.shadow.camera.top=s;
+    keyLightRef.current.shadow.camera.bottom=-s;
+    keyLightRef.current.shadow.camera.near=scale*0.2;
+    keyLightRef.current.shadow.camera.far=scale*12;
+    keyLightRef.current.shadow.camera.updateProjectionMatrix();
+   }
+   if(studioFloorRef.current){
+    while(studioFloorRef.current.children.length>0){
+     const ch=studioFloorRef.current.children[0];
+     disposeObject(ch);
+     studioFloorRef.current.remove(ch);
+    }
+    const fSize=Math.max(scale*4,0.2);
+    const grid=new THREE.GridHelper(fSize,16,0x8d9589,0xcbd1c7);
+    grid.position.set(0,centeredBox.min.y-0.0002,0);
+    const gm=Array.isArray(grid.material)?grid.material:[grid.material];
+    gm.forEach(m=>{m.transparent=true;m.opacity=0.45});
+    const shadowPlane=new THREE.Mesh(
+     new THREE.PlaneGeometry(fSize,fSize),
+     new THREE.ShadowMaterial({opacity:0.14})
+    );
+    shadowPlane.rotation.x=-Math.PI/2;
+    shadowPlane.position.set(0,centeredBox.min.y-0.0001,0);
+    shadowPlane.receiveShadow=true;
+    studioFloorRef.current.add(grid,shadowPlane);
+    studioFloorRef.current.visible=!physicsMode;
+   }
    eng.camera.near=scale/100;eng.camera.far=scale*100;eng.camera.updateProjectionMatrix();
    eng.controls.minDistance=scale*.5;eng.controls.maxDistance=scale*10;
 
@@ -442,6 +746,30 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
   applyClip(clipAxis,clipFlip,clipPercent,bboxMm);
  },[clipAxis,clipFlip,clipPercent,bboxMm,applyClip]);
 
+ useEffect(()=>{
+  if(studioFloorRef.current)studioFloorRef.current.visible=!physicsMode&&Boolean(modelRef.current);
+  const el=engineRef.current?.renderer?.domElement;
+  if(el)el.style.cursor=physicsMode&&physicsTool==='grab'?'grab':'';
+ },[physicsMode,physicsTool]);
+
+ const handlePickColor=useCallback((hex)=>{
+  clearHighlight();
+  setColorHex(hex);
+  applyColorSwatch(modelRef.current,hex);
+  applyClip(clipAxis,clipFlip,clipPercent,bboxMm);
+ },[clearHighlight,applyColorSwatch,applyClip,clipAxis,clipFlip,clipPercent,bboxMm]);
+
+ const handleCopyPartNote=useCallback(()=>{
+  if(!selectedPart)return;
+  const tag=[projectId,revision].filter(Boolean).join(' ');
+  const hit=selectedPart.hitMm?`CAD 坐标 (${selectedPart.hitMm[0]}, ${selectedPart.hitMm[1]}, ${selectedPart.hitMm[2]}) mm`:'';
+  const msg=`[${tag||'模型'}] 零件「${selectedPart.name}」（尺寸 ${selectedPart.dims[0]}×${selectedPart.dims[1]}×${selectedPart.dims[2]} mm）${hit?` · ${hit}`:''}，請在此位置調整：`;
+  navigator.clipboard?.writeText(msg).then(()=>{
+   setCopiedNote(true);
+   setTimeout(()=>setCopiedNote(false),1800);
+  }).catch(()=>{});
+ },[selectedPart,projectId,revision]);
+
  const measureDistMm=measurePts.length===2
   ? (new THREE.Vector3(...measurePts[0].pos).distanceTo(new THREE.Vector3(...measurePts[1].pos))*1000).toFixed(2)
   : null;
@@ -456,7 +784,40 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    {(state==='empty'||state==='error')&&(cover?<img className="model-fallback" src={cover} alt={`${name} 模型预览`}/>:<div className="model-empty"><Box size={48} strokeWidth={1}/><span>{state==='error'?'三维预览暂不可用':'模型预览待生成'}</span></div>)}
    {state==='loading'&&<div className="model-loading"><LoaderCircle className="spin" size={22}/><span>载入模型</span></div>}
    {state==='ready'&&interactive&&<>
-     {selectedPart&&!measureMode&&<div className="model-overlay-chip model-part-chip"><div><strong>{selectedPart.name}</strong><span>{selectedPart.dims[0]} × {selectedPart.dims[1]} × {selectedPart.dims[2]} mm</span></div><button type="button" onClick={clearHighlight} title="取消选中"><X size={14}/></button></div>}
+     {selectedPart&&!measureMode&&<div className="model-overlay-chip model-part-chip"><div><strong>{selectedPart.name}</strong><span>{selectedPart.dims[0]} × {selectedPart.dims[1]} × {selectedPart.dims[2]} mm{selectedPart.hitMm?` · (${selectedPart.hitMm[0]}, ${selectedPart.hitMm[1]}, ${selectedPart.hitMm[2]}) mm`:''}</span></div><button type="button" className="model-part-copy" onClick={handleCopyPartNote} title="复制此位置修改指令">{copiedNote?<Check size={14}/>:<Copy size={14}/>}</button><button type="button" onClick={clearHighlight} title="取消选中"><X size={14}/></button></div>}
+     <div className="model-view-bar" role="group" aria-label="标准视角">
+       {[['front','正'],['right','右'],['top','俯'],['iso','等']].map(([v,label])=><button key={v} type="button" onClick={()=>snapView(v)} title={`切换至${label}视图`}>{label}</button>)}
+     </div>
+     {partsOpen&&partsList.length>0&&<div className="model-parts-panel" role="group" aria-label="零件与爆炸">
+       <div className="model-physics-head">
+         <strong>零件列表 · {partsList.length} 件</strong>
+         <div>
+           {partsList.some(pt=>!pt.visible)&&<button type="button" className="model-parts-reset" onClick={showAllParts}>全部显示</button>}
+           <button type="button" onClick={()=>setPartsOpen(false)} title="收起"><X size={14}/></button>
+         </div>
+       </div>
+       {partsList.length>1&&<label className="model-clip-slider">
+         <span>爆炸展开：{explodePct}%</span>
+         <input type="range" min="0" max="100" step="1" value={explodePct} onChange={e=>{if(physicsMode)stopPhysics();applyExplode(e.target.value)}}/>
+       </label>}
+       <ul className="model-parts-list">
+         {partsList.map(pt=><li key={pt.id} className={`model-part-row${pt.visible?'':' is-hidden'}`}>
+           <button type="button" className="model-part-select" onClick={()=>selectPartById(pt.id)}>
+             <strong>{pt.name}</strong>
+             <span>{pt.dims[0]} × {pt.dims[1]} × {pt.dims[2]} mm</span>
+           </button>
+           <button type="button" className="model-part-eye" onClick={()=>togglePartVisibility(pt.id)} title={pt.visible?'隐藏零件':'显示零件'}>
+             {pt.visible?<Eye size={14}/>:<EyeOff size={14}/>}
+           </button>
+         </li>)}
+       </ul>
+     </div>}
+     {colorOpen&&<div className="model-color-panel" role="group" aria-label="PLA 预览配色">
+       {PLA_SWATCHES.map(sw=><button key={sw.id} type="button" className={`model-swatch-btn${colorHex===sw.hex?' selected':''}`} onClick={()=>handlePickColor(sw.hex)} title={sw.label}>
+         <span className="model-swatch-dot" style={{background:sw.hex||'linear-gradient(135deg,#c9d0c5 50%,#8fa089 50%)'}}/>
+         <small>{sw.label}</small>
+       </button>)}
+     </div>}
      {measureMode&&<div className="model-overlay-chip model-measure-chip"><div><strong>{measureDistMm!==null?`表面点距：${measureDistMm} mm`:`点选模型表面（已选 ${measurePts.length}/2 点）`}</strong><span>测量值为三角面表面距离，非特征中心距</span></div>{measurePts.length>0&&<button type="button" onClick={clearMeasure} title="清除量距"><X size={14}/></button>}</div>}
      {clipOpen&&<div className="model-clip-panel">
        <div className="model-clip-axes">
@@ -480,8 +841,10 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
            <span className="model-physics-label">点击模式</span>
            <div className="model-clip-axes">
              <button type="button" className={physicsTool==='weight'?'selected':''} onClick={()=>setPhysicsTool('weight')}>放配重</button>
+             <button type="button" className={physicsTool==='grab'?'selected':''} onClick={()=>setPhysicsTool('grab')}>抓拖</button>
              <button type="button" className={physicsTool==='push'?'selected':''} onClick={()=>setPhysicsTool('push')}>推力</button>
            </div>
+           {physicsMultiPart&&<button type="button" className={`model-swatch-btn${lockCompound?' selected':''}`} onClick={toggleCompoundLock} title="多零件锁定为单一刚体测试整体重心与倾倒">{lockCompound?'组合锁定':'拆分多体'}</button>}
            {physicsTool==='weight'&&<div className="model-clip-axes">
              {[50,150,300].map(g=><button key={g} type="button" className={weightMassG===g?'selected':''} onClick={()=>setWeightMassG(g)}>{g}g</button>)}
            </div>}
@@ -510,18 +873,42 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
            {tiltResult&&<div className="model-physics-result">{tiltResult}</div>}
          </div>
          <div className="model-physics-btns">
-           <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);physicsRef.current?.reset(0.025,false)}} title="抬高 25mm 后自由落体"><ArrowDownToLine size={13}/>落下测试</button>
+           <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);setJointMotors({});physicsRef.current?.reset(0.025,false)}} title="抬高 25mm 后自由落体"><ArrowDownToLine size={13}/>落下测试</button>
            <button type="button" onClick={()=>setPhysicsPaused(v=>!v)}>{physicsPaused?<><Play size={13}/>继续</>:<><Pause size={13}/>暂停</>}</button>
-           <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);setWeightCount(0);physicsRef.current?.reset(0,true)}}><RotateCcw size={13}/>重置</button>
+           <button type="button" onClick={()=>{setTiltDeg(0);setAutoTiltRunning(false);setTiltResult(null);setWeightCount(0);setJointMotors({});setJointTargets({});physicsRef.current?.reset(0,true)}}><RotateCcw size={13}/>重置</button>
          </div>
+         {physicsJoints.length>0&&<div className="model-physics-joints">
+           <span className="model-physics-label">机构关节 ({physicsJoints.length})</span>
+           {physicsJoints.map(j=>{
+             const dir=jointMotors[j.id]||0;
+             const target=jointTargets[j.id]??(j.limits?j.limits[0]:0);
+             return <div className="model-joint-card" key={j.id}>
+               <div className="model-joint-head">
+                 <strong>{j.label}</strong>
+                 <div className="model-clip-axes">
+                   <button type="button" className={dir===-1?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:-1}));physicsRef.current?.setJointMotor(j.id,-1)}}>反转</button>
+                   <button type="button" className={dir===0?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:0}));physicsRef.current?.setJointMotor(j.id,0)}}>停</button>
+                   <button type="button" className={dir===1?'selected':''} onClick={()=>{setJointMotors(m=>({...m,[j.id]:1}));physicsRef.current?.setJointMotor(j.id,1)}}>正转</button>
+                 </div>
+               </div>
+               {j.limits&&<label className="model-clip-slider">
+                 <span>目标：{Number(target).toFixed(0)}{j.unit}</span>
+                 <input type="range" min={j.limits[0]} max={j.limits[1]} step={j.type==='revolute'?1:0.5} value={target} onChange={e=>{const val=Number(e.target.value);setJointTargets(t=>({...t,[j.id]:val}));setJointMotors(m=>({...m,[j.id]:0}));physicsRef.current?.setJointTarget(j.id,val)}}/>
+               </label>}
+             </div>;
+           })}
+         </div>}
          <small className="model-clip-note">红点为计算重心与底面投影 · 刚体凸包近似，供重心/载重/倾倒初测（非结构强度 FEA）</small>
        </>}
      </div>}
-     <div className="model-hint"><Move size={14}/> {physicsMode?(physicsTool==='weight'?`点击模型上方落下 ${weightMassG}g 配重 · 拖动旋转`:'点击模型表面施加推力 · 拖动旋转'):(measureMode?'点击模型拾取量距点':(expanded?'左键旋转 · 中/右键平移 · 滚轮缩放 · 点击零件 · Esc 退出':'左键旋转 · 中/右键平移 · 滚轮缩放 · 点击零件'))}</div>
+     <div className="model-hint"><Move size={14}/> {physicsMode?(physicsTool==='weight'?`点击模型上方落下 ${weightMassG}g 配重 · 拖动旋转`:(physicsTool==='grab'?'左键拖曳模型晃动/抬起 · 空白处旋转':'点击模型表面施加推力 · 拖动旋转')):(measureMode?'点击模型拾取量距点':(expanded?'左键旋转 · 中/右键平移 · 滚轮缩放 · 点击零件 · Esc 退出':'左键旋转 · 中/右键平移 · 滚轮缩放 · 点击零件'))}</div>
      <div className="model-actions">
+       <button type="button" className={`icon-button model-action-btn${partsOpen||explodePct>0?' active':''}`} onClick={()=>setPartsOpen(v=>!v)} title="零件列表与爆炸"><Layers size={16}/></button>
+       <button type="button" className={`icon-button model-action-btn${colorOpen?' active':''}`} onClick={()=>setColorOpen(v=>!v)} title="PLA 预览配色"><Palette size={16}/></button>
        <button type="button" className={`icon-button model-action-btn${physicsMode?' active':''}`} onClick={togglePhysics} title="物理模拟（Try it）"><FlaskConical size={16}/></button>
        <button type="button" className={`icon-button model-action-btn${clipOpen||clipAxis!=='none'?' active':''}`} onClick={()=>{if(physicsMode)stopPhysics();setClipOpen(v=>!v)}} title="剖切面"><Scissors size={16}/></button>
        <button type="button" className={`icon-button model-action-btn${measureMode?' active':''}`} onClick={()=>{if(physicsMode)stopPhysics();setMeasureMode(v=>{if(v)clearMeasure();else clearHighlight();return !v})}} title="两点量距"><Ruler size={16}/></button>
+       <button type="button" className="icon-button model-action-btn" onClick={captureSnapshot} title="保存当前视角截图 PNG"><Camera size={16}/></button>
        <button type="button" className="icon-button model-action-btn" onClick={()=>resetRef.current?.()} title="重置视角"><RotateCcw size={16}/></button>
        <button type="button" className="icon-button model-action-btn" onClick={()=>setExpanded(v=>!v)} title={expanded?'退出全屏 (Esc)':'全屏预览'}>{expanded?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
      </div>
