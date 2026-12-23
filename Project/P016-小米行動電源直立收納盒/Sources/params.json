@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "design_file": "Sources/design.py",
+  "params": [
+    {
+      "key": "holder_height_mm",
+      "label": "盒身高度",
+      "type": "number",
+      "unit": "mm",
+      "min": 60,
+      "max": 125,
+      "step": 1,
+      "default": 95,
+      "value": 95
+    },
+    {
+      "key": "clearance_mm",
+      "label": "單側滑配間隙",
+      "type": "number",
+      "unit": "mm",
+      "min": 0.4,
+      "max": 2.0,
+      "step": 0.1,
+      "default": 1.0,
+      "value": 1.0
+    },
+    {
+      "key": "wall_mm",
+      "label": "壁厚",
+      "type": "number",
+      "unit": "mm",
+      "min": 1.0,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 1.5,
+      "value": 1.5
+    },
+    {
+      "key": "cutout_depth_mm",
+      "label": "前方指槽深度",
+      "type": "number",
+      "unit": "mm",
+      "min": 16,
+      "max": 54,
+      "step": 2,
+      "default": 36,
+      "value": 36.0
+    },
+    {
+      "key": "cutout_width_mm",
+      "label": "前方指槽寬度",
+      "type": "number",
+      "unit": "mm",
+      "min": 22,
+      "max": 48,
+      "step": 2,
+      "default": 34,
+      "value": 34.0
+    },
+    {
+      "key": "slot_bottom_mm",
+      "label": "凹洞下緣距底高",
+      "type": "number",
+      "unit": "mm",
+      "min": 4.0,
+      "max": 70.0,
+      "step": 0.5,
+      "default": 32.5,
+      "value": 32.5
+    },
+    {
+      "key": "slot_left_mm",
+      "label": "凹洞左緣距盒左緣",
+      "type": "number",
+      "unit": "mm",
+      "min": 4.0,
+      "max": 56.0,
+      "step": 0.5,
+      "default": 26.0,
+      "value": 26.0
+    },
+    {
+      "key": "lug_depth_mm",
+      "label": "卡榫突出深度",
+      "type": "number",
+      "unit": "mm",
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "default": 8,
+      "value": 8
+    },
+    {
+      "key": "lug_clearance_mm",
+      "label": "卡榫單側緊配退讓",
+      "type": "number",
+      "unit": "mm",
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.05,
+      "default": 0.2,
+      "value": 0.2
+    }
+  ]
+}

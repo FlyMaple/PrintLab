@@ -1,0 +1,95 @@
+{
+  "engine": "build123d",
+  "revision": "v001",
+  "is_draft": false,
+  "build_id": "f94fdcef392e",
+  "params_hash": "dd6cdd9c5781b5a9",
+  "client_hash": null,
+  "params": {
+    "holder_height_mm": 95,
+    "clearance_mm": 1.0,
+    "wall_mm": 3.0,
+    "cutout_depth_mm": 36.0,
+    "cutout_width_mm": 34.0,
+    "base_flange_mm": 10
+  },
+  "built_at": "2026-12-23T05:11:30.940900+00:00",
+  "units": {
+    "parameters": "mm",
+    "geometry_engine": "mm",
+    "stl": "mm",
+    "glb": "m"
+  },
+  "dimensions_mm": [
+    86.7,
+    44.7,
+    95.0
+  ],
+  "volume_mm3": 68204.626,
+  "checks": {
+    "finite": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "positive_volume": true,
+    "nonzero_dimensions": true,
+    "within_a1_volume": true,
+    "forma_watertight": true,
+    "forma_manifold": true
+  },
+  "verified": true,
+  "telemetry": {
+    "dimensions_mm": {
+      "x": 86.7,
+      "y": 44.7,
+      "z": 95.0
+    },
+    "volume_mm3": 68204.626,
+    "watertight": true,
+    "manifold": true,
+    "part_count": 1,
+    "part_names": [
+      "powerbank_holder"
+    ],
+    "verified": true,
+    "warnings": []
+  },
+  "printability": {
+    "schema_version": 1,
+    "printer": "A1",
+    "build_volume_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "status": "pass",
+    "dimensions_mm": [
+      86.7,
+      44.7,
+      95.0
+    ],
+    "margin_mm": [
+      169.3,
+      211.3,
+      161.0
+    ],
+    "within_build_volume": true,
+    "watertight": true,
+    "consistent_winding": true,
+    "volume_mm3": 68204.63,
+    "surface_area_mm2": 37882.84,
+    "triangle_count": 6492,
+    "bed_contact_area_mm2": 3690.67,
+    "bed_contact_ratio": 0.9523,
+    "overhang_45_area_mm2": 0.0,
+    "overhang_60_area_mm2": 0.0,
+    "overhang_45_pct": 0.0,
+    "overhang_60_pct": 0.0,
+    "issues": [],
+    "disclaimer": "僅為網格幾何估算，實際列印強度與配合仍需切片確認與實印驗證。"
+  },
+  "tools": {
+    "build123d": "0.13.0",
+    "trimesh": "5.2.2",
+    "forma": "forma 0.4.5"
+  }
+}

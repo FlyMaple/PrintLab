@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "tool": "forma",
+  "version": "forma 0.4.5",
+  "input_mesh": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/exports/model.stl",
+  "unit": "mm",
+  "strict": false,
+  "elapsed_ms": 4.553744999999999,
+  "watertight": true,
+  "non_manifold_edges": 0,
+  "non_manifold_verts": 0,
+  "boundary_edges": 0,
+  "components": 2,
+  "consistent_winding": true,
+  "degenerate_faces": 0,
+  "genus": 1,
+  "verts": 1976,
+  "faces": 3948,
+  "volume": 200572.47634797194,
+  "surface_area": 63018.93624015302,
+  "size_mm": [
+    75.69999694824219,
+    29.700000762939453,
+    149.9499969482422
+  ],
+  "bbox_min": [
+    -37.849998474121094,
+    -10.850000381469727,
+    0.0
+  ],
+  "bbox_max": [
+    37.849998474121094,
+    18.850000381469727,
+    149.9499969482422
+  ],
+  "lint": {
+    "clean": false,
+    "contacts": [],
+    "findings": [
+      {
+        "code": "FLOATING_SHELL",
+        "message": "2 disconnected shells in one part (overlap/union or split into named parts)",
+        "part": "part",
+        "severity": "warn"
+      }
+    ]
+  },
+  "outputs": {
+    "report_json": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/preview/forma_check.json",
+    "views": {
+      "quad": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/preview/quad.png",
+      "cover": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/preview/cover.png",
+      "front": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/preview/front.png",
+      "right": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/preview/right.png",
+      "top": "/home/nebula/side_project/PrintLab/Runtime/staging/build-5ebe67d64f73/preview/top.png"
+    }
+  }
+}

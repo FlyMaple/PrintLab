@@ -1,0 +1,26 @@
+$ /home/nebula/side_project/PrintLab/Runtime/third-party/forma/forma eval --no-strict --critique --unit mm --size 1024 --view quad --render /home/nebula/side_project/PrintLab/Runtime/staging/build-63cd55016683/preview/quad.png --json -
+{"diff":"+part (vol=28441.823)","elapsed_ms":2.241358,"lint":{"clean":true,"contacts":[],"findings":[]},"ok":true,"parts":{"part":{"bbox_max":[37.849998474121094,18.850000381469727,95.0],"bbox_min":[-37.849998474121094,-10.850000381469727,0.0],"boundary_edges":0,"components":1,"consistent_winding":true,"degenerate_faces":0,"edges":3564,"euler":0,"faces":2376,"genus":1,"nan_verts":0,"non_manifold_edges":0,"non_manifold_verts":0,"signed_volume":28441.8227507428,"size":[75.69999694824219,29.700000762939453,95.0],"surface_area":35676.61094002997,"tags":{"imported":2376},"tris":2376,"verts":1188,"volume":28441.8227507428,"watertight":true}},"text":"OK [2.24ms] parts=1 unit=mm\n- part: V=1188 F=2376 WT=ok NM=0 B=0 g=1 vol=28441.823 bbox=[-37.85,-10.85,0.00]..[37.85,18.85,95.00] size=[75.70,29.70,95.00]\n  tags: imported(2376)\ndiff: +part (vol=28441.823)","warnings":[]}
+
+$ /home/nebula/side_project/PrintLab/Runtime/third-party/forma/forma render --size 1024 --view iso --out /home/nebula/side_project/PrintLab/Runtime/staging/build-63cd55016683/preview/cover.png -
+OK [6.65ms] parts=1 unit=mm
+- part: V=1188 F=2376 WT=ok NM=0 B=0 g=1 vol=28441.823 bbox=[-37.85,-10.85,0.00]..[37.85,18.85,95.00] size=[75.70,29.70,95.00]
+  tags: imported(2376)
+diff: +part (vol=28441.823)
+
+$ /home/nebula/side_project/PrintLab/Runtime/third-party/forma/forma render --size 1024 --view front --out /home/nebula/side_project/PrintLab/Runtime/staging/build-63cd55016683/preview/front.png -
+OK [6.49ms] parts=1 unit=mm
+- part: V=1188 F=2376 WT=ok NM=0 B=0 g=1 vol=28441.823 bbox=[-37.85,-10.85,0.00]..[37.85,18.85,95.00] size=[75.70,29.70,95.00]
+  tags: imported(2376)
+diff: +part (vol=28441.823)
+
+$ /home/nebula/side_project/PrintLab/Runtime/third-party/forma/forma render --size 1024 --view right --out /home/nebula/side_project/PrintLab/Runtime/staging/build-63cd55016683/preview/right.png -
+OK [6.58ms] parts=1 unit=mm
+- part: V=1188 F=2376 WT=ok NM=0 B=0 g=1 vol=28441.823 bbox=[-37.85,-10.85,0.00]..[37.85,18.85,95.00] size=[75.70,29.70,95.00]
+  tags: imported(2376)
+diff: +part (vol=28441.823)
+
+$ /home/nebula/side_project/PrintLab/Runtime/third-party/forma/forma render --size 1024 --view top --out /home/nebula/side_project/PrintLab/Runtime/staging/build-63cd55016683/preview/top.png -
+OK [6.84ms] parts=1 unit=mm
+- part: V=1188 F=2376 WT=ok NM=0 B=0 g=1 vol=28441.823 bbox=[-37.85,-10.85,0.00]..[37.85,18.85,95.00] size=[75.70,29.70,95.00]
+  tags: imported(2376)
+diff: +part (vol=28441.823)

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fixed_parts": ["powerbank_holder"],
+  "joints": [
+    {
+      "id": "powerbank_slide",
+      "label": "電源插拔滑軌",
+      "type": "prismatic",
+      "parent": "powerbank_holder",
+      "child": "xiaomi_powerbank",
+      "anchor_mm": [0, 0, 76],
+      "axis": [0, 0, 1],
+      "limits": [0, 155],
+      "motor_speed": 60
+    }
+  ]
+}
