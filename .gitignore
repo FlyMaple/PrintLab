@@ -27,3 +27,6 @@ Harness/macos/Assets/
 .DS_Store
 .env
 .env.*
+Project/*/Exports/_draft/
+Project/*/Preview/_draft/
+*.gcode
