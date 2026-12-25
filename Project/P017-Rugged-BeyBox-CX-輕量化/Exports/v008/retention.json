@@ -1,0 +1,25 @@
+{
+  "gauge_diameter_mm": 40,
+  "gauge_height_mm": 20,
+  "lid_angle_deg": 0,
+  "sample_interval_mm": 2,
+  "sample_range_mm": [
+    0,
+    54
+  ],
+  "seats": [
+    {
+      "seat_x_mm": -48.91,
+      "interference": []
+    },
+    {
+      "seat_x_mm": 0,
+      "interference": []
+    },
+    {
+      "seat_x_mm": 48.91,
+      "interference": []
+    }
+  ],
+  "scope": "Illustrative gauge, not measured Beyblade geometry or a dynamic retention test."
+}

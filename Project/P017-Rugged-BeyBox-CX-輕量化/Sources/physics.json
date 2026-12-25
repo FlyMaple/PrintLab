@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "fixed_parts": ["base", "insert"],
+  "disable_internal_contacts": true,
+  "joints": [
+    {"id": "lid_hinge", "label": "盒蓋鉸鏈", "type": "revolute", "parent": "base", "child": "lid", "anchor_mm": [0, 33.625, 31.998], "axis": [-1, 0, 0], "limits": [0, 110], "motor_speed": 45},
+    {"id": "latch_left_hinge", "label": "左扣具（示意）", "type": "revolute", "parent": "base", "child": "latch_left", "anchor_mm": [-44.75, -33.276, 41.998], "axis": [-1, 0, 0], "limits": [0, 25], "motor_speed": 30},
+    {"id": "latch_right_hinge", "label": "右扣具（示意）", "type": "revolute", "parent": "base", "child": "latch_right", "anchor_mm": [44.75, -33.276, 41.998], "axis": [-1, 0, 0], "limits": [0, 25], "motor_speed": 30}
+  ]
+}

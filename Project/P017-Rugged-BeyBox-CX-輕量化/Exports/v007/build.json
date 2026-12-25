@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "dimensions_mm": [
+    155.0,
+    91.02,
+    52.6
+  ],
+  "checks": {
+    "view": "kinematic assembly",
+    "source_revision": "v004",
+    "fit_tested": false
+  }
+}

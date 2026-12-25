@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "dimensions_mm": [
+    155.0,
+    76.25,
+    51.0
+  ],
+  "checks": {
+    "view": "kinematic assembly",
+    "source_revision": "v011",
+    "fit_tested": false,
+    "bambu_plate_4_slice_verified": true,
+    "insert_mesh_clearance_verified": true,
+    "source_pockets_preserved": true
+  },
+  "slice": {
+    "total_petg_g": 102.42,
+    "plate": 4,
+    "material_change_count": 0
+  }
+}

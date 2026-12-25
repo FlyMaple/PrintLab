@@ -1,0 +1,41 @@
+{
+  "lid_insert_overlap_mm3": 0,
+  "base_insert_overlap_mm3": 0,
+  "gauge_diameter_mm": 40,
+  "gauge_height_mm": 20,
+  "seats": [
+    {
+      "x_mm": -48.91,
+      "source_pocket_preserved": true,
+      "gauge_centered_overlap_mm3": 0,
+      "gauge_overlap_at_1mm_offset_mm3": {
+        "1,0": 242.7,
+        "-1,0": 301.744,
+        "0,1": 272.698,
+        "0,-1": 272.628
+      }
+    },
+    {
+      "x_mm": 0,
+      "source_pocket_preserved": true,
+      "gauge_centered_overlap_mm3": 0,
+      "gauge_overlap_at_1mm_offset_mm3": {
+        "1,0": 272.765,
+        "-1,0": 271.439,
+        "0,1": 272.138,
+        "0,-1": 272.068
+      }
+    },
+    {
+      "x_mm": 48.91,
+      "source_pocket_preserved": true,
+      "gauge_centered_overlap_mm3": 0,
+      "gauge_overlap_at_1mm_offset_mm3": {
+        "1,0": 303.136,
+        "-1,0": 241.318,
+        "0,1": 272.747,
+        "0,-1": 272.677
+      }
+    }
+  ]
+}

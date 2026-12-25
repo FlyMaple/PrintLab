@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "dimensions_mm": [
+    191.31,
+    244.51,
+    36.5
+  ],
+  "checks": {
+    "all_parts_watertight": true,
+    "layout": "Bambu plate 4",
+    "lid_removed_mm3": 0.0,
+    "combined_stl_forma_strict": false,
+    "bambu_plate_4_slice_verified": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "name": "Rugged BeyBox CX 輕量化",
+  "slug": "Rugged-BeyBox-CX-輕量化",
+  "status": "awaiting_review",
+  "kind": "functional",
+  "created_at": "2026-12-23T11:38:11.590743+00:00",
+  "updated_at": "2026-12-23T12:59:19.560101+00:00",
+  "current_revision": "v011",
+  "bambuddy_project_id": null,
+  "summary": "v011 封閉外殼與原版三槽內托。A1 第 4 盤 102.42 g，保留原槽內接觸幾何。",
+  "latest_session": "Sessions/20261223-205919-97816240.md"
+}

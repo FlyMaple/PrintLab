@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "dimensions_mm": [
+    191.31,
+    244.51,
+    36.5
+  ],
+  "checks": {
+    "layout": "Bambu plate 4",
+    "all_parts_watertight": true,
+    "physical_fit_tested": false,
+    "bambu_plate_4_slice_verified": true,
+    "combined_stl_forma_strict": false
+  },
+  "slice": {
+    "total_petg_g": 60.85,
+    "material_change_count": 0,
+    "plate": 4
+  }
+}

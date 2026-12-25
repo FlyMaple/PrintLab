@@ -1,0 +1,165 @@
+{
+  "source_revision": "v004",
+  "anchor_mm": [
+    0.0,
+    33.625,
+    31.997999999999998
+  ],
+  "axis": [
+    -1,
+    0,
+    0
+  ],
+  "range_deg": [
+    0,
+    110
+  ],
+  "latch_pose": "illustrative released, semicircular tabs up",
+  "interference_samples": [
+    {
+      "angle_deg": 0,
+      "base_overlap_mm3": 4.098,
+      "insert_overlap_mm3": 0.0163
+    },
+    {
+      "angle_deg": 0.25,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 0.5,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 1,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 2,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 3,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 4,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 5,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 10,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 15,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 20,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 25,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 30,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 35,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 40,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 45,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 50,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 55,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 60,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 65,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 70,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 75,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 80,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 85,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 90,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 95,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 100,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 105,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    },
+    {
+      "angle_deg": 110,
+      "base_overlap_mm3": 0.0,
+      "insert_overlap_mm3": 0.0
+    }
+  ]
+}

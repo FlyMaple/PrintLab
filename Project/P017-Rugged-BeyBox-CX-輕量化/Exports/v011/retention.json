@@ -1,0 +1,193 @@
+{
+  "gauge_diameter_mm": 40,
+  "gauge_height_mm": 20,
+  "lid_angle_deg": 0,
+  "sample_interval_mm": 2,
+  "sample_range_mm": [
+    0,
+    54
+  ],
+  "seats": [
+    {
+      "seat_x_mm": -48.91,
+      "interference": [
+        {
+          "part": "lid",
+          "lift_mm": 26,
+          "overlap_mm3": 331.515
+        },
+        {
+          "part": "lid",
+          "lift_mm": 28,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 30,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 32,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 34,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 36,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 38,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 40,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 42,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 44,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 46,
+          "overlap_mm3": 798.653
+        }
+      ]
+    },
+    {
+      "seat_x_mm": 0,
+      "interference": [
+        {
+          "part": "lid",
+          "lift_mm": 26,
+          "overlap_mm3": 331.515
+        },
+        {
+          "part": "lid",
+          "lift_mm": 28,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 30,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 32,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 34,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 36,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 38,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 40,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 42,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 44,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 46,
+          "overlap_mm3": 798.653
+        }
+      ]
+    },
+    {
+      "seat_x_mm": 48.91,
+      "interference": [
+        {
+          "part": "lid",
+          "lift_mm": 26,
+          "overlap_mm3": 331.515
+        },
+        {
+          "part": "lid",
+          "lift_mm": 28,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 30,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 32,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 34,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 36,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 38,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 40,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 42,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 44,
+          "overlap_mm3": 1130.168
+        },
+        {
+          "part": "lid",
+          "lift_mm": 46,
+          "overlap_mm3": 798.653
+        }
+      ]
+    }
+  ],
+  "scope": "Illustrative gauge, not measured Beyblade geometry or a dynamic retention test."
+}
