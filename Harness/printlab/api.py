@@ -155,6 +155,7 @@ def project_physics(pid: str):
         "project_id": project_id,
         "schema_version": data.get("schema_version", 1),
         "fixed_parts": fixed_parts,
+        "disable_internal_contacts": data.get("disable_internal_contacts") is True,
         "joints": joints,
     }
 

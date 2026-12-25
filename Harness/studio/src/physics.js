@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 
 const MAX_HULL_VERTICES = 12000;
+// Rapier packs memberships and filters into the upper and lower 16 bits.
+// Assembly proxies can ignore one another while still contacting the floor and added weights.
+const ASSEMBLY_COLLISION_GROUPS = (0x0002 << 16) | 0xFFFD;
 const PLA_DENSITY = 1240; // kg/m^3
 const MAX_TILT_DEG = 45;
 const AUTO_TILT_SPEED_DEG_S = 6;
@@ -129,6 +132,13 @@ export async function createPhysicsSession(modelRoot, scene, options = {}) {
   const lockCompound = Boolean(options.lockCompound) && multiPartCapable;
   const physicsSpec = options.physicsSpec?.available ? options.physicsSpec : null;
   const fixedPartNames = new Set(!lockCompound && physicsSpec ? physicsSpec.fixed_parts || [] : []);
+  const assemblyPartNames = new Set(fixedPartNames);
+  if (!lockCompound && physicsSpec?.disable_internal_contacts) {
+    for (const joint of physicsSpec.joints || []) {
+      assemblyPartNames.add(joint.parent);
+      assemblyPartNames.add(joint.child);
+    }
+  }
   const modelCenterOffset = options.modelCenterOffset || null;
 
   const world = new RAPIER.World({ x: 0.0, y: -9.81, z: 0.0 });
@@ -241,7 +251,10 @@ export async function createPhysicsSession(modelRoot, scene, options = {}) {
     for (const sub of subNodes) {
       const geomData = collectPartVertices(sub, modelRoot);
       if (!geomData) continue;
-      attachColliderWithFallback(RAPIER, world, body, geomData, 0.6, 0.02);
+      const collider = attachColliderWithFallback(RAPIER, world, body, geomData, 0.6, 0.02);
+      if (physicsSpec?.disable_internal_contacts && assemblyPartNames.has(partName)) {
+        collider.setCollisionGroups(ASSEMBLY_COLLISION_GROUPS);
+      }
       attached += 1;
     }
     if (attached > 0) {
@@ -283,7 +296,10 @@ export async function createPhysicsSession(modelRoot, scene, options = {}) {
         bodyDesc.setLinearDamping(0.35).setAngularDamping(0.55).setCanSleep(!isJointed).setCcdEnabled(true);
       }
       const body = world.createRigidBody(bodyDesc);
-      attachColliderWithFallback(RAPIER, world, body, geomData, 0.6, 0.02);
+      const collider = attachColliderWithFallback(RAPIER, world, body, geomData, 0.6, 0.02);
+      if (physicsSpec?.disable_internal_contacts && assemblyPartNames.has(partName)) {
+        collider.setCollisionGroups(ASSEMBLY_COLLISION_GROUPS);
+      }
 
       const localSize = geomData.localBox.getSize(new THREE.Vector3());
       const item = {

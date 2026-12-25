@@ -62,8 +62,11 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
  const selectedRef=useRef(null);
  const physicsRef=useRef(null);
  const physicsPausedRef=useRef(false);
+ const motionRef=useRef(null);
 
  const [state,setState]=useState('loading');
+ const [motion,setMotion]=useState(null);
+ const [motionAngle,setMotionAngle]=useState(0);
  const [expanded,setExpanded]=useState(false);
  const [clipOpen,setClipOpen]=useState(false);
  const [clipAxis,setClipAxis]=useState('none'); // 'none' | 'x' | 'y' | 'z'
@@ -201,6 +204,19 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
   setJointMotors({});
  },[]);
 
+ const selectMotion=useCallback(index=>{
+  const motionState=motionRef.current;
+  if(!motionState)return;
+  motionState.mixer.stopAllAction();
+  const active=motionState.options[index];
+  motionState.action=motionState.mixer.clipAction(active.clip).reset().play();
+  motionState.action.paused=true;
+  motionState.mixer.update(0);
+  motionState.active=active;
+  setMotionAngle(0);
+  setMotion({active,index,options:motionState.options});
+ },[]);
+
  const startPhysicsSession=useCallback(async(compoundFlag)=>{
   const model=modelRef.current;
   const eng=engineRef.current;
@@ -209,6 +225,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    physicsRef.current.dispose();
    physicsRef.current=null;
   }
+  selectMotion(0);
   setPhysicsMode(true);
   setPhysicsStatus('loading');
   setPhysicsPaused(false);
@@ -245,7 +262,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    setPhysicsStatus('error');
    setPhysicsError(err?.message||'物理引擎載入失敗');
   }
- },[projectId]);
+ },[projectId,selectMotion]);
 
  const applyExplode=useCallback((pct)=>{
   const clamped=Math.max(0,Math.min(100,Number(pct)||0));
@@ -617,10 +634,24 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
   eng.renderer.domElement.setAttribute('aria-label',`${name||'模型'} 三維模型，可拖曳或用方向鍵旋轉，用滾輪或加減鍵縮放`);
  },[interactive,name]);
 
+ const seekMotion=value=>{
+  const motionState=motionRef.current;
+  if(!motionState)return;
+  motionState.action.time=(value/motionState.active.max)*motionState.action.getClip().duration;
+  motionState.mixer.update(0);
+  setMotionAngle(value);
+ };
+
+
+
  // Load or hot-reload GLB while preserving camera/clip state when preserveViewKey matches.
  useEffect(()=>{
   const eng=engineRef.current;
   if(!eng)return;
+  motionRef.current?.mixer.stopAllAction();
+  motionRef.current=null;
+  setMotion(null);
+  setMotionAngle(0);
   if(!url){
    stopPhysics();
    if(modelRef.current){eng.scene.remove(modelRef.current);disposeObject(modelRef.current);modelRef.current=null}
@@ -654,6 +685,17 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
    if(colorHex)applyColorSwatch(model,colorHex);
    eng.scene.add(model);
    modelRef.current=model;
+   const extras=g.parser.json.extras;
+   const metadata=extras?.motions??[{max:extras?.motionDegrees,unit:'°'}];
+   const options=g.animations.flatMap((clip,index)=>{
+    const max=Number(metadata[index]?.max);
+    return Number.isFinite(max)&&max>0&&clip.duration>0
+      ? [{clip,max,unit:metadata[index]?.unit==='%'?'%':'°',name:clip.name||'開合角度'}] : [];
+   });
+   if(options.length){
+    motionRef.current={mixer:new THREE.AnimationMixer(model),options};
+    selectMotion(0);
+   }
 
    const centeredBox=new THREE.Box3().setFromObject(model);
    const bounds={
@@ -788,6 +830,18 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
      <div className="model-view-bar" role="group" aria-label="標準視角">
        {[['front','正'],['right','右'],['top','俯'],['iso','等']].map(([v,label])=><button key={v} type="button" onClick={()=>snapView(v)} title={`切換至${label}視圖`}>{label}</button>)}
      </div>
+     {motion&&!physicsMode&&!partsOpen&&<div className="model-physics-panel">
+       {motion.options.length>1&&<label className="model-clip-slider">
+         <span>運動模式</span>
+         <select value={motion.index} onChange={e=>selectMotion(Number(e.target.value))}>
+           {motion.options.map((option,index)=><option key={option.name} value={index}>{option.name}</option>)}
+         </select>
+       </label>}
+       <label className="model-clip-slider">
+         <span>{motion.active.name} · {motionAngle}{motion.active.unit}</span>
+         <input type="range" aria-label={motion.active.name} min="0" max={motion.active.max} step="1" value={motionAngle} onChange={e=>seekMotion(Number(e.target.value))}/>
+       </label>
+     </div>}
      {partsOpen&&partsList.length>0&&<div className="model-parts-panel" role="group" aria-label="零件與爆炸">
        <div className="model-physics-head">
          <strong>零件清單 · {partsList.length} 件</strong>
@@ -881,7 +935,7 @@ export default function ModelViewer({url,cover,name,interactive=true,preserveVie
            <span className="model-physics-label">機構關節 ({physicsJoints.length})</span>
            {physicsJoints.map(j=>{
              const dir=jointMotors[j.id]||0;
-             const target=jointTargets[j.id]??(j.limits?j.limits[0]:0);
+             const target=jointTargets[j.id]??(j.limits?THREE.MathUtils.clamp(0,...j.limits):0);
              return <div className="model-joint-card" key={j.id}>
                <div className="model-joint-head">
                  <strong>{j.label}</strong>
